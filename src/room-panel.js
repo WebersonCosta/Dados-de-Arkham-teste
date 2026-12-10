@@ -3,6 +3,7 @@ import { createRoomLog } from './room-log.js';
 import { createRoomLabel } from './room-label.js';
 import { createRoomCounters } from './room-counters.js';
 import { createRoomAlerts } from './room-alerts.js';
+import { createCharacterSheet } from './character-sheet.js';
 import { VERSION } from './version.js';
 import { closeOnBackdrop } from './lib/util.js';
 
@@ -14,7 +15,8 @@ import { closeOnBackdrop } from './lib/util.js';
 // e, para os jogadores, os valores do personagem (room-counters.js). O Guardião recebe os alertas
 // dos valores dos jogadores (room-alerts.js) e pode tirar um jogador da mesa.
 // O nome do personagem, a chave do aparelho e a mesa atual ficam guardados no aparelho: ao abrir o
-// app, ele volta sozinho para a mesa em que estava.
+// app, ele volta sozinho para a mesa em que estava. A ficha do personagem (character-sheet.js), que o
+// botão "Ficha" abre dentro e fora de uma mesa, fica guardada no mesmo lugar, ao lado dos valores.
 
 // Os dois servidores, como os dois endereços do app (veja server/wrangler.toml).
 const SERVERS = {
@@ -30,8 +32,11 @@ const COUNTERS_WAIT = 300;           // tocando várias vezes no − ou no +, os
 
 // critical e nameOf: para o histórico (veja room-log.js); relayout: refaz a área onde os dados rolam,
 // quando a bandeja ganha a linha do rótulo ou o painel passa a ocupar o lado da tela. counters: os
-// contadores do tema ({ id, short, name }); alerts: o que eles avisam ao Guardião (do tema).
-export function createRoomPanel({ place, texts, unlock, notify, critical, nameOf, relayout, counters: counterList = [], alerts: alertRules = null }) {
+// contadores do tema ({ id, short, name }); alerts: o que eles avisam ao Guardião (do tema); sheet: a
+// ficha do personagem (do tema; sem ela, não há o botão "Ficha").
+export function createRoomPanel({
+  place, texts, unlock, notify, critical, nameOf, relayout, counters: counterList = [], alerts: alertRules = null, sheet: sheetRules = null
+}) {
   const $ = id => document.getElementById(id);
   const button = $('btnTable'), joinSheet = $('tableSheet'), panel = $('roomPanel'), row = $('roomRow');
   const nameInput = $('tableName'), codeInput = $('tableCodeInput'), errorBox = $('tableError');
@@ -87,8 +92,20 @@ export function createRoomPanel({ place, texts, unlock, notify, critical, nameOf
   const whoSeesValues = () => (!room ? `O ${texts.guardian} vê` : room.rules.counters === 'all' ? 'Todos na mesa veem' : `Só você e o ${texts.guardian} veem`);
   const counters = createRoomCounters({
     list: counterList, saved, save, unlock, onChange: shareCounters,
-    note: () => `Escreva os máximos; depois é só ajustar com − e +. ${whoSeesValues()} estes valores, que ficam guardados neste aparelho, com o nome do ${texts.character}.`
+    // com a ficha, os máximos vêm dela (os contadores que ela calcula)
+    fixed: character => (sheetRules && character?.sheet
+      ? Object.entries(sheetRules.sheetCounters(character.sheet)).filter(([, made]) => made).map(([id]) => id) : []),
+    note: character => (character?.sheet
+      ? `Os máximos vêm da ficha (botão "Ficha", no alto); aqui é só ajustar o valor atual com − e +. ${whoSeesValues()} estes valores.`
+      : `Escreva os máximos${sheetRules ? ' (ou preencha a ficha, no botão "Ficha", no alto, que faz as contas)' : ''}; depois é só ` +
+        `ajustar com − e +. ${whoSeesValues()} estes valores, que ficam guardados neste aparelho, com o nome do ${texts.character}.`)
   });
+  // A ficha do personagem: os valores que ela muda vão para a mesa quando são do personagem em uso.
+  const charSheet = sheetRules && counterList.length ? createCharacterSheet({
+    rules: sheetRules, list: counterList, saved, save, unlock,
+    playing: () => (saved.room && !saved.room.guardian ? saved.name : null),
+    onCounters: key => { if (counters.key === key) counters.refresh(); }
+  }) : null;
   // os alertas do Guardião, a partir dos valores dos jogadores (só no aparelho dele)
   const alerts = alertRules && counterList.length ? createRoomAlerts({
     list: counterList, rules: alertRules, saved, save, box: $('alerts'), log, unlock,
@@ -119,6 +136,7 @@ export function createRoomPanel({ place, texts, unlock, notify, critical, nameOf
     status = 'connecting';
     outdated = false;
     counters.use(saved.room.guardian ? null : saved.name);
+    charSheet?.update();
     link = connect({ server, code: saved.room.code, device: saved.device, name: mine(), app: VERSION, join, onEvent });
     watchDrop();
     render();
@@ -141,6 +159,7 @@ export function createRoomPanel({ place, texts, unlock, notify, critical, nameOf
     counters.clear();
     alerts?.clear();
     log.clear();
+    charSheet?.update();
     render();
   }
 

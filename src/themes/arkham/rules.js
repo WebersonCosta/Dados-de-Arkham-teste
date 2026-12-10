@@ -115,17 +115,17 @@ function health(lost, to, memory) {
     if (major) memory.wounded = true;
     return [
       wounded
-        ? `Chegou a 0 PV com um ferimento grave (${major ? 'esta perda já é um, se veio de um golpe só' : 'o app viu um nesta sessão'}): está ` +
+        ? `Chegou a 0 PV com uma lesão grave (${major ? 'esta perda já é uma, se veio de um golpe só' : 'o app viu uma nesta sessão'}): está ` +
           'morrendo. No fim de cada rodada, a partir da próxima, teste de CON; se falhar, morre. Só um Primeiros Socorros ' +
           'bem-sucedido o estabiliza.'
-        : 'Chegou a 0 PV sem ferimento grave nesta sessão: fica inconsciente, mas não morre por isso. Se ainda tem um ferimento ' +
-          'grave de antes, está morrendo: teste de CON no fim de cada rodada, a partir da próxima.',
+        : 'Chegou a 0 PV sem lesão grave nesta sessão: fica inconsciente, mas não morre por isso. Se ainda tem uma lesão grave ' +
+          'de antes, está morrendo: teste de CON no fim de cada rodada, a partir da próxima.',
       'Se um golpe só tirou o PV máximo ou mais, a morte é na hora.'
     ];
   }
   if (!major) return [];
   memory.wounded = true;
-  return [`Perdeu ${lost} de uma vez, metade do máximo (${to.max}) ou mais. Se foi um golpe só, é um ferimento grave: marque ` +
+  return [`Perdeu ${lost} de uma vez, metade do máximo (${to.max}) ou mais. Se foi um golpe só, é uma lesão grave: marque ` +
     'na ficha e peça um teste de CON; se falhar, o investigador desmaia.'];
 }
 

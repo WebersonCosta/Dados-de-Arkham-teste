@@ -7,18 +7,21 @@ import { holdRepeat, closeOnBackdrop } from './lib/util.js';
 //
 // Os valores ficam guardados no aparelho, ligados ao nome do personagem, e voltam sozinhos na
 // próxima sessão: saved.characters guarda { name, counters } pela chave do nome. O aparelho é quem
-// sabe os valores; a mesa só recebe o resultado. Toda mudança passa por changed(): é ali que, no
-// futuro, a ficha do personagem acompanha os contadores (docs/plano-mesa-compartilhada.md).
+// sabe os valores; a mesa só recebe o resultado. Toda mudança passa por changed(). Com a ficha do
+// personagem (character-sheet.js), guardada no mesmo lugar ({ name, counters, sheet }), os máximos
+// vêm dela e não se escrevem aqui; a ficha também muda os valores e avisa (refresh).
 
 // list: os contadores do tema ({ id, short, name }); saved/save: o que a mesa guarda no aparelho
-// (room-panel.js); note: o texto da folha; onChange: os valores mudaram.
-export function createRoomCounters({ list, saved, save, unlock, note, onChange }) {
+// (room-panel.js); note(personagem): o texto da folha; onChange: os valores mudaram; fixed(personagem):
+// os contadores cujo máximo vem da ficha.
+export function createRoomCounters({ list, saved, save, unlock, note, onChange, fixed = () => [] }) {
   const $ = id => document.getElementById(id);
   const chip = $('btnCounters'), sheet = $('countersSheet'), grid = $('countersList');
   if (!saved.characters || typeof saved.characters !== 'object') saved.characters = {};
   const ids = list.map(c => c.id), rows = new Map();
   const names = new Intl.ListFormat('pt-BR').format(list.map(c => c.short));
-  let character = null;   // o personagem em uso: { name, counters }
+  let character = null;   // o personagem em uso: { name, counters, sheet? }, o mesmo objeto de saved.characters
+  let locked = [];        // os contadores cujo máximo vem da ficha
 
   const values = () => character?.counters || {};
   const isEmpty = () => !Object.keys(values()).length;
@@ -73,6 +76,7 @@ export function createRoomCounters({ list, saved, save, unlock, note, onChange }
     if (!character) return;
     let dirty = false;
     for (const id of ids) {
+      if (locked.includes(id)) continue;
       const { max: field } = rows.get(id), now = character.counters[id], max = readMax(field.value);
       field.value = max ?? '';
       if (max === (now?.max ?? null)) continue;
@@ -93,9 +97,15 @@ export function createRoomCounters({ list, saved, save, unlock, note, onChange }
     chip.setAttribute('aria-label', isEmpty() ? `Informar ${names}`
       : list.map(c => (now[c.id] ? `${c.short} ${now[c.id].cur} de ${now[c.id].max}` : `${c.short} sem valor`)).join(', ') + '. Ajustar');
     $('countersHead').textContent = character.name;
+    locked = fixed(character) || [];
     for (const id of ids) {
-      const v = now[id], { cur, max, minus, plus } = rows.get(id);
+      const v = now[id], { cur, max, minus, plus } = rows.get(id), own = locked.includes(id);
       cur.textContent = v ? v.cur : '–';
+      // o máximo que vem da ficha aparece, mas não se escreve aqui
+      max.readOnly = own;
+      max.tabIndex = own ? -1 : 0;
+      max.classList.toggle('is-fixed', own);
+      max.title = own ? 'Vem da ficha' : '';
       // aria-disabled, e não disabled: um botão desligado no meio do toque não avisaria que o dedo saiu
       minus.setAttribute('aria-disabled', String(!v || v.cur <= 0));
       plus.setAttribute('aria-disabled', String(!v || v.cur >= v.max));
@@ -105,11 +115,12 @@ export function createRoomCounters({ list, saved, save, unlock, note, onChange }
 
   function open() {
     unlock();
-    $('countersNote').textContent = note();
     render();
+    $('countersNote').textContent = note(character);
     sheet.hidden = false;
     // no computador, quem ainda não informou já pode escrever; no celular, o teclado só abre se a pessoa tocar no campo
-    (isEmpty() && matchMedia('(pointer: fine)').matches ? rows.get(ids[0]).max : $('btnCloseCounters')).focus();
+    const first = ids.find(id => !locked.includes(id));
+    (isEmpty() && first && matchMedia('(pointer: fine)').matches ? rows.get(first).max : $('btnCloseCounters')).focus();
   }
   function close() {
     commit();
@@ -133,17 +144,29 @@ export function createRoomCounters({ list, saved, save, unlock, note, onChange }
   // embaixo, perto do polegar. Só no celular e no tablet, que têm o teclado na tela: no PC, a folha
   // subindo no meio do clique fugia do mouse.
   const touch = matchMedia('(pointer: coarse)');
-  grid.addEventListener('focusin', ev => sheet.classList.toggle('at-top', touch.matches && ev.target.matches('input')));
+  grid.addEventListener('focusin', ev => sheet.classList.toggle('at-top', touch.matches && ev.target.matches('input:not([readonly])')));
   grid.addEventListener('focusout', () => sheet.classList.remove('at-top'));
   render();
 
   return {
     values, open,
     // O personagem em uso, pelo nome; null para quem não tem contadores (o Guardião, ou fora de uma mesa).
+    // O objeto guardado continua o mesmo (a ficha guardada nele também usa).
     use(name) {
       const key = list.length && name ? characterKey(name) : '';
-      character = key ? (saved.characters[key] = { name, counters: cleanCounters(ids, saved.characters[key]?.counters) }) : null;
+      if (key && (!saved.characters[key] || typeof saved.characters[key] !== 'object')) saved.characters[key] = {};
+      character = key ? saved.characters[key] : null;
+      if (character) {
+        character.name = name;
+        character.counters = cleanCounters(ids, character.counters);
+      }
       render();
+    },
+    // A chave do nome do personagem em uso (null sem nenhum).
+    get key() { return character ? characterKey(character.name) : null; },
+    // Os valores mudaram fora daqui (pela ficha): a tela e a mesa ficam em dia.
+    refresh() {
+      if (character) changed();
     },
     // Um personagem que ainda não tem nenhum valor.
     get missing() { return !!character && isEmpty(); },

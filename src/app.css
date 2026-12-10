@@ -452,10 +452,18 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
 #btnLabel { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .room-chip.is-set { color: var(--c-accent); border-color: var(--c-accent); background: var(--c-accent-soft); }
 .room-chip.is-veiled { color: var(--c-penalty); border-color: var(--c-penalty); background: var(--c-penalty-soft); }
-/* em tela estreita, os quatro botões ficam um pouco mais justos, para o rótulo não encolher */
+/* em tela estreita, os quatro botões ficam um pouco mais justos, para o rótulo não encolher; e os do
+   alto também, para o "Ficha" e o "Mesa · 3" caberem numa linha só, embaixo do "Som" e do "Ambiente" */
 @media (max-width: 400px) {
   .room-row { gap: 6px; }
   .room-chip { padding-inline: .5rem; }
+  .toggles { gap: 5px; }
+  .toggles .toggle { padding-inline: .55rem; }
+}
+/* num celular bem estreito (320 px), o título encolhe um pouco, para os quatro botões do alto ficarem
+   em duas linhas, e não um embaixo do outro */
+@media (max-width: 340px) {
+  .brand h1 { font-size: 1.12rem; }
 }
 /* os valores do personagem: enquanto não foram informados, o botão chama a atenção */
 #btnCounters { white-space: nowrap; }
@@ -479,6 +487,8 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
   -webkit-user-select: text; user-select: text;
 }
 .counter-max:focus { outline: none; border-color: var(--c-accent); }
+/* com a ficha, o máximo vem dela: aparece, mas não se escreve aqui */
+.counter-max.is-fixed { color: var(--c-text-dim); border-style: dashed; border-color: var(--c-line); }
 
 /* Ao criar uma mesa: a pergunta de quem vê os valores dos jogadores. */
 .table-choice { display: flex; flex-direction: column; gap: 2px; }
@@ -495,6 +505,114 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
   background: var(--c-panel); border: 1px solid var(--c-line); border-radius: 2px; cursor: pointer; touch-action: manipulation;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+
+/* A ficha do investigador (character-sheet.js): uma folha alta, que ocupa a tela (no PC, até 780 px
+   de largura), com o alto sempre à vista. Os números ficam em caixas, como na ficha de papel, com a
+   metade e o quinto ao lado. Os campos têm letra de 16 px: o iPhone não aproxima a tela ao tocar. */
+.char-sheet {
+  align-items: stretch;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+}
+.char-sheet .char-card { max-width: 780px; max-height: none; gap: 0; padding-top: 0; }
+.char-head {
+  position: sticky; top: 0; z-index: 2; margin: 0 -14px; padding: 12px 14px 10px;
+  background: var(--c-sheet); border-bottom: 1px solid var(--c-line);
+}
+.char-msg { margin: 8px 0 0; font-family: var(--font-ui); font-size: .74rem; line-height: 1.4; color: var(--c-accent); }
+.char-body { display: flex; flex-direction: column; gap: 20px; padding: 14px 0 4px; }
+.char-body :is(input, select) { scroll-margin: 100px 0 24px; -webkit-user-select: text; user-select: text; }
+.char-body p { margin: 0; }
+.cs-section, .cs-top { display: flex; flex-direction: column; gap: 8px; }
+.cs-title {
+  margin: 4px 0 0; padding-bottom: 5px; font: 400 1.05rem/1.2 var(--font-title); letter-spacing: .08em;
+  color: var(--c-accent); border-bottom: 1px solid var(--c-line);
+}
+.cs-eras { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cs-era[aria-pressed="true"] { color: var(--c-accent); border-color: var(--c-accent); background: var(--c-accent-soft); }
+.cs-era[aria-pressed="false"] { color: var(--c-text-dim); border-color: var(--c-line); text-decoration: none; }
+.cs-era-title { font: 400 1.1rem/1.2 var(--font-title); letter-spacing: .06em; text-align: center; }
+
+.cs-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cs-fields .is-wide { grid-column: 1 / -1; }
+.field input[readonly] { color: var(--c-text-dim); border-style: dashed; }
+.cs-hint { font-family: var(--font-ui); font-size: .64rem; color: var(--c-text-dim); }
+.field select, .cs-formula, .cs-add {
+  box-sizing: border-box; width: 100%; padding: .55rem .5rem; font: 16px/1.2 var(--font-ui);
+  color: var(--c-text); background: var(--c-panel); border: 1px solid var(--c-line-strong); border-radius: 2px;
+}
+.cs-num, .cs-text {
+  box-sizing: border-box; min-width: 0; color: var(--c-text); background: var(--c-panel);
+  border: 1px solid var(--c-line-strong); border-radius: 2px;
+}
+.cs-num { width: 3.4rem; padding: .42rem .15rem; font: 16px/1.2 var(--font-number); text-align: center; }
+.cs-text { width: 100%; padding: .3rem .45rem; font: 16px/1.2 var(--font-ui); border-color: var(--c-line); }
+.cs-num::placeholder, .cs-text::placeholder { color: var(--c-text-dim); opacity: .75; }
+.cs-num:disabled { opacity: .4; }
+.char-body :is(.cs-num, .cs-text, select):focus { outline: none; border-color: var(--c-accent); }
+
+/* As características, três por linha (a nona casa é o Movimento), e PV, SAN, Sorte e PM. */
+.cs-chars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.cs-pools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 640px) { .cs-pools { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cs-char, .cs-pool {
+  display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 6px 7px 7px;
+  background: var(--c-panel); border: 1px solid var(--c-line); border-radius: 2px;
+}
+.cs-char-head { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.cs-char-head b { font: 700 .92rem/1 var(--font-number); letter-spacing: .04em; color: var(--c-accent); }
+.cs-char-head small {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--font-ui); font-size: .6rem; color: var(--c-text-dim);
+}
+.cs-char-line, .cs-pool-line { display: flex; align-items: center; gap: 6px; min-height: 2.3rem; }
+/* no celular, as características ficam só com a sigla (FOR, DES…), como na ficha de papel */
+@media (max-width: 480px) { .cs-char > .cs-char-head small { display: none; } }
+.cs-char-line .cs-num { flex: 1 1 auto; width: 0; max-width: 4.2rem; }
+.cs-hf { display: flex; flex-direction: column; min-width: 1.3rem; font: 400 .74rem/1.2 var(--font-number); text-align: right; color: var(--c-text-dim); }
+.cs-hf i { font-style: normal; }
+.cs-fixed { font: 700 1.35rem/1 var(--font-number); }
+.cs-pool-line .cs-num { width: 3.6rem; }
+.cs-max { font-family: var(--font-ui); font-size: .8rem; color: var(--c-text-dim); white-space: nowrap; }
+.cs-sub { font-family: var(--font-ui); font-size: .64rem; color: var(--c-text-dim); }
+.cs-sub:empty { display: none; }
+.cs-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-stat {
+  display: flex; align-items: baseline; gap: 8px; padding: .45rem .7rem;
+  background: var(--c-panel); border: 1px solid var(--c-line); border-radius: 2px;
+}
+.cs-stat small { font-family: var(--font-ui); font-size: .66rem; color: var(--c-text-dim); }
+.cs-stat b { font: 700 1.05rem/1 var(--font-number); }
+
+/* Os pontos de perícia e as perícias: a caixinha da evolução, o nome (com a especialidade embaixo),
+   o valor, a metade e o quinto. No PC, em duas colunas, de cima para baixo como na ficha de papel. */
+.cs-points {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; padding: 8px 10px;
+  font-family: var(--font-ui); font-size: .74rem; background: var(--c-panel); border: 1px solid var(--c-line); border-radius: 2px;
+}
+.cs-points-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--c-text-dim); }
+.cs-points-name .cs-formula { flex: 1 1 10rem; width: auto; padding-block: .4rem; }
+.cs-points-value { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 2px 8px; text-align: right; }
+.cs-points-value b { font: 700 1.05rem/1 var(--font-number); }
+.cs-points-value .cs-num { width: 4.4rem; }
+.cs-left { color: var(--c-bonus); }
+.cs-left.is-over { color: var(--c-penalty); }
+@media (min-width: 720px) { .cs-skills { columns: 2; column-gap: 22px; } }
+.cs-skill {
+  display: grid; grid-template-columns: 1.3rem minmax(0, 1fr) 3.3rem 1.5rem 1.6rem; align-items: center; gap: 6px;
+  min-height: 2.7rem; padding: 3px 0; border-bottom: 1px solid var(--c-line); break-inside: avoid;
+}
+.cs-check { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--c-accent); }
+.cs-skill-name { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cs-skill-label { font: 400 1rem/1.15 var(--font-title); overflow-wrap: anywhere; }
+.cs-skill-label small { font-family: var(--font-ui); font-size: .62rem; color: var(--c-text-dim); white-space: nowrap; }
+.cs-skill .cs-num { width: 100%; }
+.cs-remove {
+  width: 1.6rem; height: 1.6rem; padding: 0; font: 1rem/1 var(--font-ui); color: var(--c-text-dim);
+  background: none; border: 1px solid var(--c-line); border-radius: 2px; cursor: pointer; touch-action: manipulation;
+}
+.cs-add { margin-top: 4px; color: var(--c-accent); border-color: var(--c-accent); }
+.cs-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cs-actions .sheet-save { margin-top: 0; }
 
 /* Número da versão, discreto no canto de baixo. No endereço de teste ele aparece em outra cor. */
 .version {

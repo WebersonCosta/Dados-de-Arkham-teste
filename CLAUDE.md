@@ -27,10 +27,10 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 
 | | Versão | Onde |
 | --- | --- | --- |
-| Oficial | **1.5**, publicada em 14/11/2026 | `main` = tag `v1.5` (225698b), https://webersoncosta.github.io/Dados-de-Arkham/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
-| Desenvolvimento | **1.6**: a logo nova em 3D nos ícones do app e na prévia dos links (o convite da mesa), em teste com Weberson | `desenvolvimento`; endereço de teste com o envio `teste 18` |
+| Oficial | **1.6**, publicada em 15/11/2026 | `main` = tag `v1.6` (0ab8abf), https://webersoncosta.github.io/Dados-de-Arkham/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
+| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador), primeiro envio, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 19` |
 
-Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124) e `v1.5` (225698b). A 1.1
+Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b) e `v1.6` (0ab8abf). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
 dado único e montagem, as atualizações sem mistura de versões e o número da versão no canto. A 1.2
 trouxe a mesa compartilhada (fase 2), com os valores do investigador. A 1.3 trouxe a física nova dos
@@ -38,18 +38,30 @@ dados: menores (82%), sem tremor, empurrões mais raros e mais discretos, e a me
 qualquer aparelho. A 1.4 trouxe a fase 3 da mesa compartilhada, versão enxuta: os alertas do
 Guardião (SAN e PV) e tirar um lugar da mesa. A 1.5 ajustou os alertas (o aviso some sozinho; o
 histórico só apaga no "Apagar") e consertou a folha dos valores que fechava ao clicar num campo, no
-PC.
+PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa).
 
-- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 19.
-- **Trabalho atual (15/11/2026): a logo nova.** Weberson pediu para trocar a logo desenhada (o d20
+- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 20.
+- **A ficha do investigador (fase 4, primeiro envio; `teste 19`, 10/12/2026).** Weberson, lendo o
+  capítulo 3 do livro, decidiu criar a ficha dentro do app (o caminho B do debate, que está no plano,
+  "Fase 4"), e não só carregar um Markdown pronto: um formulário com as contas feitas, preenchido
+  digitando, com as duas épocas (1920 e moderna) e salvo e aberto em arquivo Markdown. Deu o "pode
+  começar" em 10/12/2026. O primeiro envio tem a ficha principal, os máximos de PV, SAN, Sorte e PM
+  saindo dela e a troca de "ferimento grave" por "lesão grave" nos alertas (veja "Ficha do
+  investigador", abaixo). Testado no computador: as contas, as épocas, os pontos, o arquivo indo e
+  voltando e, com duas abas, a ficha mudando os valores que o Guardião vê (e o alerta já com "lesão
+  grave"). Próximo: o teste de Weberson no celular; depois, o segundo envio (as armas, com o
+  Desarmado usando Lutar (Briga), e a página 2: antecedentes, equipamento, dinheiro).
+- **A logo nova (versão 1.6, publicada em 15/11/2026).** Weberson pediu para trocar a logo desenhada (o d20
   de osso com o olho, os tentáculos e o círculo de sigilos, feita por `tools/icone.html`) por uma
   logo 3D do mesmo tema, que ele pôs em `icons/logo3D.jpg` (1024 × 1024). Os ícones agora saem dela
   por `tools/icones.ps1` (veja "Ícones"); o `tools/icone.html` saiu (o desenho antigo está no
   histórico, na tag `v1.5`). No envio `teste 17`. Weberson perguntou se a logo do convite da mesa
   (a prévia do link no Discord) também tinha mudado: ainda não, porque a prévia usa o ícone do
   endereço oficial. No envio `teste 18`, a prévia ganhou uma imagem própria, leve e com nome novo
-  (`icons/preview.jpg`), que aparece nos convites depois de publicar. Falta Weberson conferir e dar o
-  "pode publicar" (o servidor não mudou).
+  (`icons/preview.jpg`), que aparece nos convites depois de publicar. Publicada com o "pode publicar"
+  dele; o servidor não mudou, e a mesa oficial ficou como estava. Conferido no endereço oficial: v1.6,
+  sem erros, os ícones novos e a `preview.jpg` no ar (64 KB), e a mesa oficial respondendo. Próxima
+  fase da nova ordem: a 4 (a ficha, primeiro degrau), quando Weberson pedir.
 - **Ajustes depois da 1.4 (versão 1.5, publicada em 14/11/2026; envio `teste 16`).** Weberson
   pediu: os alertas não precisam ficar para sempre; o aviso no alto some sozinho depois de alguns
   segundos se ninguém tocar em "Entendi"; no histórico, o alerta só sai por uma ação de propósito do
@@ -96,7 +108,8 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
     que faz algo que a voz não faz.
   - **Nova ordem** (na lista dele, itens 1 a 5; aqui, fases 3 a 7): 3. painel do Guardião, versão
     enxuta (alertas e remover lugar); 4. ficha, primeiro degrau (carregar a ficha em Markdown e ver
-    no app; PDF só para ver); 5. ficha, segundo degrau (perícias tocáveis com nível de sucesso e
+    no app; PDF só para ver; mudou em 10/12/2026: a ficha é criada no app, veja "Ficha do
+    investigador"); 5. ficha, segundo degrau (perícias tocáveis com nível de sucesso e
     contadores ligados à tabela "Valores derivados"); 6. documentos e pistas (imagens reveladas a
     todos ou a jogadores escolhidos, com a visibilidade que já existe, e um "apontar" na imagem);
     7. polimento e atmosfera (velas reagindo ao jogo, trilha sonora, efeitos do Guardião).
@@ -265,7 +278,9 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
   (rolagens especiais por conjunto: `'d100'` ou a fórmula sem espaços, como `'1d20'`), `kinds`
   (dados a mais, como o d3), `shortcuts`, `counters` (os valores do personagem na mesa
   compartilhada: `{ id, short, name }`), `alerts(change, memory)` (o que esses valores avisam ao
-  Guardião; veja "Mesa compartilhada: alertas e tirar um lugar") e `haptics`.
+  Guardião; veja "Mesa compartilhada: alertas e tirar um lugar"), `sheet` (a ficha do investigador:
+  os dados de `sheet.js` e o arquivo de `sheet-file.js`; sem ela, não há o botão "Ficha") e
+  `haptics`.
 - O caminho para vantagem e desvantagem de D&D (2d20, fica o maior ou o menor) está pronto e
   explicado no README ("Rolagens especiais"), e foi testado.
 
@@ -459,8 +474,10 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
   desligado no meio do toque não avisaria que o dedo saiu, e a repetição não pararia. Em tela até 400
   px, os quatro botões ficam mais justos (em 360 px cabem sem cortar; em 320 px, quem encolhe é o
   rótulo). O Guardião não tem o botão.
-- Guardados em `saved.characters` (`{ chave do nome: { name, counters } }`, sem diferenciar
-  maiúsculas): sobrevivem a sair da mesa e ao fim dela, e outro nome começa vazio. O aparelho é quem
+- Guardados em `saved.characters` (`{ chave do nome: { name, counters, sheet? } }`, sem diferenciar
+  maiúsculas; `sheet` é a ficha, veja "Ficha do investigador"): sobrevivem a sair da mesa e ao fim
+  dela, e outro nome começa vazio. `use(name)` muda o objeto guardado no lugar, sem trocá-lo, porque
+  a ficha usa o mesmo objeto. O aparelho é quem
   sabe os valores: a mesa os recebe a cada `room` (mudados sem conexão, ou de outro personagem) e, a
   cada mudança, no máximo a cada 300 ms (`shareCounters`). Quem entra pela folha com um personagem
   sem valores vai direto para a folha dos valores, em vez da gaveta da mesa.
@@ -488,8 +505,9 @@ e o porquê no fim do plano)
 - As regras (`alerts(change, memory)`, no tema): só perdas com o mesmo máximo (mexer no máximo é
   acerto da ficha). SAN: 0 → permanente (só esse lembrete); perdeu `top − atual` ≥ um quinto do `top`
   → indefinida (uma vez por jogador na mesa, `memory.indefinite`); perda ≥ 5 → teste de INT. PV: perda
-  ≥ metade do máximo → ferimento grave (`memory.wounded`); 0 → morrendo se esta perda foi ferimento
-  grave ou se já houve um na mesa, senão inconsciente, mais o lembrete da morte por um golpe do PV
+  ≥ metade do máximo → lesão grave (`memory.wounded`; o termo do livro, desde a fase 4: até a 1.6, o
+  app dizia "ferimento grave"); 0 → morrendo se esta perda foi lesão grave ou se já houve uma na mesa,
+  senão inconsciente, mais o lembrete da morte por um golpe do PV
   máximo (o PV não desce abaixo de zero). Metades e quintos arredondam para baixo (com mínimo 1).
   Textos próprios, curtos; quem decide é o Guardião. Testes em `tests/alertas.test.js` (relógio de
   mentira).
@@ -520,8 +538,66 @@ e o porquê no fim do plano)
   Na lista, os lugares `removed` não aparecem, mas continuam em `members` para o histórico dizer quem
   rolou.
 
+**Ficha do investigador** (fase 4, primeiro envio, `teste 19`; `src/character-sheet.js`, a tela;
+`src/themes/arkham/sheet.js`, os dados e as contas; `src/themes/arkham/sheet-file.js`, o arquivo; o
+debate e o que ficou combinado no plano, "Fase 4")
+- Um formulário só, com a época no alto (`ERAS`: `1920` e `moderna`). As contas são as mesmas; a época
+  muda as perícias impressas: `printed: ['1920']` (Cavalgar: na moderna, aparece se já tiver algo
+  escrito, de quando a ficha era de 1920; senão, está em "Adicionar perícia") e `only: 'moderna'`
+  (Eletrônica e Usar Computadores, que não existem na de 1920; o valor fica guardado e volta se a
+  ficha voltar para a moderna). Os nomes vêm das fichas da edição brasileira; os valores iniciais, da "Lista de
+  Perícias" do livro (num print de Weberson), que vale mais que as fichas (as fichas têm erros de
+  impressão). Nada do texto nem da imagem do livro: só números e termos.
+- A ficha guardada: `{ v: 1, era, info, chars, skills: { id: { value?, check?, spec? } }, extra: [{ id,
+  name, base, value?, check?, spec?, custom?, split? }], occupation: { formula, points? } }`. Perícia em
+  branco = o valor inicial (não fica guardado; um valor igual ao inicial lido de um arquivo também
+  não). `cleanSheet` confere tudo o que vem do aparelho ou de um arquivo (limites: valores até 999,
+  pontos até 9.999, até 40 perícias a mais; ids `x1`, `x2`…). As perícias a mais (`EXTRAS`) são as
+  especializações com valor próprio (Lutar, Armas de Fogo), Arte e Ofício, Ciência, Língua, Pilotar,
+  Sobrevivência, Conhecimento, as incomuns, Cavalgar (na moderna) e uma de nome livre.
+- PV, SAN, Sorte e PM não ficam na ficha: `sheetCounters(sheet)` dá `{ max, start }` de cada um (PV =
+  (CON + TAM) / 10; SAN máxima 99 − Mythos, começo = POD; Sorte 99, sem começo: o valor rolado é
+  escrito como valor atual; PM = POD / 5), e o valor atual é o contador da mesa. `followSheet(atual,
+  antes, depois)`: um contador que não existia nasce no começo (a Sorte, não); quem estava cheio, ou
+  ainda no começo de antes, acompanha o começo novo; os outros só não passam do máximo novo. Os
+  contadores acompanham só ao terminar um campo (`change`) e ao fechar a ficha, nunca a cada letra:
+  escrevendo CON 55, a CON 5 do meio do caminho baixaria o PV.
+- Com a ficha, a folha dos valores (`room-counters.js`) mostra os máximos que vêm dela tracejados e
+  só para ler (`fixed`, `is-fixed`, fora do Tab e do `commit`), com outro texto embaixo. A ficha e os
+  contadores usam o mesmo objeto de `saved.characters`; a ficha avisa uma mudança
+  (`onCounters(chave)` → `counters.refresh()`, que manda para a mesa se for o personagem em uso).
+  `charSheet.update()` refaz a ficha aberta quando a mesa muda (entrar, sair, acabar).
+- Os nomes: a ficha é ligada ao nome do investigador (a mesma chave dos valores). Fora da mesa, dá
+  para renomear uma ficha guardada; o personagem da mesa aparece como "· na mesa" e o nome dele não
+  muda; renomear para o nome de outra ficha, ou do personagem da mesa, é recusado; uma ficha nova que
+  ganha o nome de um personagem só com valores se junta a ele (os valores da mesa ficam). Apagar tira
+  só a ficha do personagem da mesa (ou do último nome usado) e o registro inteiro dos outros.
+- As contas que não estão na ficha editável nem foram conferidas no livro (as tabelas dele não foram
+  vistas), avisadas a Weberson como incertas: Dano Extra e Corpo pela soma FOR + TAM (até 64: −2 e
+  −2; até 84: −1 e −1; até 124: "Nenhum" e 0; até 164: +1d4 e 1; até 204: +1d6 e 2; depois, mais 1d6
+  e 1 de Corpo a cada 80); Movimento 7 (FOR e DES menores que o TAM), 9 (as duas maiores) ou 8, menos
+  1 por década a partir dos 40 anos (até −5); pontos de ocupação EDU × 4 ou EDU × 2 + (APA, DES, FOR
+  ou POD) × 2, ou "Outro valor". Batem com a ficha editável: PV, SAN inicial e máxima. Os pontos
+  distribuídos são a soma do que passa do inicial, sem o Mythos de Cthulhu (o Nível de Crédito conta).
+- O arquivo (`toMarkdown`, `fromMarkdown`, `fileName`): Markdown com tabelas (Identificação,
+  Características com metade e quinto, "Valores derivados" com "Máximo" e "Atual", Outros, Perícias
+  com metade, quinto, inicial e melhoria, Pontos de perícia). A leitura acha cada tabela pelo
+  cabeçalho, sem acento e sem maiúsculas, aceita "55%" e "x"/"sim" na melhoria, e o arquivo pode ter
+  sido mudado num editor; o que não reconhece, ignora, e um arquivo sem nada de ficha é recusado
+  ("Esse arquivo não parece uma ficha do app."). Salvar: no celular, o compartilhar do sistema (se
+  aceitar o arquivo); no PC, um download. Até 300 KB.
+- A tela: ocupa a altura que se vê (`visualViewport`: com o teclado do celular aberto, ela encolhe
+  acima dele, e o campo em uso continua à vista); o alto, com "Fechar" e os avisos, fica sempre à
+  vista; campos com letra de 16 px (o iPhone não aproxima); o Enter passa para o próximo campo; no
+  celular (até 480 px) as características ficam só com a sigla; perícias em duas colunas a partir de
+  720 px. O cabeçalho do app ganhou o botão "Ficha" (antes do "Mesa"): em 360 e 375 px os quatro
+  ficam em duas linhas (até 400 px os botões ficam mais justos), e em 320 px o título encolhe um pouco
+  para isso (`max-width: 340px`).
+- Testes: `tests/ficha.test.js` (as contas nos limites, as épocas, os pontos, os contadores
+  acompanhando a ficha, `cleanSheet` e o arquivo indo e voltando, também com CRLF e mudado à mão).
+
 **Folhas** (as que sobem por cima da tela: atalhos, entrar na mesa, o painel da mesa no celular, o
-rótulo e os valores)
+rótulo, os valores e a ficha)
 - Fechar tocando fora (no fundo escuro) é `closeOnBackdrop` (`src/lib/util.js`): só fecha se o toque
   começou e terminou no fundo. Por quê (envio `teste 16`): no PC, clicar no campo de máximo da folha
   dos valores subia a folha no meio do clique, o botão era solto sobre o fundo, e o Chrome manda o
@@ -581,8 +657,11 @@ rótulo e os valores)
   aba ocupada só responde quando o lote dela termina.
 - No painel de navegador do Claude, se o painel estiver escondido, as capturas de tela podem vir
   atrasadas (tire duas). Os avisos "Blocked call to navigator.vibrate" nos testes são normais.
-- Alertas do Guardião: `node --test tests/alertas.test.js` (na pasta do projeto; o Node 24 lê os
-  arquivos do app como módulos sem precisar de package.json). No navegador: uma aba com `?aba` cria
+- Alertas do Guardião e ficha: `node --test tests/alertas.test.js tests/ficha.test.js` (na pasta do
+  projeto; o Node 24 lê os arquivos do app como módulos sem precisar de package.json, mas não aceita
+  só a pasta `tests/`: liste os arquivos). Para testar o "Salvar em arquivo" no navegador sem baixar
+  nada, troque `HTMLAnchorElement.prototype.click` por uma função que guarda o `href`; para o "Abrir
+  arquivo", ponha um `File` no `#charFile` com um `DataTransfer` e dispare `change`. No navegador: uma aba com `?aba` cria
   a mesa (Guardião) e outras com `?aba` entram; o − e o + respondem a `click()` (o `holdRepeat` aceita
   o clique sem `detail`), e o `confirm` do "Tirar alguém" pode ser trocado por `() => true`.
 - Com o painel do navegador escondido, a página não tem o foco da janela (`document.hasFocus()` é
@@ -609,6 +688,8 @@ rótulo e os valores)
   `docs/plano-mesa-compartilhada.md`). A mesa ritual 3D ficou arquivada em 14/11/2026, e as ideias
   sem prioridade (rolagem de grupo, teste de Sanidade guiado, Sorte do grupo…) estão em "Etapa
   atual".
-- **Ficha do personagem** (Markdown, que os contadores leem e atualizam, e PDF, só para ver): as
-  fases 4 e 5 da nova ordem. O pedido e como a ficha entra sem refazer os contadores estão no plano.
-  Os alertas para o Guardião já foram feitos (fase 3, versão enxuta).
+- **Ficha do personagem**: o primeiro envio da fase 4 está no teste (veja "Ficha do
+  investigador"); o segundo traz as armas e a página 2. Depois, talvez: preencher com as rolagens dos
+  dados 3D, guiar a idade e a ocupação, o Guardião ver as fichas, ler uma ficha em PDF já preenchida
+  (a ficha editável que Weberson achou tem campos com nome; o caminho D do plano) e a fase 5
+  (perícias tocáveis com nível de sucesso).

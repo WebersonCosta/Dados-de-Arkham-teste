@@ -79,6 +79,8 @@
     <div class="toggles">
       <button id="btnSfx" class="toggle" type="button" aria-pressed="true">Som</button>
       <button id="btnAmb" class="toggle" type="button" aria-pressed="true">Ambiente</button>
+      <!-- a ficha do investigador (character-sheet.js), dentro e fora de uma mesa -->
+      <button id="btnSheet" class="toggle" type="button" hidden>Ficha</button>
       <button id="btnTable" class="toggle table-button" type="button">Mesa</button>
     </div>
     <!-- mesa compartilhada: os alertas do Guardião, logo abaixo do cabeçalho (room-alerts.js) -->
@@ -240,6 +242,22 @@
       </div>
       <div class="counters" id="countersList"></div>
       <p class="table-note" id="countersNote"></p>
+    </div>
+  </div>
+
+  <!-- a ficha do investigador: o formulário com as contas (character-sheet.js; o que ela tem e as
+       contas são do tema). Ocupa a tela; o alto, com o "Fechar" e os avisos, fica sempre à vista -->
+  <div class="sheet char-sheet" id="charSheet" hidden role="dialog" aria-modal="true" aria-labelledby="charHead">
+    <div class="sheet-card char-card" id="charCard">
+      <div class="char-head">
+        <div class="sheet-head">
+          <p class="sheet-title" id="charHead">Ficha do investigador</p>
+          <button type="button" class="toggle" id="btnCloseChar">Fechar</button>
+        </div>
+        <p class="char-msg" id="charMsg" role="status" hidden></p>
+      </div>
+      <div class="char-body" id="charBody"></div>
+      <input type="file" id="charFile" hidden>
     </div>
   </div>
 

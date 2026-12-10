@@ -108,30 +108,30 @@ test('SAN zero: insanidade permanente, sem os outros lembretes', () => {
   assert.deepEqual(t.changes[0].lines, ['Chegou a 0 de SAN: insanidade permanente. O investigador deixa de ser um personagem jogável.']);
 });
 
-test('ferimento grave: metade do PV máximo de uma vez, arredondando para baixo', () => {
+test('lesão grave: metade do PV máximo de uma vez, arredondando para baixo', () => {
   const t = table();   // PV 12: metade é 6
   t.hp(-5);
   t.settle();
   assert.deepEqual(t.changes[0].lines, []);
   t.hp(-6);
   t.settle();
-  assert.match(t.changes[1].lines.join(' '), /ferimento grave/);
+  assert.match(t.changes[1].lines.join(' '), /lesão grave/);
   assert.equal(t.memory.wounded, true);   // fica anotado: chegar a 0 PV depois é "morrendo"
   // PV máximo 11: metade é 5,5, que vira 5
-  assert.match(alerts({ id: 'hp', from: { max: 11, cur: 11 }, to: { max: 11, cur: 6 }, top: 11 }, {}).join(' '), /ferimento grave/);
+  assert.match(alerts({ id: 'hp', from: { max: 11, cur: 11 }, to: { max: 11, cur: 6 }, top: 11 }, {}).join(' '), /lesão grave/);
   assert.deepEqual(alerts({ id: 'hp', from: { max: 11, cur: 11 }, to: { max: 11, cur: 7 }, top: 11 }, {}), []);
 });
 
-test('PV zero: inconsciente sem ferimento grave; morrendo com um, desta vez ou de antes', () => {
+test('PV zero: inconsciente sem lesão grave; morrendo com uma, desta vez ou de antes', () => {
   const zero = (from, memory = {}) => alerts({ id: 'hp', from: { max: 12, cur: from }, to: { max: 12, cur: 0 }, top: 12 }, memory).join(' ');
   assert.match(zero(3), /fica inconsciente/);
   assert.match(zero(3, { wounded: true }), /está morrendo/);
-  assert.match(zero(12), /está morrendo/);                   // esta perda já é um ferimento grave
+  assert.match(zero(12), /está morrendo/);                   // esta perda já é uma lesão grave
   assert.match(zero(3), /a morte é na hora/);                // o app não vê dano abaixo de zero: lembra a regra
   const t = table();
   t.hp(-12);
   t.settle();
-  assert.equal(t.changes[0].lines.length, 2);                // um alerta só: morrendo (e não ferimento grave e morrendo)
+  assert.equal(t.changes[0].lines.length, 2);                // um alerta só: morrendo (e não lesão grave e morrendo)
 });
 
 test('ganhar valor, ou o primeiro valor visto, não avisa nada', () => {

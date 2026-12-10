@@ -115,13 +115,15 @@ plano completo está em `docs/plano-mesa-compartilhada.md`).
   - Ao criar a mesa, o Guardião escolhe se os outros jogadores também veem. Se escolher que não, a
     proteção é feita na própria mesa, no servidor: os números dos outros nunca chegam ao aparelho de
     um jogador.
+  - Com a ficha do investigador (no endereço de teste; veja "Ficha do investigador"), os máximos vêm
+    dela, e o valor atual é o mesmo na ficha e perto da bandeja.
 - **Alertas para o Guardião** (desde a versão 1.4): quando um jogador ajusta os valores, o app
   do Guardião lembra a regra da 7ª edição nos casos que pedem atenção:
   - perda de 5 ou mais de SAN de uma vez (teste de INT para insanidade temporária);
   - perda de um quinto ou mais da SAN na sessão (possível insanidade indefinida);
   - SAN chegando a zero (insanidade permanente);
-  - perda de metade do PV máximo ou mais de uma vez (ferimento grave);
-  - PV chegando a zero (inconsciente, ou morrendo com um ferimento grave).
+  - perda de metade do PV máximo ou mais de uma vez (lesão grave);
+  - PV chegando a zero (inconsciente, ou morrendo com uma lesão grave).
 
   O aviso aparece no alto da tela e some sozinho depois de uns 10 segundos (ou com **Entendi**). No
   histórico, o alerta fica marcado "só você vê" até o Guardião tocar em **Apagar**; enquanto isso, o
@@ -150,6 +152,38 @@ plano completo está em `docs/plano-mesa-compartilhada.md`).
 - Para testar vários jogadores num computador só: no endereço de teste, acrescente `?aba` ao
   endereço (por exemplo `https://webersoncosta.github.io/Dados-de-Arkham-teste/?aba`). Cada aba
   aberta assim conta como um aparelho diferente.
+
+## Ficha do investigador
+
+No endereço de teste (envio "teste 19"), ainda não publicada. O botão **Ficha**, no alto, abre a
+ficha do investigador: um formulário como a ficha de papel da 7ª edição, com as contas já feitas.
+Funciona dentro e fora de uma mesa.
+
+- **Época:** no alto, **Década de 1920** ou **Era Moderna**. As contas são as mesmas; a época muda
+  as perícias impressas (a moderna tem Eletrônica e Usar Computadores e não traz Cavalgar, que pode
+  ser acrescentada).
+- **O que se escreve:** a identificação, as 8 características, a Sorte rolada e o valor final de
+  cada perícia. Tudo digitado: o app não rola por você.
+- **O que o app calcula:** a metade e o quinto de cada valor; o Movimento (pela FOR, DES, TAM e
+  idade); PV, PM e a SAN inicial e máxima; Dano Extra, Corpo e Esquivar (metade da DES); e os pontos
+  de perícia: os da ocupação (pela fórmula escolhida, ou outro valor), os de interesse pessoal (INT ×
+  2) e quanto já foi distribuído acima do valor inicial (o Mythos de Cthulhu não conta).
+- **Perícias:** em branco, a perícia fica com o valor inicial da Lista de Perícias do livro. A
+  caixinha marca a perícia usada com sucesso, para a evolução. A lista **Adicionar perícia** traz as
+  especializações (Lutar, Armas de Fogo, Arte e Ofício, Ciência…), as incomuns e uma perícia com
+  nome livre, já com o valor inicial.
+- **PV, SAN, Sorte e PM:** os máximos saem da ficha, e o valor atual é o mesmo da mesa: mudar na
+  ficha ou com − e + perto da bandeja dá no mesmo. Com a ficha, os máximos da folha dos valores
+  aparecem tracejados e só mudam pela ficha. Quando uma característica muda (ao terminar o campo),
+  quem estava cheio continua cheio, e nenhum valor passa do máximo novo.
+- **Guardada no aparelho**, pelo nome do investigador, ao lado dos valores: use na ficha o mesmo nome
+  da mesa. Dá para ter várias fichas (**Ficha de**, no alto) e começar uma nova.
+- **Arquivo:** **Salvar em arquivo** gera um arquivo de texto em Markdown (`.md`), que pode ser lido
+  e mudado em qualquer editor; no celular, abre o compartilhar (salvar em Arquivos, mandar no
+  WhatsApp…). **Abrir arquivo** lê a ficha de volta, também em outro aparelho. A tabela "Valores
+  derivados" do arquivo tem as colunas "Máximo" e "Atual".
+- A ficha nunca vai para a mesa: só os valores (PV, SAN, Sorte e PM) vão, como antes.
+- O próximo envio traz as armas e a página 2 (antecedentes, equipamento, dinheiro).
 
 ## Instalar na tela inicial
 
@@ -279,8 +313,10 @@ O app tem duas metades que não se misturam:
 
 | Arquivo | O que faz |
 | --- | --- |
-| `theme.js` | Ficha do tema: nome, textos, vibração e quais regras e peças ele usa |
+| `theme.js` | O que o tema oferece: nome, textos, vibração e quais regras e peças ele usa (a ficha do investigador entre elas) |
 | `rules.js` | Regras de Call of Cthulhu: crítico, desastre, dados de bônus e de penalidade, o 1d3, os atalhos prontos, os valores do investigador (PV, SAN, Sorte e PM) e os alertas que eles dão ao Guardião |
+| `sheet.js` | A ficha do investigador: as duas épocas, a identificação, as características, as perícias com os valores iniciais da Lista de Perícias, e as contas (metade e quinto, Movimento, PV, PM, SAN, Dano Extra, Corpo, pontos de perícia e os máximos dos valores da mesa) |
+| `sheet-file.js` | A ficha num arquivo de texto em Markdown: escrever e ler de volta (também depois de mudado num editor) |
 | `theme.css` | Cores e fontes da interface |
 | `scene.js` | Mesa, velas, tomo, papéis, névoa, luz e a reação aos críticos |
 | `dice-look.js` | Material e pintura dos dados (pedra, osso, números) e o dado descartado apagado |
@@ -325,7 +361,10 @@ O restante:
   o que fica guardado no aparelho, ligado ao nome dele.
 - `src/room-alerts.js`: os alertas do Guardião: o aviso no alto da tela, o destaque na lista e o
   registro no histórico, guardados no aparelho dele.
-- `tests/alertas.test.js`: testes dos alertas, sem navegador (`node --test tests/alertas.test.js`).
+- `src/character-sheet.js`: o botão "Ficha" e a tela da ficha do investigador (as contas e o arquivo
+  são do tema), guardada no aparelho junto com os valores, e o que ela muda nos valores da mesa.
+- `tests/`: testes sem navegador, dos alertas (`alertas.test.js`) e da ficha (`ficha.test.js`):
+  `node --test tests/alertas.test.js tests/ficha.test.js`.
 - `src/app.css`: posição dos elementos na tela.
 - `src/themes/index.js`: a lista de temas (hoje só "arkham").
 - `src/lib/`: ferramentas pequenas usadas em todo o app.
@@ -400,5 +439,6 @@ Para testar a cópia guardada e as atualizações de versão, rode `python tools
 e abra http://localhost:8767/Dados-de-Arkham-teste/ (ou `/Dados-de-Arkham/`): o app se comporta
 como publicado.
 
-Os alertas do Guardião têm testes que rodam sem navegador, com o Node.js: `node --test
-tests/alertas.test.js`.
+Os alertas do Guardião e a ficha têm testes que rodam sem navegador, com o Node.js: `node --test
+tests/alertas.test.js tests/ficha.test.js` (é preciso listar os arquivos: o Node não aceita só a
+pasta).

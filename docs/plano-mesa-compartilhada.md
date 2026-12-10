@@ -19,6 +19,11 @@ abaixo vale mais que a lista de fases original). **A fase 3, o painel do Guardi�
 (alertas e remover lugar), foi publicada na versão 1.4, em 14/11/2026, junto com a mesa oficial
 atualizada** (veja o fim do arquivo).
 
+Em 10/12/2026, Weberson decidiu a fase 4: em vez de carregar uma ficha pronta em Markdown, a ficha é
+criada dentro do app, num formulário com as contas feitas, salva e aberta em arquivo Markdown. **O
+primeiro envio está no endereço de teste ("teste 19")**; veja "Fase 4: a ficha do investigador", no
+fim do arquivo.
+
 ## Prioridades depois da primeira sessão (14/11/2026)
 
 Revistas por Weberson depois da primeira sessão com o grupo.
@@ -31,7 +36,8 @@ sala) já foram feitas, aqui eles viram as fases 3 a 7:
 
 3. **Painel do Guardião, versão enxuta** (esta etapa): alertas e remover lugar.
 4. **Ficha, primeiro degrau:** carregar a ficha em Markdown e ver dentro do app; PDF só para
-   visualizar.
+   visualizar. (Mudou em 10/12/2026: a ficha é criada no app, e os contadores já saem dela; veja
+   "Fase 4", no fim do arquivo.)
 5. **Ficha, segundo degrau:** perícias tocáveis com nível de sucesso e contadores ligados à tabela
    "Valores derivados" da ficha em Markdown.
 6. **Documentos e pistas:** o Guardião carrega imagens (mapas, cartas, fotos) e revela para todos ou
@@ -221,6 +227,9 @@ arquivo.)
 
 ## Ideia para depois: a ficha do personagem
 
+> Virou a fase 4, decidida em 10/12/2026 de outro jeito (a ficha é criada no app): veja "Fase 4: a
+> ficha do investigador", no fim do arquivo. O texto abaixo é a ideia como estava.
+
 Weberson quer, no futuro, carregar a ficha de personagem dentro do app, em dois formatos. A ficha
 ainda não foi feita; os contadores foram feitos para ela entrar sem refazer nada.
 
@@ -254,8 +263,10 @@ ele), com um lembrete curto da regra, escrito com texto próprio:
 - perda de SAN igual ou maior que um quinto da SAN atual durante a sessão: possível insanidade
   indefinida;
 - SAN chegou a zero: insanidade permanente;
-- perda de PV igual ou maior que metade do máximo de uma vez: ferimento grave;
-- PV chegou a zero: inconsciente, ou morrendo se houver ferimento grave.
+- perda de PV igual ou maior que metade do máximo de uma vez: lesão grave;
+- PV chegou a zero: inconsciente, ou morrendo se houver lesão grave.
+
+(Até a versão 1.6, o app dizia "ferimento grave"; desde a fase 4, "lesão grave", o termo do livro.)
 
 Os alertas são lembretes: quem decide é o Guardião. Várias mudanças seguidas em poucos segundos
 contam como uma única perda. O alerta aparece como um aviso que o Guardião dispensa, com o jogador
@@ -281,8 +292,8 @@ A proteção é feita no servidor: só o Guardião pode remover.
   teve nela. O app guarda isso no aparelho do Guardião, e continua certo se o app for fechado e
   aberto no meio da sessão (o que mudou enquanto ele estava fora conta como uma mudança).
 - Metades e quintos arredondam para baixo, como os valores difícil e extremo das perícias.
-- PV zero: "morrendo" se esta perda já foi um ferimento grave, ou se o app viu um nesta mesa; o app não
-  sabe dos ferimentos de sessões anteriores, e o lembrete diz isso. Lembra também que um golpe do PV
+- PV zero: "morrendo" se esta perda já foi uma lesão grave, ou se o app viu uma nesta mesa; o app não
+  sabe das lesões de sessões anteriores, e o lembrete diz isso. Lembra também que um golpe do PV
   máximo ou mais mata na hora: o PV não desce abaixo de zero, e o app não vê o tamanho do golpe.
 - Como aparece: um aviso logo abaixo do cabeçalho (até 3 no PC, 1 no celular, com "mais N alertas
   esperando"); o registro no histórico, marcado "só você vê"; e o jogador em vermelho, com "!", na
@@ -301,10 +312,65 @@ A proteção é feita no servidor: só o Guardião pode remover.
   num lugar novo: o número de um lugar nunca se repete numa mesa, para quem chega depois não herdar as
   rolagens privadas do lugar tirado.
 - Regras conferidas nas páginas de regras da Chaosium e em outras fontes (insanidade temporária,
-  ferimento grave, morrendo, morte por um golpe do PV máximo). Pontos incertos, avisados a Weberson: a
+  lesão grave, morrendo, morte por um golpe do PV máximo). Pontos incertos, avisados a Weberson: a
   insanidade indefinida fala em "um quinto da SAN atual num mesmo dia de jogo", sem deixar claro (nas
   fontes conferidas) se a base é a SAN do começo do dia; e, com PV máximo ímpar, se a metade arredonda
   para baixo.
 - Testado: os testes dos alertas (`tests/alertas.test.js`) e das regras da sala, o teste dos aparelhos
   simulados contra a mesa de teste (com o lugar tirado) e, no navegador, o Guardião e dois jogadores em
   abas com `?aba`.
+
+## Fase 4: a ficha do investigador (decidida por Weberson em 10/12/2026)
+
+**O debate.** Em 23/11/2026, Weberson perguntou se, em vez de carregar a ficha em Markdown (o plano),
+dava para criar a ficha dentro do app. Foram comparados quatro caminhos: A, carregar um Markdown
+pronto (o plano); B, preencher a ficha no app, que faz as contas e salva e abre um Markdown escrito
+por ele mesmo; C, a criação guiada pelas regras (idade, ocupações, distribuição de pontos), umas três
+vezes maior; e D, ler uma ficha em PDF já preenchida (a ficha editável que ele achou na internet tem
+campos com nome). Lendo o capítulo 3 do livro, ele escolheu **B**: um formulário com as contas já
+feitas, como no PDF, preenchido digitando, e não com as rolagens.
+
+**O que ficou combinado.**
+
+- Duas épocas num formulário só, com a escolha no alto: **Década de 1920** e **Era Moderna**. As
+  contas são as mesmas; a época muda as perícias impressas (a moderna tem Eletrônica e Usar
+  Computadores e não traz Cavalgar).
+- Os nomes seguem as duas fichas da edição brasileira do livro (Lutar (Briga), Dano Extra, Corpo,
+  Esquivar, Lesão Grave…). Os valores iniciais seguem a "Lista de Perícias" do livro, que vale mais
+  que as fichas (as fichas têm erros de impressão: Natação, História, Psicologia, Rifles/Espingardas).
+- O visual é do app: nada da imagem da ficha nem do texto do livro, só os números e os termos.
+- **Primeiro envio:** a ficha principal (época, identificação, características, valores calculados,
+  perícias com os valores da lista e o saldo de pontos), os máximos de PV, SAN, Sorte e PM saindo da
+  ficha, um botão "Ficha" dentro e fora da mesa, a ficha guardada no aparelho pelo nome do
+  investigador e salva e aberta em arquivo Markdown (com a tabela "Valores derivados", de colunas
+  "Máximo" e "Atual"). E a troca de "ferimento grave" por "lesão grave" nos alertas.
+- **Segundo envio:** as armas (o Desarmado com Lutar (Briga)) e a página 2 (antecedentes,
+  equipamento, dinheiro).
+- **Para depois:** preencher com as rolagens dos dados 3D, guiar a idade e a ocupação, o Guardião ver
+  as fichas, ler a ficha em PDF já preenchida (D) e a fase 5 (perícias tocáveis com nível de
+  sucesso).
+
+**Como foi feito** (envio "teste 19")
+
+- A tela é `src/character-sheet.js`; o que a ficha tem e as contas são do tema
+  (`src/themes/arkham/sheet.js`), e o arquivo também (`sheet-file.js`). Outro tema pode ter outra
+  ficha, ou nenhuma (sem ela, não há o botão).
+- A ficha fica no aparelho, no mesmo lugar dos valores: `saved.characters[nome]` = `{ name,
+  counters, sheet }`. A mesa não mudou: ela continua recebendo só os contadores, e a ficha nunca sai
+  do aparelho, a não ser num arquivo salvo de propósito.
+- PV, SAN, Sorte e PM não ficam na ficha: a ficha dá o máximo (e o valor de começo) de cada um, e o
+  valor atual é o contador da mesa, mostrado e mudado também na ficha. Com a ficha, os máximos da
+  folha dos valores ficam tracejados e só mudam pela ficha.
+- Os contadores acompanham a ficha só ao terminar um campo (e ao fechar a ficha): escrevendo CON 55,
+  a CON 5 do meio do caminho baixaria o PV. Quem está cheio continua cheio; quem ainda está no valor
+  de começo acompanha o novo começo; os outros só não passam do máximo novo.
+- Os cálculos: PV = (CON + TAM) / 10; PM = POD / 5; SAN inicial = POD, máxima = 99 − Mythos de
+  Cthulhu; Sorte até 99, escrita como valor atual; Dano Extra e Corpo pela soma FOR + TAM; Movimento
+  7, 8 ou 9 (FOR e DES contra TAM), menos 1 a cada década a partir dos 40 anos; pontos de ocupação
+  pela fórmula (EDU × 4, ou EDU × 2 + APA, DES, FOR ou POD × 2, ou outro valor), interesse pessoal =
+  INT × 2, distribuídos = o que passa do valor inicial (sem o Mythos de Cthulhu). Divisões arredondam
+  para baixo. As contas de PV e de SAN batem com as da ficha editável.
+- Incerto, avisado a Weberson: as tabelas de Dano Extra, Corpo e Movimento e as fórmulas de ocupação
+  vêm das regras da 7ª edição conhecidas fora do livro (as tabelas do livro não foram vistas).
+- Testes sem navegador: `tests/ficha.test.js` (as contas, as duas épocas, os pontos, os contadores
+  acompanhando a ficha e o arquivo indo e voltando, também mudado à mão).

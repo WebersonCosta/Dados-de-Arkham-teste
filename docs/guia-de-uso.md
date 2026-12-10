@@ -1,11 +1,10 @@
 # Guia de uso: Dados de Arkham
 
-Atualizado em 15/11/2026: versão oficial **1.5**, publicada em 14/11/2026. A 1.4, do mesmo dia,
-trouxe para a mesa compartilhada os alertas do Guardião e o "Tirar alguém" (veja "Mesa
-compartilhada"); a 1.5 faz os avisos dos alertas sumirem sozinhos, guarda os alertas no histórico até
-o Guardião apagar e conserta a folha dos valores no PC. O endereço de teste está com a **1.6** (envio
-"teste 18"), com a logo nova, em 3D, nos ícones do app e na prévia dos links (veja "Instalar na
-tela inicial").
+Atualizado em 10/12/2026: versão oficial **1.6**, publicada em 15/11/2026, com a logo nova, em 3D,
+nos ícones do app e na prévia dos links (veja "Instalar na tela inicial"). A 1.4 e a 1.5, de
+14/11/2026, trouxeram para a mesa compartilhada os alertas do Guardião e o "Tirar alguém" (veja "Mesa
+compartilhada"). O endereço de teste (envio "teste 19") já tem a **ficha do investigador**, ainda não
+publicada (veja "Ficha do investigador").
 
 O Dados de Arkham é um rolador de dados 3D para RPG, feito para *Call of Cthulhu* (7ª edição). Os
 dados caem numa mesa de madeira, à luz de velas, e o resultado é a face que ficou para cima, como
@@ -24,20 +23,21 @@ e até 6 jogadores podem rolar juntos, cada um no seu aparelho, pela **mesa comp
 7. [Atalhos e fórmulas favoritas](#7-atalhos-e-fórmulas-favoritas)
 8. [Som, ambiente e vibração](#8-som-ambiente-e-vibração)
 9. [Mesa compartilhada](#9-mesa-compartilhada)
-10. [O que fica guardado, e onde](#10-o-que-fica-guardado-e-onde)
-11. [Atualizações e versões](#11-atualizações-e-versões)
-12. [Limitações atuais](#12-limitações-atuais)
-13. [Problemas comuns](#13-problemas-comuns)
-14. [O que vem por aí](#14-o-que-vem-por-aí)
+10. [Ficha do investigador](#10-ficha-do-investigador)
+11. [O que fica guardado, e onde](#11-o-que-fica-guardado-e-onde)
+12. [Atualizações e versões](#12-atualizações-e-versões)
+13. [Limitações atuais](#13-limitações-atuais)
+14. [Problemas comuns](#14-problemas-comuns)
+15. [O que vem por aí](#15-o-que-vem-por-aí)
 
 ## 1. Onde abrir
 
 | | Endereço | Versão | O que tem |
 | --- | --- | --- | --- |
-| **Oficial** | https://webersoncosta.github.io/Dados-de-Arkham/ | 1.5 | Tudo o que está neste guia |
-| **Teste** | https://webersoncosta.github.io/Dados-de-Arkham-teste/ | 1.6 (teste 18) | Tudo, mais a logo nova em 3D nos ícones |
+| **Oficial** | https://webersoncosta.github.io/Dados-de-Arkham/ | 1.6 | Tudo o que está neste guia |
+| **Teste** | https://webersoncosta.github.io/Dados-de-Arkham-teste/ | 1.6 (teste 18) | A mesma versão; é onde as próximas novidades aparecem primeiro, para testar |
 
-- O número da versão aparece pequeno no canto de baixo da tela, à direita: **v1.5** no oficial e
+- O número da versão aparece pequeno no canto de baixo da tela, à direita: **v1.6** no oficial e
   **v1.6 · teste 18** no teste, em vermelho. O número depois de "teste" sobe a cada envio: é o
   jeito de saber se a versão nova já chegou.
 - Os dois endereços não se misturam. Cada um guarda à parte as preferências, as fórmulas favoritas
@@ -67,21 +67,21 @@ navegador ele funciona igual.
 Depois da primeira abertura, o app funciona sem internet. Só a mesa compartilhada precisa de
 conexão.
 
-**O ícone novo (versão 1.6, em teste).** O ícone passou a ser a logo em 3D: o d20 de osso com o olho
+**O ícone novo (desde a versão 1.6).** O ícone passou a ser a logo em 3D: o d20 de osso com o olho
 verde, os tentáculos e o anel de runas. Quem já tinha o app instalado:
 - **no Android**, o Chrome troca o ícone sozinho, mas pode levar alguns dias (às vezes ele pergunta
   antes). Para ver na hora, desinstale o app e instale de novo: nada guardado se perde;
 - **no iPhone**, o ícone da tela de início não muda sozinho: tire o app da tela de início e adicione
   de novo pelo Safari. Também nada guardado se perde.
 
-A imagem que aparece junto ao link do app e ao convite da mesa, no Discord e no WhatsApp, também
-passa a ser a logo nova, mas só depois que a versão 1.6 for publicada (ela vem do endereço oficial).
-Os apps de conversa podem mostrar a imagem antiga por algumas horas.
+A imagem que aparece junto ao link do app e ao convite da mesa, no Discord e no WhatsApp, também é a
+logo nova. Os apps de conversa podem mostrar a imagem antiga por algumas horas depois da publicação.
 
 ## 3. A tela
 
 - **No alto:** o nome do app e, embaixo dele, o que está escolhido ("Teste percentual · d100",
-  "Vários dados"…). À direita, os botões **Som**, **Ambiente** e **Mesa**.
+  "Vários dados"…). À direita, os botões **Som**, **Ambiente**, **Ficha** (por enquanto, só no
+  endereço de teste) e **Mesa**.
 - **No meio:** a mesa de madeira, com velas, um livro antigo e papéis. É ali que os dados caem.
 - **Embaixo, a bandeja:** os dados **D4, D6, D8, D10, D12, D20** e **D100**. Logo acima deles:
   - com o d100 escolhido: **penalidade 2 · 1**, **Normal** e **bônus 1 · 2**;
@@ -302,6 +302,9 @@ O Guardião não tem valores próprios.
   diferença) e voltam sozinhos na próxima sessão, em qualquer mesa. Outro nome começa com os valores
   vazios.
 - **Sem conexão:** dá para ajustar do mesmo jeito; os valores vão para a mesa quando a conexão voltar.
+- **Com a ficha do investigador** (no endereço de teste): os máximos vêm da ficha e aparecem
+  tracejados na folha dos valores, sem dar para escrever; o valor atual é o mesmo na ficha e na folha
+  (veja "Ficha do investigador").
 
 **Quem vê e quem muda**
 
@@ -325,8 +328,8 @@ podem passar despercebidos no meio da cena. São lembretes curtos: quem decide �
 | Perda de 5 ou mais de SAN de uma vez | Teste de INT: se passar, insanidade temporária (1D10 horas, começando por um surto de loucura); se falhar, a mente bloqueia a lembrança |
 | Perda de um quinto ou mais da SAN na sessão | Possível insanidade indefinida, sem teste de INT, se tudo foi num mesmo dia de jogo |
 | SAN chegou a zero | Insanidade permanente |
-| Perda de metade do PV máximo ou mais de uma vez | Ferimento grave: marcar na ficha e teste de CON para não desmaiar |
-| PV chegou a zero | Inconsciente; com um ferimento grave, morrendo (teste de CON a cada rodada). E um golpe do PV máximo ou mais mata na hora |
+| Perda de metade do PV máximo ou mais de uma vez | Lesão grave: marcar na ficha e teste de CON para não desmaiar |
+| PV chegou a zero | Inconsciente; com uma lesão grave, morrendo (teste de CON a cada rodada). E um golpe do PV máximo ou mais mata na hora |
 
 - **Como aparece:**
   - **No alto da tela:** um aviso com o nome, o valor de antes e o de agora (**Ana · SAN 55 → 49**) e
@@ -394,7 +397,7 @@ Para um lugar ocupado por engano, ou de alguém que trocou de aparelho e aparece
 
 - O Guardião cria a mesa pouco antes de começar e cola o convite no chat.
 - Cada jogador entra e volta **sempre pelo mesmo link**, no mesmo aparelho (veja as
-  [limitações](#12-limitações-atuais)).
+  [limitações](#13-limitações-atuais)).
 - Se o som do app atrapalhar a call, desligue **Som** e **Ambiente**.
 - Se alguém não conseguir usar a mesa, pode rolar no app sem mesa e falar o número.
 - No fim, o Guardião toca em **Encerrar a mesa**.
@@ -405,13 +408,70 @@ No endereço de teste, acrescente `?aba` ao endereço (por exemplo,
 `https://webersoncosta.github.io/Dados-de-Arkham-teste/?aba`). Cada aba aberta assim conta como um
 aparelho diferente, e o título da aba mostra quem é quem.
 
-## 10. O que fica guardado, e onde
+## 10. Ficha do investigador
+
+*No endereço de teste (envio "teste 19"), ainda não publicada.*
+
+O botão **Ficha**, no alto, abre a ficha do investigador: um formulário como a ficha de papel da 7ª
+edição, com as contas já feitas. Funciona dentro e fora de uma mesa, e é preenchido digitando (o app
+não rola as características por você).
+
+**Preencher**
+
+- **Época:** no alto, **Década de 1920** ou **Era Moderna**. As contas são as mesmas; a época só muda
+  as perícias que já vêm na ficha. A moderna tem Eletrônica e Usar Computadores e não traz Cavalgar
+  (que pode ser acrescentada, se o Guardião deixar).
+- **Identificação:** nome, jogador, ocupação, idade, sexo, residência e local de nascimento. O nome é
+  o que guarda a ficha no aparelho: use o mesmo nome com que entra na mesa.
+- **Características:** FOR, DES, INT, CON, APA, POD, TAM e EDU. Ao lado de cada uma aparecem a metade
+  e o quinto. A nona casa é o **Movimento**, que o app calcula (pela FOR, a DES, o TAM e a idade).
+- **Valores:** o app calcula o máximo do PV, do PM e da SAN (99 menos o Mythos de Cthulhu) e a SAN
+  inicial (o POD). A **Sorte** é a que você rolou: escreva no campo dela. O campo de cada um é o valor
+  atual, o mesmo da mesa.
+- **Combate:** Dano Extra e Corpo (pela FOR e o TAM) e Esquivar.
+- **Perícias:** em branco, cada perícia fica com o valor inicial, que aparece ao lado do nome. Escreva
+  o valor final de quem recebeu pontos. A caixinha à esquerda marca a perícia usada com sucesso, para
+  a evolução (o Mythos de Cthulhu e o Nível de Crédito não têm). Em Arte e Ofício, Ciência, Língua,
+  Pilotar e Sobrevivência, escreva a especialidade embaixo do nome.
+- **Adicionar perícia** (embaixo da lista): especializações com o valor inicial próprio (Lutar com
+  Espadas, 20%; Armas de Fogo com Arcos, 15%…), as de Arte e Ofício e Ciência, as incomuns (como
+  Hipnose) e uma perícia de nome livre. O **×** tira a perícia acrescentada.
+- **Pontos de perícia:** escolha a fórmula da ocupação (EDU × 4, ou EDU × 2 mais APA, DES, FOR ou POD
+  × 2; ou **Outro valor**, escrito à mão). Os de interesse pessoal são INT × 2. **Distribuídos** soma
+  o que cada perícia tem acima do valor inicial (o Mythos de Cthulhu não conta) e mostra quantos
+  sobram, em vermelho se passou.
+- O **Enter** do teclado passa para o próximo campo.
+
+**A ficha e a mesa**
+
+- Os máximos de PV, SAN, Sorte (99) e PM saem da ficha. O valor atual é um só: mudar na ficha ou com
+  **−** e **+** perto da bandeja dá no mesmo, e o Guardião recebe na hora, como antes.
+- Uma característica nova vale ao terminar o campo: quem estava cheio continua cheio (CON maior, PV
+  maior), e nenhum valor passa do máximo novo.
+- Na mesa, a ficha do investigador com que você entrou aparece como "**· na mesa**", e o nome dela não
+  muda (para trocar, saia da mesa).
+- A ficha nunca vai para a mesa nem para o Guardião: só os valores (PV, SAN, Sorte e PM) vão.
+
+**Várias fichas, arquivo e apagar**
+
+- **Ficha de** (no alto) mostra as fichas guardadas no aparelho; **＋ Ficha nova** começa outra, que
+  fica guardada quando ganha um nome.
+- **Salvar em arquivo** gera um arquivo de texto em Markdown (`.md`) com a ficha inteira, inclusive a
+  tabela "Valores derivados", com as colunas "Máximo" e "Atual". No celular, abre o compartilhar
+  (salvar em Arquivos, mandar no WhatsApp…); no computador, o arquivo vai para os downloads. Dá para
+  ler e mudar o arquivo em qualquer editor de texto.
+- **Abrir arquivo** lê uma ficha salva assim, também em outro aparelho. Se já existe uma ficha com o
+  mesmo nome, o app pergunta antes de trocar.
+- **Apagar esta ficha** pede confirmação e não dá para desfazer. Os valores da mesa continuam.
+
+## 11. O que fica guardado, e onde
 
 **No seu aparelho** (só nele; limpar os dados do navegador apaga tudo isso):
 
 - se **Som** e **Ambiente** estão ligados, o último dado ou fórmula e as fórmulas favoritas;
 - na mesa compartilhada: o nome do investigador e os valores dele, os últimos rótulos, a mesa em que
   você está, as rolagens esperando conexão e uma chave sorteada que identifica o aparelho;
+- as fichas dos investigadores, ao lado dos valores (no endereço de teste);
 - no aparelho do Guardião, os alertas da mesa atual, que se apagam ao encerrar a mesa.
 
 **Na mesa compartilhada** (no servidor, só enquanto a mesa existe): o código, a escolha de quem vê
@@ -425,7 +485,7 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 - Rolar sozinho, fora de uma mesa, não manda nada para a internet: o app só busca as atualizações
   dele mesmo.
 
-## 11. Atualizações e versões
+## 12. Atualizações e versões
 
 - O app guarda no aparelho uma cópia inteira da versão em uso e sempre abre dela (por isso funciona
   sem internet).
@@ -444,9 +504,9 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 | 1.3 | 13/11/2026 | Dados menores, sem tremor, e empurrões mais raros e mais discretos |
 | 1.4 | 14/11/2026 | Na mesa compartilhada, os alertas do Guardião (SAN e PV) e tirar alguém da mesa |
 | 1.5 | 14/11/2026 | Os avisos dos alertas somem sozinhos e o histórico só apaga no "Apagar"; no PC, a folha dos valores não fecha mais ao clicar num campo |
-| 1.6 | em teste | A logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa) |
+| 1.6 | 15/11/2026 | A logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa) |
 
-## 12. Limitações atuais
+## 13. Limitações atuais
 
 **Dados e regras**
 
@@ -502,7 +562,7 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
   as rolagens dos outros.
 - Não há chat: a conversa continua no Discord.
 - Valores do investigador:
-  - são só PV, SAN, Sorte e PM, escritos à mão: ainda não há ficha de personagem;
+  - são só PV, SAN, Sorte e PM: escritos à mão, ou saindo da ficha (no endereço de teste);
   - os alertas para o Guardião são só de SAN e PV (veja "Alertas para o Guardião");
   - o Guardião não altera os valores de ninguém, e a escolha de quem vê não muda depois de criar a
     mesa;
@@ -515,7 +575,7 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
     duas. Por isso os lembretes dizem "se veio de uma rolagem só" e "se foi um golpe só";
   - a regra da insanidade indefinida fala em um quinto da SAN num mesmo dia de jogo; o app conta a
     sessão, desde que o jogador entrou na mesa;
-  - o app só sabe dos ferimentos graves que viu nesta mesa, e não dos de sessões anteriores;
+  - o app só sabe das lesões graves que viu nesta mesa, e não das de sessões anteriores;
   - o PV não desce abaixo de zero, então o app não vê se um golpe passou do PV máximo;
   - ficam só no aparelho do Guardião: em outro aparelho, ele não vê os alertas de antes;
   - não há alertas de Sorte nem de PM.
@@ -523,14 +583,28 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
   plano gratuito do Cloudflare. Se um limite diário estourar (muito improvável numa sessão), a mesa
   compartilhada para até as 21h de Brasília; rolar sozinho continua funcionando.
 
-## 13. Problemas comuns
+**Ficha do investigador** (no endereço de teste)
+
+- Ainda não tem as armas nem a página 2 (antecedentes, equipamento, dinheiro): vêm no próximo envio.
+- É preenchida digitando: o app não rola as características, não aplica as mudanças da idade nem
+  confere se os pontos foram para as perícias da ocupação. Ele só faz as contas e soma os pontos.
+- As contas de Dano Extra, Corpo e Movimento e as fórmulas de ocupação seguem as regras da 7ª edição
+  que conferimos fora do livro: vale conferir com as tabelas do livro.
+- Fica só no aparelho: para outro aparelho, salve em arquivo e abra lá.
+- O Guardião não vê as fichas, só os valores.
+- Ainda não dá para tocar numa perícia para rolar (é a fase 5) nem ver uma ficha em PDF.
+
+## 14. Problemas comuns
 
 | O que aparece | O que fazer |
 | --- | --- |
 | O número do canto continua o antigo depois de uma atualização | Espere alguns minutos, feche o app de vez e abra de novo |
 | Sem som | Toque na tela uma vez e confira se **Som** e **Ambiente** estão ligados; no iPhone, desligue o modo silencioso |
 | "No máximo 8 dados na mesa" | Tire um dado da fórmula ou role em duas vezes |
-| O botão **PV · SAN** está pulsando | O investigador ainda não tem valores: toque nele e escreva os máximos |
+| O botão **PV · SAN** está pulsando | O investigador ainda não tem valores: toque nele e escreva os máximos (ou preencha a ficha) |
+| Os máximos aparecem tracejados e não mudam | Eles vêm da ficha: mude a característica na ficha (botão **Ficha**) |
+| Os valores da ficha não aparecem na mesa | A ficha precisa ter o mesmo nome com que você entrou na mesa |
+| "Esse arquivo não parece uma ficha do app." | Abra um arquivo `.md` salvo pelo **Salvar em arquivo** |
 | Os valores não voltaram na sessão seguinte | Entre com o mesmo nome do investigador, no mesmo aparelho e navegador |
 | "Escreva o nome do investigador." | Preencha o nome antes de entrar |
 | "O código tem 6 letras e números, como K7Q X3M." | Confira o código com o Guardião |
@@ -550,7 +624,7 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 | O seu nome aparece duas vezes na lista | Você entrou por outro caminho (outro navegador). Volte pelo de antes; o lugar a mais continua ocupado |
 | "O Guardião encerrou a mesa" ou "A mesa se apagou depois de horas sem uso" | A mesa acabou; para jogar de novo, o Guardião cria outra |
 
-## 14. O que vem por aí
+## 15. O que vem por aí
 
 Depois da primeira sessão com o grupo (novembro de 2026), as prioridades mudaram. O critério: o
 jogo é por voz no Discord, então só vale construir o que faz algo que a voz não faz.
@@ -558,10 +632,12 @@ jogo é por voz no Discord, então só vale construir o que faz algo que a voz n
 - **Feita (fase 3), o painel do Guardião, versão enxuta:** os alertas e tirar alguém da mesa,
   publicados na versão 1.4 e ajustados na 1.5. As próximas novidades aparecem primeiro no endereço de
   teste.
-- **Próxima (fase 4), a ficha, primeiro degrau:** carregar a ficha do investigador em Markdown e vê-la dentro
-  do app; em PDF, só para ver.
-- **Fase 5, a ficha, segundo degrau:** perícias que se tocam para rolar, com o nível de sucesso, e
-  os valores ligados à tabela "Valores derivados" da ficha.
+- **Em teste (fase 4), a ficha, primeiro degrau:** em vez de só carregar uma ficha pronta, a ficha é
+  criada dentro do app, com as contas feitas, e salva e aberta em arquivo (veja "Ficha do
+  investigador"). O próximo envio traz as armas e a página 2. Depois, talvez: rolar as
+  características com os dados, guiar a idade e a ocupação, o Guardião ver as fichas e ler uma ficha
+  em PDF já preenchida.
+- **Fase 5, a ficha, segundo degrau:** perícias que se tocam para rolar, com o nível de sucesso.
 - **Fase 6, documentos e pistas:** o Guardião carrega imagens (mapas, cartas, fotos) e mostra para
   todos ou para jogadores escolhidos, com um "apontar" num ponto da imagem.
 - **Fase 7, polimento e atmosfera:** as velas reagindo ao jogo (rolagem secreta, perda de Sanidade),
