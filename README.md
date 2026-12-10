@@ -1,4 +1,7 @@
-# Dados de Arkham
+# BadLuck
+
+Até a versão 1.6, o app se chamava **Dados de Arkham**; o endereço e os repositórios ainda têm esse
+nome.
 
 Rolador de dados 3D para RPG, feito para abrir no navegador do celular e instalar na tela inicial.
 Dados: d4, d6, d8, d10, d12, d20 e d100 (dois d10: dezenas + unidades). Dá para rolar vários dados
@@ -210,10 +213,10 @@ O app tem dois endereços:
 | **Teste** | https://webersoncosta.github.io/Dados-de-Arkham-teste/ | A próxima versão, para testar antes de publicar |
 
 O nome do app e o número da versão aparecem pequenos no canto de baixo da tela, à direita (por
-exemplo, `Dados de Arkham · v1.7`; até a 1.6, só o número, e o nome ficava grande no alto da tela).
+exemplo, `BadLuck · v1.7`; até a 1.6, só o número, e o nome ficava grande no alto da tela).
 No endereço de teste eles vêm em vermelho, com a palavra "teste" e o número do envio
-(`Dados de Arkham · v1.7 · teste 20`). Esse número sobe a cada envio: é o jeito de saber se a
-versão nova já chegou.
+(`BadLuck · v1.7 · teste 21`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
+já chegou.
 
 **O fluxo**
 
@@ -245,7 +248,7 @@ desenvolvimento, para ser corrigido e publicado depois.
 
 **O teste não se mistura com o app oficial**
 
-O teste fica num endereço fora do app oficial, tem outro nome ("Arkham Teste") e guarda à parte
+O teste fica num endereço fora do app oficial, tem outro nome ("BadLuck Teste") e guarda à parte
 as suas preferências e a sua cópia para uso sem internet. Dá para abrir e até instalar o teste sem
 mexer no app oficial que os amigos têm na tela inicial.
 
@@ -340,8 +343,8 @@ O restante:
 
 - `index.html`: a página.
 - `manifest.webmanifest`: nome, ícone e cores do app instalado.
-- `manifest-teste.webmanifest`: o mesmo para o endereço de teste, com outro nome ("Arkham Teste").
-- `src/version.js`: o número da versão, mostrado no canto da tela.
+- `manifest-teste.webmanifest`: o mesmo para o endereço de teste, com outro nome ("BadLuck Teste").
+- `src/version.js`: o nome do app (`APP_NAME`) e o número da versão, mostrados no canto da tela.
 - `sw.js`: guarda cada versão inteira no aparelho, para abrir rápido, funcionar sem internet e
   nunca misturar arquivos de versões diferentes.
 - `CLAUDE.md`: notas do projeto (estado atual, decisões, fluxo de trabalho e ideias para o

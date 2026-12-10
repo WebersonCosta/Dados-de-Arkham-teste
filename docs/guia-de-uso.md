@@ -1,12 +1,14 @@
-# Guia de uso: Dados de Arkham
+# Guia de uso: BadLuck
 
 Atualizado em 10/12/2026: versão oficial **1.6**, publicada em 15/11/2026, com a logo nova, em 3D,
 nos ícones do app e na prévia dos links (veja "Instalar na tela inicial"). A 1.4 e a 1.5, de
 14/11/2026, trouxeram para a mesa compartilhada os alertas do Guardião e o "Tirar alguém" (veja "Mesa
-compartilhada"). O endereço de teste (envio "teste 20") já tem a **ficha do investigador** e o alto
-da tela sem o nome do app, ainda não publicados (veja "Ficha do investigador" e "A tela").
+compartilhada"). O endereço de teste (envio "teste 21") já tem a **ficha do investigador**, o alto
+da tela sem o nome do app e o **nome novo do app, BadLuck**, ainda não publicados (veja "Ficha do
+investigador" e "A tela").
 
-O Dados de Arkham é um rolador de dados 3D para RPG, feito para *Call of Cthulhu* (7ª edição). Os
+O BadLuck é um rolador de dados 3D para RPG, feito para *Call of Cthulhu* (7ª edição). Até a versão
+1.6, ele se chamava **Dados de Arkham**, o nome que o endereço oficial ainda mostra. Os
 dados caem numa mesa de madeira, à luz de velas, e o resultado é a face que ficou para cima, como
 num dado de verdade. O app abre no navegador do celular ou do computador, pode ser instalado na
 tela inicial e, depois da primeira abertura, funciona sem internet. Desde a versão 1.2, o Guardião
@@ -38,12 +40,12 @@ e até 6 jogadores podem rolar juntos, cada um no seu aparelho, pela **mesa comp
 | **Teste** | https://webersoncosta.github.io/Dados-de-Arkham-teste/ | 1.7 em preparo (teste 20) | A próxima versão: é onde as novidades aparecem primeiro, para testar |
 
 - O número da versão aparece pequeno no canto de baixo da tela, à direita: **v1.6** no oficial e
-  **Dados de Arkham · v1.7 · teste 20** no teste, em vermelho (no teste, o nome do app vai junto,
-  porque saiu do alto da tela). O número depois de "teste" sobe a cada envio: é o jeito de saber se
-  a versão nova já chegou.
+  **BadLuck · v1.7 · teste 21** no teste, em vermelho (no teste, o nome do app vai junto, porque
+  saiu do alto da tela). O número depois de "teste" sobe a cada envio: é o jeito de saber se a
+  versão nova já chegou.
 - Os dois endereços não se misturam. Cada um guarda à parte as preferências, as fórmulas favoritas
-  e a cópia para usar sem internet. Instalado, o oficial se chama **Arkham** e o teste, **Arkham
-  Teste**.
+  e a cópia para usar sem internet. Instalado, o oficial se chama **Arkham** (na 1.7, **BadLuck**)
+  e o teste, **BadLuck Teste** (até o envio "teste 20", **Arkham Teste**).
 - A mesa compartilhada também é separada: o endereço oficial usa a mesa oficial, e o de teste, a
   mesa de teste. Os valores do investigador guardados num endereço não passam para o outro.
 

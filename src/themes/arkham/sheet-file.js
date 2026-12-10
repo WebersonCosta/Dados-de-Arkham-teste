@@ -22,7 +22,7 @@ export function toMarkdown({ name, sheet, counters = {} }) {
   const era = ERAS.find(e => e.id === sheet.era) || ERAS[0];
   const d = derived(sheet), p = points(sheet);
   const out = [`# ${cell(name)}`, '',
-    `${era.title}: ficha de Chamado de Cthulhu (7ª edição) feita no app Dados de Arkham. Para usar no app, ` +
+    `${era.title}: ficha de Chamado de Cthulhu (7ª edição) feita no app BadLuck. Para usar no app, ` +
     'abra este arquivo pelo botão "Ficha". Os números podem ser mudados aqui mesmo.', ''];
   const table = (head, align, rows) => out.push(line(head), line(align), ...rows.map(line), '');
   const num = ['---', '---:', '---:', '---:', '---:', ':---:'];

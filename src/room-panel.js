@@ -4,7 +4,7 @@ import { createRoomLabel } from './room-label.js';
 import { createRoomCounters } from './room-counters.js';
 import { createRoomAlerts } from './room-alerts.js';
 import { createCharacterSheet } from './character-sheet.js';
-import { VERSION } from './version.js';
+import { APP_NAME, VERSION } from './version.js';
 import { closeOnBackdrop } from './lib/util.js';
 
 // O painel da mesa compartilhada. O botão "Mesa", no alto da tela, abre a folha de entrar numa mesa
@@ -336,9 +336,9 @@ export function createRoomPanel({
     unlock();
     const code = saved.room.code;
     const url = `${location.origin}${location.pathname}#mesa=${code}`;
-    const text = `Mesa dos Dados de Arkham, código ${showCode(code)}`;
+    const text = `Mesa do ${APP_NAME}, código ${showCode(code)}`;
     if (canShare) {
-      try { await navigator.share({ title: 'Dados de Arkham', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+      try { await navigator.share({ title: APP_NAME, text, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
     }
     try {
       await navigator.clipboard.writeText(`${text}\n${url}`);

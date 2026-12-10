@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Dados de Arkham</title>
+  <title>BadLuck</title>
   <meta name="description" content="Rolador de dados 3D para RPG, à luz de velas: d4, d6, d8, d10, d12, d20 e d100.">
   <meta name="theme-color" content="#060807">
 
@@ -14,7 +14,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Arkham">
+  <meta name="apple-mobile-web-app-title" content="BadLuck">
   <script>
     // No endereço de teste o app ganha outro nome e outra identidade, para nunca se misturar com o
     // app oficial que os amigos instalaram na tela inicial.
@@ -23,7 +23,7 @@
       document.documentElement.dataset.place = teste ? 'teste' : location.hostname === 'localhost' ? 'local' : 'oficial';
       if (!teste) return;
       document.querySelector('link[rel="manifest"]').href = 'manifest-teste.webmanifest';
-      document.querySelector('meta[name="apple-mobile-web-app-title"]').content = 'Arkham Teste';
+      document.querySelector('meta[name="apple-mobile-web-app-title"]').content = 'BadLuck Teste';
     })();
 
     // Cópia do app no aparelho (sw.js), só nos endereços publicados. A versão nova chega inteira em
@@ -51,7 +51,7 @@
 
   <!-- prévia do link ao compartilhar (WhatsApp e afins) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Dados de Arkham">
+  <meta property="og:title" content="BadLuck">
   <meta property="og:description" content="Rolador de dados 3D para RPG, à luz de velas.">
   <!-- a imagem é a do endereço oficial (o convite da mesa leva esta prévia); leve, em JPEG, porque o
        WhatsApp costuma não mostrar imagens grandes (tools/icones.ps1 gera o arquivo) -->
@@ -74,7 +74,7 @@
   <header class="hud-top" id="hudTop">
     <!-- o nome do app fica aqui só para os leitores de tela; à vista, ele aparece pequeno no canto de
          baixo, junto com o número da versão, e o alto da tela fica para os botões -->
-    <h1 id="appTitle" class="sr-only">Dados de Arkham</h1>
+    <h1 id="appTitle" class="sr-only">BadLuck</h1>
     <div class="toggles">
       <button id="btnSfx" class="toggle" type="button" aria-pressed="true">Som</button>
       <button id="btnAmb" class="toggle" type="button" aria-pressed="true">Ambiente</button>

@@ -1,4 +1,4 @@
-# Dados de Arkham: notas do projeto
+# BadLuck (antes, Dados de Arkham): notas do projeto
 
 Notas para continuar o trabalho numa conversa nova sem perder nada. O README explica o app para
 quem usa; aqui ficam o estado atual, as decisões já tomadas, o jeito de trabalhar e as ideias
@@ -28,7 +28,7 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 | | Versão | Onde |
 | --- | --- | --- |
 | Oficial | **1.6**, publicada em 15/11/2026 | `main` = tag `v1.6` (0ab8abf), https://webersoncosta.github.io/Dados-de-Arkham/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
-| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador), primeiro envio, e o alto da tela sem o nome do app, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 20` |
+| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador), primeiro envio, o alto da tela sem o nome do app e o nome novo, BadLuck, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 21` |
 
 Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b) e `v1.6` (0ab8abf). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
@@ -40,32 +40,38 @@ Guardião (SAN e PV) e tirar um lugar da mesa. A 1.5 ajustou os alertas (o aviso
 histórico só apaga no "Apagar") e consertou a folha dos valores que fechava ao clicar num campo, no
 PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa).
 
-- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 21.
-- **O nome do app (envio `teste 20`, 10/12/2026).** Weberson perguntou se fazia sentido manter o
-  nome tão grande no alto da tela, pensando em tirar, e se ainda dava tempo de trocar o nome do app.
-  Feito a pedido dele: o nome e a linha embaixo dele ("Teste percentual · d100", que repetia a
-  bandeja) saíram do alto, e o nome foi, pequeno, para o canto de baixo, junto com a versão (veja
-  "Atualizações e os dois endereços" e "Cabeçalho"). Em 360 px, o alto passou de 77 para 43 px, os
-  quatro botões cabem numa linha (também em 320 px, com o "Mesa · 7") e a mesa dos dados ganhou 34
-  px. A troca do nome continua em aberto:
-  - Weberson quer outros sistemas depois (Ordem Paranormal e talvez O Cordel do Reino do Sol
-    Encantado, projetos nacionais): o nome precisa servir para qualquer jogo. Ele gostou das três
-    sugestões de sorte e azar com humor: **BadLuck** (a ideia dele era BadLuck3D; o "3D" foi
-    desaconselhado, por ser comum em apps de dados e falar só dos dados), **Fumble** e **Azarão**.
-    Procurado na internet em 10/12/2026: nenhum rolador de dados ou app de RPG com esses nomes; há um
+- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 22.
+- **O nome do app: BadLuck (envios `teste 20` e `teste 21`, 10/12/2026).** Weberson perguntou se
+  fazia sentido manter o nome tão grande no alto da tela, pensando em tirar, e se ainda dava tempo de
+  trocar o nome do app.
+  - No envio `teste 20`, a pedido dele, o nome e a linha embaixo dele ("Teste percentual · d100", que
+    repetia a bandeja) saíram do alto, e o nome foi, pequeno, para o canto de baixo, junto com a
+    versão (veja "Atualizações e os dois endereços" e "Cabeçalho"). Em 360 px, o alto passou de 77
+    para 43 px, os quatro botões cabem numa linha (também em 320 px, com o "Mesa · 7") e a mesa dos
+    dados ganhou 34 px.
+  - O nome novo: Weberson quer outros sistemas depois (Ordem Paranormal e talvez O Cordel do Reino do
+    Sol Encantado, projetos nacionais), então o nome precisa servir para qualquer jogo. Das três
+    sugestões de sorte e azar com humor (**BadLuck**, **Fumble** e **Azarão**), escolheu **BadLuck**
+    (a ideia dele era BadLuck3D; o "3D" foi desaconselhado, por ser comum em apps de dados e falar só
+    dos dados). Procurado na internet: nenhum rolador de dados ou app de RPG com esses nomes; há um
     jogo pequeno "Bad Luck" no itch.io, vários jogos com "Fumble" no nome e um app de vídeo chamado
     "Azar"; "azarão" é palavra comum no futebol e nas apostas.
-  - Falta decidir se muda só o nome que aparece (fácil: a tela, o ícone, os manifestos, o
-    `index.html`, o convite da mesa, o arquivo da ficha e os documentos) ou também o endereço, que vem
-    do nome do repositório. Trocado o repositório, o endereço antigo dá "página não encontrada" (o
-    GitHub redireciona o repositório, mas não o site do Pages): o antigo precisaria de uma página que
-    leva ao novo, e todos instalariam o ícone de novo (no Android os dados guardados continuam, porque
-    a origem é a mesma; no iPhone, o ícone novo começa vazio). O `index.html` descobre o lugar pelo
-    caminho e o `og:image` aponta para o endereço oficial: mudam junto. A mesa não muda (ela confere só
-    a origem, `https://webersoncosta.github.io`). Melhor junto com a publicação da 1.7. Os nomes que
-    ninguém vê (`arkham-*`, os caches, `mesa-arkham`) ficam, para não perder o que está guardado.
-  - Com outros sistemas, o nome do app deixa de ser o `theme.title` (hoje, "Dados de Arkham"): o app
-    terá o nome dele, e cada tema, o seu.
+  - No envio `teste 21`, o nome que aparece virou BadLuck: o `APP_NAME` de `src/version.js` (a aba,
+    o canto, o `h1` escondido e o convite da mesa, "Mesa do BadLuck, código …"), o `index.html` (o
+    título, o `og:title` e o nome no iPhone), os manifestos ("BadLuck" e "BadLuck Teste" embaixo do
+    ícone) e o texto do arquivo da ficha. O `theme.title` passou a ser o nome do tema ("Arkham"), que
+    ainda não aparece: vai servir quando houver outros temas. Ficaram os nomes que ninguém vê
+    (`arkham-*`, os caches `dados-de-arkham-*`, `mesa-arkham`), para não perder o que está guardado, e
+    a descrição de `server/package.json` (mudar `server/` pediria publicar a mesa oficial de novo).
+  - Falta decidir o endereço, que vem do nome do repositório (`Dados-de-Arkham`). Trocado o
+    repositório, o endereço antigo dá "página não encontrada" (o GitHub redireciona o repositório, mas
+    não o site do Pages), e quem tem o app instalado continua abrindo a cópia guardada da versão
+    antiga (um `sw.js` só é trocado por outro no mesmo endereço). Então o endereço antigo precisaria
+    de um repositório com uma página que leva ao novo e um `sw.js` que se desliga, e todos
+    instalariam o ícone de novo (no Android os dados guardados continuam, porque a origem é a mesma;
+    no iPhone, o ícone novo começa vazio). O `index.html` descobre o lugar pelo caminho e o `og:image`
+    aponta para o endereço oficial: mudam junto. A mesa não muda (ela confere só a origem,
+    `https://webersoncosta.github.io`). Melhor junto com a publicação da 1.7.
   - Evitar "Call of Cthulhu" e "Chamado de Cthulhu" no nome (marca da Chaosium).
 - **A ficha do investigador (fase 4, primeiro envio; `teste 19`, 10/12/2026).** Weberson, lendo o
   capítulo 3 do livro, decidiu criar a ficha dentro do app (o caminho B do debate, que está no plano,
@@ -299,7 +305,8 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
 **Tema separado da mecânica**
 - `src/core/` (física, formas, fórmulas, tela) vale para qualquer tema. `src/themes/arkham/` tem
   o visual, os sons, os textos e as regras do jogo (`rules.js`).
-- O que um tema oferece (`theme.js`): `id`, `title`, `css`, `fonts`, `texts`, `view`,
+- O que um tema oferece (`theme.js`): `id`, `title` (o nome do tema; o do app é o `APP_NAME`, em
+  `src/version.js`), `css`, `fonts`, `texts`, `view`,
   `createScene`, `createAudio`, `dieMaterial`, `dimDie`, `critical(setId, result)`, `modes`
   (rolagens especiais por conjunto: `'d100'` ou a fórmula sem espaços, como `'1d20'`), `kinds`
   (dados a mais, como o d3), `shortcuts`, `counters` (os valores do personagem na mesa
@@ -323,14 +330,13 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
 - **Suba o `RELEASE` do `sw.js` a cada envio que mude o app**; sem isso os aparelhos não baixam
   a versão nova. Arquivo novo do app entra em `APP_FILES`.
 - Oficial e teste ficam no mesmo site (webersoncosta.github.io) e não se misturam: caminhos
-  diferentes, manifesto próprio do teste (`manifest-teste.webmanifest`, "Arkham Teste", outro
+  diferentes, manifesto próprio do teste (`manifest-teste.webmanifest`, "BadLuck Teste", outro
   `id`), cópias guardadas com nomes diferentes (cada um só apaga as suas) e preferências
   separadas (`arkham-dice-prefs` e `arkham-dice-prefs-teste`). O `index.html` descobre onde está
   pelo caminho e marca `data-place` (`oficial`, `teste` ou `local`).
-- O nome e o número no canto (`showVersion`, em `main.js`): `Dados de Arkham · vX.Y` no oficial;
-  `Dados de Arkham · vX.Y · teste N` no teste, em que N é o `RELEASE`. O nome (o `theme.title`) chega
-  quando o tema carrega, e o número do envio, quando o `sw.js` responde. Até a 1.6, só o número
-  (`v1.1`, `v1.1 · teste 5`): o nome ficava grande no alto.
+- O nome e o número no canto (`showVersion`, em `main.js`): `BadLuck · vX.Y` no oficial; `BadLuck ·
+  vX.Y · teste N` no teste, em que N é o `RELEASE` (o número chega quando o `sw.js` responde). Até a
+  1.6, só o número (`v1.1`, `v1.1 · teste 5`), e o nome, Dados de Arkham, ficava grande no alto.
 
 **Ícones** (desde o envio `teste 17`, a pedido de Weberson)
 - A logo é `icons/logo3D.jpg` (1024 × 1024, dada por Weberson): o d20 de osso com o olho verde, os
@@ -685,6 +691,12 @@ rótulo, os valores e a ficha)
   aba ocupada só responde quando o lote dela termina.
 - No painel de navegador do Claude, se o painel estiver escondido, as capturas de tela podem vir
   atrasadas (tire duas). Os avisos "Blocked call to navigator.vibrate" nos testes são normais.
+- Desde 10/12/2026 (envio `teste 20`), o painel de navegador do Claude recusa o registro do `sw.js`
+  ("An unknown error occurred when fetching the script."), também no endereço oficial, que não mudou:
+  o `sw.js` publicado vem com 200 e igual ao da pasta. Sem ele, o canto mostra "teste" sem o número
+  do envio. Para conferir um envio: o `RELEASE` do `sw.js` publicado (`curl`) e a página aberta no
+  painel. Logo depois de um envio, o GitHub pode responder 503 em alguns arquivos por alguns
+  segundos: recarregue.
 - Alertas do Guardião e ficha: `node --test tests/alertas.test.js tests/ficha.test.js` (na pasta do
   projeto; o Node 24 lê os arquivos do app como módulos sem precisar de package.json, mas não aceita
   só a pasta `tests/`: liste os arquivos). Para testar o "Salvar em arquivo" no navegador sem baixar

@@ -5,7 +5,7 @@ import { DIE_KINDS, D100 } from './core/dice-sets.js';
 import { createFormulas, MAX_DICE } from './core/formula.js';
 import { createDieModel } from './core/polyhedra.js';
 import { THEMES, DEFAULT_THEME } from './themes/index.js';
-import { VERSION, PLACE } from './version.js';
+import { APP_NAME, VERSION, PLACE } from './version.js';
 import { holdRepeat, closeOnBackdrop } from './lib/util.js';
 import { createRoomPanel } from './room-panel.js';
 
@@ -17,19 +17,18 @@ const hint = $('hint'), verdict = $('verdict'), tray = $('tray');
 const modesBox = $('modes'), composeBox = $('compose'), sheet = $('sheet');
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-// o nome do app e a versão, pequenos no canto de baixo; fora do endereço oficial, diz também onde o
-// app está aberto e, no de teste, o número do envio (o RELEASE do sw.js), para saber se a versão nova
-// já chegou. O nome vem do tema e o número do envio, do sw.js: cada um chega quando pode.
-const shown = { name: '', release: 0 };
-const showVersion = change => {
-  Object.assign(shown, change);
-  $('version').textContent = (shown.name ? `${shown.name} · ` : '') + `v${VERSION}` +
-    (PLACE === 'oficial' ? '' : ` · ${PLACE}${shown.release ? ` ${shown.release}` : ''}`);
+// o nome do app, na aba e no canto de baixo, junto com a versão; fora do endereço oficial, o canto diz
+// também onde o app está aberto e, no de teste, o número do envio (o RELEASE do sw.js), para saber se
+// a versão nova já chegou
+document.title = APP_NAME + (PLACE === 'teste' ? ' (teste)' : '');
+$('appTitle').textContent = APP_NAME;
+const showVersion = release => {
+  $('version').textContent = `${APP_NAME} · v${VERSION}` + (PLACE === 'oficial' ? '' : ` · ${PLACE}${release ? ` ${release}` : ''}`);
 };
 showVersion();
 $('version').dataset.place = PLACE;
 if (PLACE !== 'oficial' && navigator.serviceWorker?.controller) {
-  navigator.serviceWorker.addEventListener('message', ev => { if (ev.data?.release) showVersion({ release: ev.data.release }); });
+  navigator.serviceWorker.addEventListener('message', ev => { if (ev.data?.release) showVersion(ev.data.release); });
   navigator.serviceWorker.startMessages();
   navigator.serviceWorker.controller.postMessage('release');
 }
@@ -57,9 +56,6 @@ function loadStylesheet(href) {
 
 /* ---------------------------------------------------------------- tema */
 const theme = (await THEMES[DEFAULT_THEME]()).default;
-document.title = theme.title + (PLACE === 'teste' ? ' (teste)' : '');
-$('appTitle').textContent = theme.title;
-showVersion({ name: theme.title });
 hint.textContent = theme.texts.loading;
 await Promise.race([loadStylesheet(theme.css), wait(3000)]);
 await Promise.race([Promise.all(theme.fonts.map(f => document.fonts.load(f).catch(() => {}))), wait(2500)]);

@@ -10,7 +10,7 @@ import { toMarkdown, fromMarkdown, fileName } from './sheet-file.js';
 // e a leitura do resultado ficam em src/core e não mudam de um tema para outro.
 export default {
   id: 'arkham',
-  title: 'Dados de Arkham',
+  title: 'Arkham',   // o nome do tema, para quando houver outros (o nome do app fica em src/version.js)
   css: new URL('./theme.css', import.meta.url).href,
   // fontes que precisam estar carregadas antes de pintar os números nos dados
   fonts: ['700 120px Cinzel', '400 16px "IM Fell English SC"', '400 16px "Special Elite"'],
