@@ -155,7 +155,7 @@ plano completo está em `docs/plano-mesa-compartilhada.md`).
 
 ## Ficha do investigador
 
-No endereço de teste (envio "teste 19"), ainda não publicada. O botão **Ficha**, no alto, abre a
+No endereço de teste (desde o envio "teste 19"), ainda não publicada. O botão **Ficha**, no alto, abre a
 ficha do investigador: um formulário como a ficha de papel da 7ª edição, com as contas já feitas.
 Funciona dentro e fora de uma mesa.
 
@@ -209,9 +209,11 @@ O app tem dois endereços:
 | **Oficial** | https://webersoncosta.github.io/Dados-de-Arkham/ | A versão publicada, que os amigos usam |
 | **Teste** | https://webersoncosta.github.io/Dados-de-Arkham-teste/ | A próxima versão, para testar antes de publicar |
 
-O número da versão aparece pequeno no canto de baixo da tela, à direita (por exemplo, `v1.1`).
-No endereço de teste ele vem em vermelho, com a palavra "teste" e o número do envio
-(`v1.1 · teste 5`). Esse número sobe a cada envio: é o jeito de saber se a versão nova já chegou.
+O nome do app e o número da versão aparecem pequenos no canto de baixo da tela, à direita (por
+exemplo, `Dados de Arkham · v1.7`; até a 1.6, só o número, e o nome ficava grande no alto da tela).
+No endereço de teste eles vêm em vermelho, com a palavra "teste" e o número do envio
+(`Dados de Arkham · v1.7 · teste 20`). Esse número sobe a cada envio: é o jeito de saber se a
+versão nova já chegou.
 
 **O fluxo**
 

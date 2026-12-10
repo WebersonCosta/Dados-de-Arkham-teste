@@ -46,7 +46,7 @@ function extraTens(tone, count) {
 // Entra nas fórmulas como qualquer outro dado (por exemplo, "1d3 + 1d4").
 export const kinds = {
   d3: {
-    name: 'd3', subtitle: 'Três faces (rolado com um d6)', shape: 'd6', faces: 6,
+    name: 'd3', shape: 'd6', faces: 6,
     points: v => Math.ceil(v / 2),
     explain: 'no 1d3, o d6 vale: 1-2 → 1 · 3-4 → 2 · 5-6 → 3'
   }

@@ -28,7 +28,7 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 | | Versão | Onde |
 | --- | --- | --- |
 | Oficial | **1.6**, publicada em 15/11/2026 | `main` = tag `v1.6` (0ab8abf), https://webersoncosta.github.io/Dados-de-Arkham/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
-| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador), primeiro envio, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 19` |
+| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador), primeiro envio, e o alto da tela sem o nome do app, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 20` |
 
 Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b) e `v1.6` (0ab8abf). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
@@ -40,7 +40,33 @@ Guardião (SAN e PV) e tirar um lugar da mesa. A 1.5 ajustou os alertas (o aviso
 histórico só apaga no "Apagar") e consertou a folha dos valores que fechava ao clicar num campo, no
 PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa).
 
-- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 20.
+- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 21.
+- **O nome do app (envio `teste 20`, 10/12/2026).** Weberson perguntou se fazia sentido manter o
+  nome tão grande no alto da tela, pensando em tirar, e se ainda dava tempo de trocar o nome do app.
+  Feito a pedido dele: o nome e a linha embaixo dele ("Teste percentual · d100", que repetia a
+  bandeja) saíram do alto, e o nome foi, pequeno, para o canto de baixo, junto com a versão (veja
+  "Atualizações e os dois endereços" e "Cabeçalho"). Em 360 px, o alto passou de 77 para 43 px, os
+  quatro botões cabem numa linha (também em 320 px, com o "Mesa · 7") e a mesa dos dados ganhou 34
+  px. A troca do nome continua em aberto:
+  - Weberson quer outros sistemas depois (Ordem Paranormal e talvez O Cordel do Reino do Sol
+    Encantado, projetos nacionais): o nome precisa servir para qualquer jogo. Ele gostou das três
+    sugestões de sorte e azar com humor: **BadLuck** (a ideia dele era BadLuck3D; o "3D" foi
+    desaconselhado, por ser comum em apps de dados e falar só dos dados), **Fumble** e **Azarão**.
+    Procurado na internet em 10/12/2026: nenhum rolador de dados ou app de RPG com esses nomes; há um
+    jogo pequeno "Bad Luck" no itch.io, vários jogos com "Fumble" no nome e um app de vídeo chamado
+    "Azar"; "azarão" é palavra comum no futebol e nas apostas.
+  - Falta decidir se muda só o nome que aparece (fácil: a tela, o ícone, os manifestos, o
+    `index.html`, o convite da mesa, o arquivo da ficha e os documentos) ou também o endereço, que vem
+    do nome do repositório. Trocado o repositório, o endereço antigo dá "página não encontrada" (o
+    GitHub redireciona o repositório, mas não o site do Pages): o antigo precisaria de uma página que
+    leva ao novo, e todos instalariam o ícone de novo (no Android os dados guardados continuam, porque
+    a origem é a mesma; no iPhone, o ícone novo começa vazio). O `index.html` descobre o lugar pelo
+    caminho e o `og:image` aponta para o endereço oficial: mudam junto. A mesa não muda (ela confere só
+    a origem, `https://webersoncosta.github.io`). Melhor junto com a publicação da 1.7. Os nomes que
+    ninguém vê (`arkham-*`, os caches, `mesa-arkham`) ficam, para não perder o que está guardado.
+  - Com outros sistemas, o nome do app deixa de ser o `theme.title` (hoje, "Dados de Arkham"): o app
+    terá o nome dele, e cada tema, o seu.
+  - Evitar "Call of Cthulhu" e "Chamado de Cthulhu" no nome (marca da Chaosium).
 - **A ficha do investigador (fase 4, primeiro envio; `teste 19`, 10/12/2026).** Weberson, lendo o
   capítulo 3 do livro, decidiu criar a ficha dentro do app (o caminho B do debate, que está no plano,
   "Fase 4"), e não só carregar um Markdown pronto: um formulário com as contas feitas, preenchido
@@ -301,8 +327,10 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
   `id`), cópias guardadas com nomes diferentes (cada um só apaga as suas) e preferências
   separadas (`arkham-dice-prefs` e `arkham-dice-prefs-teste`). O `index.html` descobre onde está
   pelo caminho e marca `data-place` (`oficial`, `teste` ou `local`).
-- O número no canto: `vX.Y` no oficial (`v1.1`); `vX.Y · teste N` no teste, em que N é o
-  `RELEASE` (`v1.1 · teste 5`).
+- O nome e o número no canto (`showVersion`, em `main.js`): `Dados de Arkham · vX.Y` no oficial;
+  `Dados de Arkham · vX.Y · teste N` no teste, em que N é o `RELEASE`. O nome (o `theme.title`) chega
+  quando o tema carrega, e o número do envio, quando o `sw.js` responde. Até a 1.6, só o número
+  (`v1.1`, `v1.1 · teste 5`): o nome ficava grande no alto.
 
 **Ícones** (desde o envio `teste 17`, a pedido de Weberson)
 - A logo é `icons/logo3D.jpg` (1024 × 1024, dada por Weberson): o d20 de osso com o olho verde, os
@@ -400,9 +428,10 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
   (`texts.guardian` = "Guardião", `texts.character` = "investigador"), porque são termos de Call
   of Cthulhu. "Sair da mesa" guarda o lugar; o "Encerrar a mesa" do Guardião (previsto para o
   passo 5, trazido antes porque o Guardião precisa de uma saída) pede confirmação e apaga a mesa.
-- Cabeçalho: o título não quebra mais; em tela estreita os botões descem, e o "Mesa", último da
-  fila, fica embaixo do "Som" e do "Ambiente". Medido em 375 e 360 px: título numa linha,
-  subtítulo inteiro, cabeçalho de 58 para 78 px.
+- Cabeçalho: desde o envio `teste 20`, só os botões, à direita, numa linha (cabem em 320 px, com o
+  "Mesa · 7"); o nome do app fica no canto de baixo, com a versão, e num `h1` escondido (`.sr-only`)
+  para os leitores de tela. Antes, o título ficava à esquerda, numa linha só, e em tela estreita os
+  botões desciam para uma segunda linha (78 px de cabeçalho em 360 px).
 - Duas folhas e um painel: a folha de entrar/criar (no alto, por causa do teclado) fica aberta
   até a mesa responder ("Entrando na mesa…"; um erro aparece nela; fechar desiste de entrar). Dentro
   da mesa, o painel (código, convite, quem está, rolagens, sair) é uma gaveta no celular; com a
@@ -590,9 +619,8 @@ debate e o que ficou combinado no plano, "Fase 4")
   acima dele, e o campo em uso continua à vista); o alto, com "Fechar" e os avisos, fica sempre à
   vista; campos com letra de 16 px (o iPhone não aproxima); o Enter passa para o próximo campo; no
   celular (até 480 px) as características ficam só com a sigla; perícias em duas colunas a partir de
-  720 px. O cabeçalho do app ganhou o botão "Ficha" (antes do "Mesa"): em 360 e 375 px os quatro
-  ficam em duas linhas (até 400 px os botões ficam mais justos), e em 320 px o título encolhe um pouco
-  para isso (`max-width: 340px`).
+  720 px. O cabeçalho do app ganhou o botão "Ficha" (antes do "Mesa"); desde o envio `teste 20`, sem
+  o nome no alto, os quatro cabem numa linha.
 - Testes: `tests/ficha.test.js` (as contas nos limites, as épocas, os pontos, os contadores
   acompanhando a ficha, `cleanSheet` e o arquivo indo e voltando, também com CRLF e mudado à mão).
 
@@ -679,7 +707,11 @@ rótulo, os valores e a ficha)
 
 - **Outros temas**: por exemplo um de fantasia para D&D, com crítico no d20 (20 é crítico, 1 é
   falha) e vantagem/desvantagem (o exemplo está no README). Copiar `src/themes/arkham`, trocar
-  visual, sons, textos e `rules.js`, e registrar o tema em `src/themes/index.js`.
+  visual, sons, textos e `rules.js`, e registrar o tema em `src/themes/index.js`. Weberson quer,
+  depois, sistemas nacionais: Ordem Paranormal e talvez O Cordel do Reino do Sol Encantado (dito em
+  10/12/2026). Como no Arkham, só os termos e os números das regras, com textos e visual próprios: os
+  jogos têm donos. É por isso que o nome novo do app precisa servir para qualquer jogo (veja "O nome
+  do app", em "Estado atual").
 - **Nível de sucesso**: o nível de sucesso da 7ª edição no d100: crítico (01), extremo (até 1/5 da
   perícia), difícil (até a metade), normal (até a perícia), fracasso, e desastre (100, ou 96 a 100
   quando a perícia é menor que 50). Desde 14/11/2026 entra com a ficha, no segundo degrau (fase 5 da

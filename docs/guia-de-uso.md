@@ -3,8 +3,8 @@
 Atualizado em 10/12/2026: versão oficial **1.6**, publicada em 15/11/2026, com a logo nova, em 3D,
 nos ícones do app e na prévia dos links (veja "Instalar na tela inicial"). A 1.4 e a 1.5, de
 14/11/2026, trouxeram para a mesa compartilhada os alertas do Guardião e o "Tirar alguém" (veja "Mesa
-compartilhada"). O endereço de teste (envio "teste 19") já tem a **ficha do investigador**, ainda não
-publicada (veja "Ficha do investigador").
+compartilhada"). O endereço de teste (envio "teste 20") já tem a **ficha do investigador** e o alto
+da tela sem o nome do app, ainda não publicados (veja "Ficha do investigador" e "A tela").
 
 O Dados de Arkham é um rolador de dados 3D para RPG, feito para *Call of Cthulhu* (7ª edição). Os
 dados caem numa mesa de madeira, à luz de velas, e o resultado é a face que ficou para cima, como
@@ -35,11 +35,12 @@ e até 6 jogadores podem rolar juntos, cada um no seu aparelho, pela **mesa comp
 | | Endereço | Versão | O que tem |
 | --- | --- | --- | --- |
 | **Oficial** | https://webersoncosta.github.io/Dados-de-Arkham/ | 1.6 | Tudo o que está neste guia |
-| **Teste** | https://webersoncosta.github.io/Dados-de-Arkham-teste/ | 1.6 (teste 18) | A mesma versão; é onde as próximas novidades aparecem primeiro, para testar |
+| **Teste** | https://webersoncosta.github.io/Dados-de-Arkham-teste/ | 1.7 em preparo (teste 20) | A próxima versão: é onde as novidades aparecem primeiro, para testar |
 
 - O número da versão aparece pequeno no canto de baixo da tela, à direita: **v1.6** no oficial e
-  **v1.6 · teste 18** no teste, em vermelho. O número depois de "teste" sobe a cada envio: é o
-  jeito de saber se a versão nova já chegou.
+  **Dados de Arkham · v1.7 · teste 20** no teste, em vermelho (no teste, o nome do app vai junto,
+  porque saiu do alto da tela). O número depois de "teste" sobe a cada envio: é o jeito de saber se
+  a versão nova já chegou.
 - Os dois endereços não se misturam. Cada um guarda à parte as preferências, as fórmulas favoritas
   e a cópia para usar sem internet. Instalado, o oficial se chama **Arkham** e o teste, **Arkham
   Teste**.
@@ -79,9 +80,10 @@ logo nova. Os apps de conversa podem mostrar a imagem antiga por algumas horas d
 
 ## 3. A tela
 
-- **No alto:** o nome do app e, embaixo dele, o que está escolhido ("Teste percentual · d100",
-  "Vários dados"…). À direita, os botões **Som**, **Ambiente**, **Ficha** (por enquanto, só no
-  endereço de teste) e **Mesa**.
+- **No alto, à direita:** os botões **Som**, **Ambiente**, **Ficha** (por enquanto, só no endereço
+  de teste) e **Mesa**. Na versão 1.6, o nome do app ainda aparece grande no alto, à esquerda, com o
+  que está escolhido embaixo dele ("Teste percentual · d100"…); no endereço de teste os dois já
+  saíram, para os dados terem mais espaço, e o nome foi, pequeno, para o canto de baixo.
 - **No meio:** a mesa de madeira, com velas, um livro antigo e papéis. É ali que os dados caem.
 - **Embaixo, a bandeja:** os dados **D4, D6, D8, D10, D12, D20** e **D100**. Logo acima deles:
   - com o d100 escolhido: **penalidade 2 · 1**, **Normal** e **bônus 1 · 2**;
@@ -90,7 +92,8 @@ logo nova. Os apps de conversa podem mostrar a imagem antiga por algumas horas d
 - **Dentro de uma mesa compartilhada**, aparece mais uma linha acima da bandeja:
   quem vê a rolagem, **Rótulo**, **Rolagens** e, para os jogadores, os valores do investigador
   (**PV · SAN**).
-- **No canto de baixo, à direita:** o número da versão.
+- **No canto de baixo, à direita:** o número da versão (no endereço de teste, junto com o nome do
+  app).
 
 ## 4. Rolar os dados
 
@@ -410,7 +413,7 @@ aparelho diferente, e o título da aba mostra quem é quem.
 
 ## 10. Ficha do investigador
 
-*No endereço de teste (envio "teste 19"), ainda não publicada.*
+*No endereço de teste (desde o envio "teste 19"), ainda não publicada.*
 
 O botão **Ficha**, no alto, abre a ficha do investigador: um formulário como a ficha de papel da 7ª
 edição, com as contas já feitas. Funciona dentro e fora de uma mesa, e é preenchido digitando (o app

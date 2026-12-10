@@ -60,7 +60,6 @@ export function createFormulas(themeKinds = {}) {
     const lone = dice.length === 1 && !f.fixed;
     return {
       id: text(f, ''), name: text(f),
-      subtitle: dice.length === 1 ? kinds[f.groups[0].kind].subtitle : 'Vários dados',
       dice,
       combine(values) {
         const rolled = values.map((v, i) => {
