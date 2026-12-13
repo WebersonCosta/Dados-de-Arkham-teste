@@ -136,6 +136,74 @@ test('a ficha guardada ou lida de fora fica só com o que vale', () => {
   assert.deepEqual(S.cleanSheet('lixo'), S.emptySheet());
 });
 
+test('armas: o valor vem da perícia, a da ficha ou a da lista do livro', () => {
+  const sheet = S.emptySheet('1920'), at = skill => S.weaponValue(sheet, { skill });
+  assert.equal(S.weaponValue(sheet, S.UNARMED), 25);       // Lutar (Briga), em branco: o valor inicial
+  sheet.skills.brawl = { value: 60 };
+  assert.equal(S.weaponValue(sheet, S.UNARMED), 60);
+  assert.equal(at('Armas de Fogo (Pistolas)'), 20);
+  assert.equal(at('Lutar (Espadas)'), 20);                 // fora da ficha: o valor inicial da lista
+  extra(sheet, 'Lutar (Espadas)', { value: 45 });
+  assert.equal(at('Lutar (Espadas)'), 45);
+  extra(sheet, '', { name: 'Boleadeira', value: 33 });      // uma perícia escrita à mão
+  assert.equal(at('Boleadeira'), 33);
+  assert.equal(at('Escutar'), null);
+  assert.equal(S.weaponValue(sheet, {}), null);
+  const { here, rest } = S.weaponSkills(sheet);
+  assert.deepEqual(here.map(s => s.name), ['Armas de Fogo (Pistolas)', 'Armas de Fogo (Rifles/Espingardas)', 'Arremessar', 'Lutar (Briga)',
+    'Lutar (Espadas)', 'Boleadeira']);
+  assert.ok(rest.some(s => s.name === 'Armas de Fogo (Submetralhadoras)') && !rest.some(s => s.name === 'Lutar (Espadas)'));
+  for (let i = 0; i < S.MAX_WEAPONS; i++) assert.equal(S.addWeapon(sheet).id, `w${i + 1}`);
+  assert.equal(S.addWeapon(sheet), null);
+});
+
+test('armas: o Dano Extra no lugar do DX', () => {
+  assert.equal(S.damageWith('1d3 + DX', '+1d4'), '1d3 + 1d4');
+  assert.equal(S.damageWith('1d8+dx', '−1'), '1d8 − 1');
+  assert.equal(S.damageWith('1d8 + DX', 'Nenhum'), '1d8');
+  assert.equal(S.damageWith('1d8+DX ou 1d10+DX', '+2d6'), '1d8 + 2d6 ou 1d10 + 2d6');
+  for (const [text, bonus] of [['1d10', '+1d4'], ['1d8+DX/2', '+1d4'], ['1d8 + DX / 2', '+1d4'], ['1d8 + DX', null], [undefined, '+1d4']]) {
+    assert.equal(S.damageWith(text, bonus), null, String(text));
+  }
+});
+
+test('o dinheiro sai do Nível de Crédito e da época', () => {
+  const at = (era, value) => { const w = S.wealth({ era, skills: { credit: { value } } }); return w && [w.spending, w.cash, w.assets].join(' · '); };
+  assert.equal(S.wealth(S.emptySheet()), null);
+  assert.equal(at('1920', 0), 'US$ 0,50 · US$ 0,50 · nenhum');
+  assert.equal(at('1920', 9), 'US$ 2 · US$ 9 · US$ 90');
+  assert.equal(at('1920', 10), 'US$ 10 · US$ 20 · US$ 500');
+  assert.equal(at('1920', 49), 'US$ 10 · US$ 98 · US$ 2.450');
+  assert.equal(at('1920', 70), 'US$ 50 · US$ 350 · US$ 35.000');
+  assert.equal(at('1920', 98), 'US$ 250 · US$ 1.960 · US$ 196.000');
+  assert.equal(at('1920', 99), 'US$ 5.000 · US$ 50.000 · US$ 5 milhões ou mais');
+  assert.equal(at('moderna', 0), 'US$ 10 · US$ 10 · nenhum');
+  assert.equal(at('moderna', 9), 'US$ 40 · US$ 180 · US$ 1.800');
+  assert.equal(at('moderna', 49), 'US$ 200 · US$ 1.960 · US$ 49.000');
+  assert.equal(at('moderna', 50), 'US$ 1.000 · US$ 5.000 · US$ 500.000');
+  assert.equal(at('moderna', 98), 'US$ 5.000 · US$ 39.200 · US$ 3.920.000');
+});
+
+test('armas, antecedentes, equipamento e dinheiro: só o que vale fica guardado', () => {
+  const s = S.cleanSheet({
+    weapons: [{ id: 'w2', name: '  Revólver   .38 ', damage: '1d10', foo: 1 }, { id: 'w2', skill: 'Lutar (Espadas)' }, { id: 'w9' }, 'lixo', null, { name: 5, ammo: '6' }],
+    story: { description: ' Alta. \r\n\r\n\r\n\r\n  Óculos   redondos. ', traits: 7, nope: 'x', phobias: '   ' },
+    gear: 'Lanterna\t\n  Caderno  ', money: { cash: ' US$  12 ', spending: 3, details: 'Casa\n\nCarro' }
+  });
+  assert.deepEqual(s.weapons, [{ id: 'w2', name: 'Revólver .38', damage: '1d10' }, { id: 'w1', skill: 'Lutar (Espadas)' }, { id: 'w3', ammo: '6' }]);
+  assert.deepEqual(s.story, { description: 'Alta.\n\nÓculos redondos.' });
+  assert.equal(s.gear, 'Lanterna\nCaderno');
+  assert.deepEqual(s.money, { cash: 'US$ 12', details: 'Casa\n\nCarro' });
+  const full = S.cleanSheet({ weapons: Array.from({ length: 30 }, () => ({ name: 'A'.repeat(99) })), story: { people: 'é'.repeat(5000) }, gear: 'x\n'.repeat(5000) });
+  assert.equal(full.weapons.length, S.MAX_WEAPONS);
+  assert.equal(full.weapons[0].name.length, 30);
+  assert.equal(full.story.people.length, S.MAX_STORY);
+  assert.ok(full.gear.length <= S.MAX_GEAR);
+  // uma ficha de antes deste envio, sem nada disso, continua valendo
+  const { weapons, story, gear, money, ...old } = S.emptySheet('moderna');
+  assert.deepEqual(S.cleanSheet(old), S.emptySheet('moderna'));
+});
+
 function sample() {
   const sheet = S.emptySheet('moderna');
   sheet.info = { player: 'Weberson', occupation: 'Antiquário', age: '42', residence: 'Arkham' };
@@ -155,6 +223,14 @@ function sample() {
   extra(sheet, '', { name: 'Cartografia', value: 30 });   // "Outra perícia…": o nome escrito à mão
   extra(sheet, 'Ciência (Física)', { value: 11 });
   sheet.occupation = { formula: 'dex' };
+  Object.assign(S.addWeapon(sheet), { name: 'Revólver .38', skill: 'Armas de Fogo (Pistolas)', damage: '1d10', range: '15 m', attacks: '1 (3)', ammo: '6', malfunction: '100' });
+  Object.assign(S.addWeapon(sheet), { name: 'Bengala-espada', skill: 'Lutar (Espadas)', damage: '1d6 + DX' });
+  sheet.story = {
+    description: 'Alta, cabelos presos.\nÓculos redondos.\n\nManca da perna esquerda.', beliefs: '# não é um título\n| nem uma tabela |\n\\# nem isto',
+    traits: 'Curiosidade sem freio', encounters: '- um vulto no farol\n- a coisa do poço'
+  };
+  sheet.gear = 'Lanterna\nCaderno de campo\n\n- Corda (10 m)\n#1 da lista';
+  sheet.money = { cash: 'US$ 12', details: 'Casa em French Hill.\nCarro velho.' };
   return S.cleanSheet(sheet);
 }
 const counters = { hp: { max: 12, cur: 9 }, san: { max: 95, cur: 60 }, luck: { max: 99, cur: 55 }, mp: { max: 14, cur: 14 } };
@@ -168,11 +244,37 @@ test('Markdown: a ficha vai e volta igual', () => {
   assert.match(text, /^\| Ciência \(Química\) \| 41 \| 20 \| 8 \| 1 \|  \|$/m);
   assert.match(text, /^\| Dano Extra \| Nenhum \|$/m);
   assert.match(text, /^\| Ocupação \(EDU × 2 \+ DES × 2\) \| 270 \|$/m);
+  assert.match(text, /^\| Desarmado \| Lutar \(Briga\) \| 25 \| 12 \| 5 \| 1d3 \+ DX \|  \| 1 \|  \|  \|$/m);
+  assert.match(text, /^\| Bengala-espada \| Lutar \(Espadas\) \| 40 \| 20 \| 8 \| 1d6 \+ DX \|/m);
+  assert.match(text, /^\| Nível de gastos \| US\$ 200 \| US\$ 200 \|$/m);
+  assert.match(text, /^\| Dinheiro \| US\$ 12 \| US\$ 1.600 \|$/m);
+  assert.match(text, /^### Fobias e manias$/m);
+  assert.match(text, /^- Caderno de campo$/m);
   const back = fromMarkdown(text);
   assert.equal(back.name, 'Ana Souza');
   assert.deepEqual(back.sheet, sheet);
   assert.deepEqual(back.counters, counters);
   assert.deepEqual(fromMarkdown(text.replace(/\n/g, '\r\n')).sheet, sheet);   // arquivo salvo no Windows
+  assert.deepEqual(fromMarkdown(text.replace(/ +$/gm, '')).sheet, sheet);       // um editor que tira os espaços do fim das linhas
+  const blank = S.emptySheet('moderna');
+  assert.deepEqual(fromMarkdown(toMarkdown({ name: 'Zé', sheet: blank })).sheet, blank);
+});
+
+test('Markdown: as armas e os textos mudados num editor', () => {
+  let text = toMarkdown({ name: 'Ana Souza', sheet: sample(), counters });
+  text = text.replace('| Desarmado | Lutar (Briga) | 25 |', '| Desarmado | Lutar (Briga) | 99 |')
+    .replace(/^\| Bengala-espada .*$/m, '| Adaga | arremessar |  |  |  | 1d4 + 2 + DX/2 | — | 1 |\n| Desarmado | Lutar (Karatê) |')
+    .replace('### Fobias e manias\n', '### Fobias e manias\n\nMedo de altura,\ndesde o farol.\n')
+    .replace('- Caderno de campo', '* Caderno\nLápis')
+    .replace('| Patrimônio | US$ 40.000 |', '| Patrimônio | uma casa |').replace('| Nível de Crédito | 40 |', '| Nível de Crédito | 60 |');
+  const { sheet } = fromMarkdown(text);
+  assert.deepEqual(sheet.weapons.slice(1), [{ id: 'w2', name: 'Adaga', skill: 'Arremessar', damage: '1d4 + 2 + DX/2', attacks: '1' },
+    { id: 'w3', name: 'Desarmado', skill: 'Lutar (Karatê)' }]);
+  assert.equal(S.weaponValue(sheet, S.UNARMED), 25, 'o valor da arma é o da perícia, e não o da tabela das armas');
+  assert.equal(sheet.story.phobias, 'Medo de altura,\ndesde o farol.');
+  assert.equal(sheet.gear, 'Lanterna\nCaderno\nLápis\n\n- Corda (10 m)\n#1 da lista');
+  assert.deepEqual(sheet.money, { cash: 'US$ 12', assets: 'uma casa', details: 'Casa em French Hill.\nCarro velho.' });   // o gasto segue o Nível de Crédito novo
+  assert.equal(S.wealth(sheet).spending, 'US$ 1.000');
 });
 
 test('Markdown mudado num editor de texto', () => {

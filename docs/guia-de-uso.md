@@ -3,9 +3,9 @@
 Atualizado em 13/12/2026: versão oficial **1.6**, publicada em 15/11/2026, com a logo nova, em 3D,
 nos ícones do app e na prévia dos links (veja "Instalar na tela inicial"). A 1.4 e a 1.5, de
 14/11/2026, trouxeram para a mesa compartilhada os alertas do Guardião e o "Tirar alguém" (veja "Mesa
-compartilhada"). O endereço de teste (envio "teste 24") já tem a **ficha do investigador**, num papel
-antigo e claro, que também se salva em **PDF**, o alto da tela sem o nome do app e o **nome novo do
-app, BadLuck**, ainda não publicados (veja "Ficha do investigador" e "A tela").
+compartilhada"). O endereço de teste (envio "teste 25") já tem a **ficha do investigador**, frente e
+verso, num papel antigo e claro, que também se salva em **PDF**, o alto da tela sem o nome do app e o
+**nome novo do app, BadLuck**, ainda não publicados (veja "Ficha do investigador" e "A tela").
 
 O BadLuck é um rolador de dados 3D para RPG, feito para *Call of Cthulhu* (7ª edição). Até a versão
 1.6, ele se chamava **Dados de Arkham**, o nome que o endereço oficial ainda mostra. Os
@@ -40,7 +40,7 @@ e até 6 jogadores podem rolar juntos, cada um no seu aparelho, pela **mesa comp
 | **Teste** | https://webersoncosta.github.io/Dados-de-Arkham-teste/ | 1.7 em preparo (teste 20) | A próxima versão: é onde as novidades aparecem primeiro, para testar |
 
 - O número da versão aparece pequeno no canto de baixo da tela, à direita: **v1.6** no oficial e
-  **BadLuck · v1.7 · teste 24** no teste, em vermelho (no teste, o nome do app vai junto, porque
+  **BadLuck · v1.7 · teste 25** no teste, em vermelho (no teste, o nome do app vai junto, porque
   saiu do alto da tela). O número depois de "teste" sobe a cada envio: é o jeito de saber se a
   versão nova já chegou.
 - Os dois endereços não se misturam. Cada um guarda à parte as preferências, as fórmulas favoritas
@@ -424,7 +424,12 @@ não rola as características por você).
 Desde o envio "teste 22", a ficha aparece num **papel antigo**, claro e amarelado, com tinta escura,
 para ler sem cansar a vista. O resto do app continua escuro, à luz das velas.
 
-**Preencher**
+Desde o envio "teste 25", a ficha tem os dois lados, como a de papel. Os botões **Frente** e **Verso**,
+no alto, trocam de lado, e cada lado volta para onde você tinha parado. Na frente ficam as
+características, os valores, as armas e as perícias; no verso, os antecedentes, o equipamento e o
+dinheiro.
+
+**Preencher a frente**
 
 - **Época:** no alto, **Década de 1920** ou **Era Moderna**. As contas são as mesmas; a época só muda
   as perícias que já vêm na ficha. A moderna tem Eletrônica e Usar Computadores e não traz Cavalgar
@@ -437,6 +442,13 @@ para ler sem cansar a vista. O resto do app continua escuro, à luz das velas.
   inicial (o POD). A **Sorte** é a que você rolou: escreva no campo dela. O campo de cada um é o valor
   atual, o mesmo da mesa.
 - **Combate:** Dano Extra e Corpo (pela FOR e o TAM) e Esquivar.
+- **Armas:** o **Desarmado** já vem pronto, com o valor de Lutar (Briga). **＋ Adicionar arma** abre um
+  quadro para cada uma: o nome, a perícia que ela usa, o dano, o alcance, os ataques, a munição e o
+  defeito (copie da tabela de armas do livro). O valor, a metade e o quinto são os da perícia: mudando a
+  perícia, a arma acompanha. A lista de perícias da arma mostra primeiro as que estão na ficha; as
+  outras valem o valor inicial.
+  - No dano, escreva **DX** onde entra o Dano Extra, como em `1d8 + DX`: o app mostra a conta pronta
+    embaixo (`1d8 + 1d4`). Uma conta como `DX/2` fica como foi escrita.
 - **Perícias:** em branco, cada perícia fica com o valor inicial, que aparece ao lado do nome. Escreva
   o valor final de quem recebeu pontos. A caixinha à esquerda marca a perícia usada com sucesso, para
   a evolução (o Mythos de Cthulhu e o Nível de Crédito não têm). Em Arte e Ofício, Ciência, Língua,
@@ -448,7 +460,17 @@ para ler sem cansar a vista. O resto do app continua escuro, à luz das velas.
   × 2; ou **Outro valor**, escrito à mão). Os de interesse pessoal são INT × 2. **Distribuídos** soma
   o que cada perícia tem acima do valor inicial (o Mythos de Cthulhu não conta) e mostra quantos
   sobram, em vermelho se passou.
-- O **Enter** do teclado passa para o próximo campo.
+- O **Enter** do teclado passa para o próximo campo (nos textos do verso, ele quebra a linha).
+
+**Preencher o verso**
+
+- **Antecedentes:** os dez campos da ficha do livro, da descrição pessoal aos encontros com entidades
+  estranhas. Cada um cresce com o texto. Os quatro últimos (ferimentos, fobias, tomos e encontros)
+  costumam ficar em branco no começo: quem os preenche é o jogo.
+- **Equipamento e pertences:** um item por linha.
+- **Dinheiro e recursos:** o nível de gastos, o dinheiro e o patrimônio do começo saem do **Nível de
+  Crédito** (nas perícias, na frente) e da época, e aparecem apagados. Quando mudarem no jogo, escreva
+  por cima; apagando o que escreveu, volta a conta. Em **Detalhes**, de que é feito o patrimônio.
 
 **A ficha e a mesa**
 
@@ -458,7 +480,8 @@ para ler sem cansar a vista. O resto do app continua escuro, à luz das velas.
   maior), e nenhum valor passa do máximo novo.
 - Na mesa, a ficha do investigador com que você entrou aparece como "**· na mesa**", e o nome dela não
   muda (para trocar, saia da mesa).
-- A ficha nunca vai para a mesa nem para o Guardião: só os valores (PV, SAN, Sorte e PM) vão.
+- A ficha nunca vai para a mesa nem para o Guardião, nem a frente nem o verso: só os valores (PV, SAN,
+  Sorte e PM) vão.
 
 **Várias fichas, arquivo, PDF e apagar**
 
@@ -471,10 +494,12 @@ para ler sem cansar a vista. O resto do app continua escuro, à luz das velas.
   cores: o fundo claro ou escuro é o do programa em que você o abre.
 - **Abrir arquivo** lê uma ficha salva assim, também em outro aparelho. Se já existe uma ficha com o
   mesmo nome, o app pergunta antes de trocar.
-- **Salvar em PDF** (desde o envio "teste 23") faz uma folha A4 com a ficha inteira, no mesmo papel
-  claro e com as mesmas letras, para ler fora do app, mandar para alguém ou imprimir. O PDF é salvo do
-  mesmo jeito que o arquivo.
+- **Salvar em PDF** (desde o envio "teste 23") faz uma folha A4, frente e verso, com a ficha inteira, no
+  mesmo papel claro e com as mesmas letras, para ler fora do app, mandar para alguém ou imprimir. O PDF
+  é salvo do mesmo jeito que o arquivo.
   - Os números mais escuros são os que você escreveu; os mais claros, o valor inicial.
+  - As linhas que sobram, nas armas e no verso, são para escrever à mão depois de imprimir. Se os textos
+    não couberem no verso, a ficha continua em outra página.
   - Na impressão, o papel antigo fica de fora e a folha sai branca, para não gastar tinta. Isso depende
     do leitor de PDF: alguns imprimem o papel junto.
   - O app **não** abre o PDF de volta: para levar a ficha para outro aparelho, use **Salvar em
@@ -603,12 +628,14 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 
 **Ficha do investigador** (no endereço de teste)
 
-- Ainda não tem as armas nem a página 2 (antecedentes, equipamento, dinheiro): vêm no próximo envio,
-  na tela e no PDF.
+- Até 12 armas (fora o Desarmado), 40 perícias a mais, 1.000 letras em cada antecedente e 1.500 no
+  equipamento. O app não traz a lista de armas do livro: os dados de cada uma são escritos à mão.
+- Da ficha de papel, ficaram de fora o quadro dos companheiros investigadores e o resumo das regras.
 - É preenchida digitando: o app não rola as características, não aplica as mudanças da idade nem
   confere se os pontos foram para as perícias da ocupação. Ele só faz as contas e soma os pontos.
-- As contas de Dano Extra, Corpo e Movimento e as fórmulas de ocupação seguem as regras da 7ª edição
-  que conferimos fora do livro: vale conferir com as tabelas do livro.
+- As contas de Dano Extra, Corpo e Movimento, as fórmulas de ocupação e o dinheiro do começo (pelo Nível
+  de Crédito) seguem as regras da 7ª edição que conferimos fora do livro: vale conferir com as tabelas do
+  livro.
 - Fica só no aparelho: para outro aparelho, salve em arquivo e abra lá.
 - O Guardião não vê as fichas, só os valores.
 - O app faz um PDF, mas não lê nenhum: nem o que ele mesmo fez, nem uma ficha em PDF já preenchida.
@@ -624,6 +651,8 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 | O botão **PV · SAN** está pulsando | O investigador ainda não tem valores: toque nele e escreva os máximos (ou preencha a ficha) |
 | Os máximos aparecem tracejados e não mudam | Eles vêm da ficha: mude a característica na ficha (botão **Ficha**) |
 | Os valores da ficha não aparecem na mesa | A ficha precisa ter o mesmo nome com que você entrou na mesa |
+| Uma arma mostra "—" no lugar do valor | Escolha a perícia que ela usa; "(fora da ficha)" quer dizer que a perícia foi tirada da ficha |
+| O dinheiro do verso mostra "—" | Escreva o Nível de Crédito, nas perícias da frente: o começo sai dele |
 | "Esse arquivo não parece uma ficha do app." | Abra um arquivo `.md` salvo pelo **Salvar em arquivo** (o PDF não serve para isso) |
 | O PDF saiu com letras simples, de máquina de escrever | O primeiro PDF do aparelho precisa de internet, para buscar as letras da ficha: conecte e salve de novo |
 | "Pronto! Toque de novo para salvar." (no iPhone) | O PDF demorou um pouco para ficar pronto: toque de novo em **Salvar em PDF** |
@@ -655,10 +684,9 @@ jogo é por voz no Discord, então só vale construir o que faz algo que a voz n
   publicados na versão 1.4 e ajustados na 1.5. As próximas novidades aparecem primeiro no endereço de
   teste.
 - **Em teste (fase 4), a ficha, primeiro degrau:** em vez de só carregar uma ficha pronta, a ficha é
-  criada dentro do app, com as contas feitas, salva e aberta em arquivo e salva em PDF (veja "Ficha do
-  investigador"). O próximo envio traz as armas e a página 2. Depois, talvez: rolar as
-  características com os dados, guiar a idade e a ocupação, o Guardião ver as fichas e ler uma ficha
-  em PDF já preenchida.
+  criada dentro do app, frente e verso, com as contas feitas, salva e aberta em arquivo e salva em PDF
+  (veja "Ficha do investigador"). Depois, talvez: rolar as características com os dados, guiar a idade e
+  a ocupação, o Guardião ver as fichas e ler uma ficha em PDF já preenchida.
 - **Fase 5, a ficha, segundo degrau:** perícias que se tocam para rolar, com o nível de sucesso.
 - **Fase 6, documentos e pistas:** o Guardião carrega imagens (mapas, cartas, fotos) e mostra para
   todos ou para jogadores escolhidos, com um "apontar" num ponto da imagem.

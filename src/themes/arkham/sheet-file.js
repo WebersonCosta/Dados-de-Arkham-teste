@@ -1,13 +1,15 @@
 import {
-  ERAS, IDENTITY, CHARACTERISTICS, SKILLS, EXTRAS, OCCUPATION, MAX_EXTRAS, MAX_SKILL, MAX_SPEC,
-  half, fifth, derived, skillRows, points, baseOf, valueOf, emptySheet, cleanSheet, cleanText
+  ERAS, IDENTITY, CHARACTERISTICS, SKILLS, EXTRAS, OCCUPATION, WEAPON, UNARMED, STORY, MONEY, MAX_EXTRAS, MAX_SKILL, MAX_SPEC,
+  half, fifth, derived, skillRows, points, baseOf, valueOf, weaponSkills, weaponValue, writtenWeapons, wealth,
+  emptySheet, cleanSheet, cleanText
 } from './sheet.js';
 import { counters as COUNTERS } from './rules.js';
 
 // A ficha do investigador num arquivo Markdown: para guardar, ler fora do app (as tabelas aparecem
 // arrumadas em qualquer visualizador de Markdown, e dá para ler até no bloco de notas) e abrir de
-// novo no app, em qualquer aparelho. Ao abrir, o app acha cada tabela pelo título da primeira coluna
-// e cada coluna pelo título dela, então dá para mudar um número num editor de texto.
+// novo no app, em qualquer aparelho. Ao abrir, o app acha cada tabela pelo título da primeira coluna,
+// cada coluna pelo título dela e cada texto (os antecedentes, o equipamento) pelo título que vem antes,
+// então dá para mudar um número ou um texto num editor.
 
 const MAX_NAME = 30;   // o mesmo limite do nome na mesa
 const CHECK = /^(x|✓|✔|sim|s|yes|true|1)$/i;
@@ -16,6 +18,10 @@ const cell = v => String(v ?? '').replace(/\|/g, '/').replace(/\s+/g, ' ').trim(
 const line = cells => `| ${cells.map(cell).join(' | ')} |`;
 const trio = v => (Number.isInteger(v) ? [v, half(v), fifth(v)] : ['', '', '']);
 const label = c => (c.short === c.name ? c.name : `${c.short} (${c.name})`);
+// Um texto de várias linhas. Uma linha que começa com # ou | ganha uma barra antes (\#), para não virar um
+// título ou uma tabela; os dois espaços no fim fazem o visualizador quebrar a linha onde ela quebra.
+const prose = text => (text || '').split('\n').map(row => row.replace(/^(?=[\\#|])/, '\\')).join('  \n').replace(/^ +$/gm, '');
+const plain = row => row.replace(/^\\(?=[\\#|])/, '');
 
 // record: { name, sheet, counters }, como guardado no aparelho.
 export function toMarkdown({ name, sheet, counters = {} }) {
@@ -23,7 +29,7 @@ export function toMarkdown({ name, sheet, counters = {} }) {
   const d = derived(sheet), p = points(sheet);
   const out = [`# ${cell(name)}`, '',
     `${era.title}: ficha de Chamado de Cthulhu (7ª edição) feita no app BadLuck. Para usar no app, ` +
-    'abra este arquivo pelo botão "Ficha". Os números podem ser mudados aqui mesmo.', ''];
+    'abra este arquivo pelo botão "Ficha". Os números e os textos podem ser mudados aqui mesmo.', ''];
   const table = (head, align, rows) => out.push(line(head), line(align), ...rows.map(line), '');
   const num = ['---', '---:', '---:', '---:', '---:', ':---:'];
 
@@ -39,6 +45,12 @@ export function toMarkdown({ name, sheet, counters = {} }) {
     ['SAN inicial', d.sanStart ?? ''], ['Movimento', d.move ?? ''], ['Dano Extra', d.damage ?? ''], ['Corpo', d.build ?? '']
   ]);
 
+  // o valor da arma é o da perícia dela: quem quiser mudar, muda na tabela das perícias
+  out.push('## Armas', '');
+  const [who, skill, ...rest] = WEAPON;
+  table([who.name, skill.name, 'Valor', 'Metade', 'Quinto', ...rest.map(f => f.name)], ['---', '---', '---:', '---:', '---:', ...rest.map(() => '---')],
+    [UNARMED, ...writtenWeapons(sheet)].map(w => [w.name, w.skill, ...trio(weaponValue(sheet, w)), ...rest.map(f => w[f.id])]));
+
   out.push('## Perícias', '');
   table(['Perícia', 'Valor', 'Metade', 'Quinto', 'Inicial', 'Melhoria'], num, skillRows(sheet)
     .filter(r => !r.extra?.custom || r.extra.name)
@@ -49,6 +61,18 @@ export function toMarkdown({ name, sheet, counters = {} }) {
     [`Ocupação (${p.formula.name})`, p.occupation ?? ''], ['Interesse pessoal (INT × 2)', p.personal ?? ''],
     ['Total', p.total], ['Distribuídos', p.spent]
   ]);
+
+  out.push('## Antecedentes', '');
+  for (const f of STORY) out.push(`### ${f.name}`, '', ...(sheet.story[f.id] ? [prose(sheet.story[f.id]), ''] : []));
+
+  out.push('## Equipamento e pertences', '');
+  if (sheet.gear) out.push(sheet.gear.split('\n').map(item => (item ? `- ${prose(item)}` : '')).join('\n'), '');
+
+  // como nas perícias: "Inicial" é a conta do app, e um valor igual a ele conta como não escrito
+  const made = wealth(sheet) || {};
+  out.push('## Dinheiro e recursos', '');
+  table(['Recurso', 'Valor', 'Inicial'], ['---', '---', '---'], MONEY.map(f => [f.name, sheet.money[f.id] || made[f.id], made[f.id]]));
+  out.push('### Detalhes', '', ...(sheet.money.details ? [prose(sheet.money.details), ''] : []));
   return out.join('\n');
 }
 
@@ -63,11 +87,16 @@ const byLabel = (list, text) => list.find(c => first(text) === norm(c.short) || 
 // O texto de um arquivo → { name, sheet, counters }; erro se não parece uma ficha. counters: os
 // valores da tabela "Valores derivados" ({ id: { max, cur } }), como estão no arquivo.
 export function fromMarkdown(text) {
-  const tables = [];
-  let title = '', table = null;
+  const tables = [], texts = Object.create(null);   // texts: as linhas de cada texto, pelo título ("antecedentes/fobias e manias")
+  let title = '', table = null, part = '', lines = null;
   for (const raw of String(text).replace(/^﻿/, '').split(/\r?\n/)) {
-    const row = raw.trim();
-    if (!title && /^#\s+\S/.test(row)) title = row.replace(/^#\s+/, '');
+    const row = raw.trim(), head = /^(#{1,6})\s+(\S.*)$/.exec(row);
+    if (head) {
+      const level = head[1].length, heading = head[2];
+      if (!title && level === 1) title = heading;
+      if (level < 3) part = norm(heading);
+      lines = texts[level < 3 ? part : `${part}/${norm(heading)}`] ||= [];
+    } else if (!row.startsWith('|')) lines?.push(row);
     if (!row.startsWith('|')) { table = null; continue; }
     const cells = row.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
     if (!table) tables.push(table = { head: cells.map(norm), rows: [] });
@@ -115,6 +144,29 @@ export function fromMarkdown(text) {
     if (!f) continue;
     sheet.occupation = { formula: f.id };
     if (f.id === 'other' && int(r[col(pts, 'valor')]) !== null) sheet.occupation.points = int(r[col(pts, 'valor')]);
+  }
+
+  // as armas: o Desarmado, na primeira linha, é do app; o valor vem da perícia, e o do arquivo não conta
+  const arms = find(h => h[0] === 'arma'), { here, rest } = weaponSkills(sheet);
+  for (const [n, r] of arms.rows.entries()) {
+    const weapon = {};
+    WEAPON.forEach((f, i) => { const v = r[i ? col(arms, norm(f.name)) : 0]; if (v && !/^[-–—]+$/.test(v)) weapon[f.id] = v; });
+    if (!Object.keys(weapon).length || (!n && norm(weapon.name) === norm(UNARMED.name))) continue;
+    const skill = [...here, ...rest].find(s => norm(s.name) === norm(weapon.skill));
+    if (skill) weapon.skill = skill.name;
+    sheet.weapons.push(weapon);
+    found++;
+  }
+
+  const read = key => (texts[key] || []).map(plain).join('\n');
+  for (const f of STORY) if ((sheet.story[f.id] = read(`antecedentes/${norm(f.name)}`)).trim()) found++;
+  sheet.gear = (texts['equipamento e pertences'] || []).map(row => plain(row.replace(/^[-*+]\s+/, ''))).join('\n');
+  sheet.money.details = read('dinheiro e recursos/detalhes');
+
+  const money = find(h => h[0] === 'recurso'), made = wealth(sheet) || {};
+  for (const r of money.rows) {
+    const f = MONEY.find(f => norm(f.name) === norm(r[0])), v = r[col(money, 'valor')];
+    if (f && v && ![made[f.id], r[col(money, 'inicial')]].some(m => norm(m) === norm(v))) sheet.money[f.id] = v;
   }
 
   if (!found) throw new Error('Não parece uma ficha');

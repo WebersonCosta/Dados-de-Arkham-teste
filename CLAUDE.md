@@ -28,7 +28,7 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 | | Versão | Onde |
 | --- | --- | --- |
 | Oficial | **1.6**, publicada em 15/11/2026 | `main` = tag `v1.6` (0ab8abf), https://webersoncosta.github.io/Dados-de-Arkham/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
-| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador), primeiro envio, o alto da tela sem o nome do app, o nome novo, BadLuck, a ficha num papel antigo e a ficha em PDF, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 24` |
+| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador, frente e verso, num papel antigo, com arquivo e PDF), o alto da tela sem o nome do app e o nome novo, BadLuck, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 25` |
 
 Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b) e `v1.6` (0ab8abf). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
@@ -40,11 +40,18 @@ Guardião (SAN e PV) e tirar um lugar da mesa. A 1.5 ajustou os alertas (o aviso
 histórico só apaga no "Apagar") e consertou a folha dos valores que fechava ao clicar num campo, no
 PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa).
 
-- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 25.
+- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 26.
+- **As armas e o verso da ficha (fase 4, segundo envio; `teste 25`, 13/12/2026).** Com o "Pode começar" de
+  Weberson: os botões "Frente" e "Verso" no alto da ficha; as armas na frente (o Desarmado pronto, com
+  Lutar (Briga)) e, no verso, os antecedentes, o equipamento e o dinheiro, na tela, no arquivo e no PDF,
+  que virou uma folha frente e verso (veja "Ficha do investigador"). Testado no computador (também numa
+  mesa, na de teste, e num iPhone simulado); falta o celular de verdade. Ficaram de fora, da ficha de
+  papel, o quadro dos companheiros investigadores e as referências rápidas (texto do livro). Se Weberson
+  mandar prints: a tabela de armas (para uma lista pronta) e a de dinheiro pelo Nível de Crédito (para
+  conferir).
 - **A ficha em PDF (envio `teste 23`, 13/12/2026).** Weberson aceitou a proposta de um botão para salvar
   a ficha em PDF, com fundo claro ("Sim, quero o PDF"). A recomendação era fazê-lo depois das armas e
-  da página 2; foi feito antes, porque a folha já serve assim, e elas entram nela no segundo envio da
-  fase 4 (o espaço delas na folha está por decidir; veja "Ficha do investigador"). Testado no
+  da página 2; foi feito antes, porque a folha já servia assim, e elas entraram no `teste 25`. Testado no
   computador; falta o celular de verdade, Android e iPhone. No envio `teste 24`, os botões de salvar
   da ficha nova, desligados até ela ganhar um nome, passaram a parecer desligados (a regra
   `.is-quiet` do `app.css` vinha depois da `:disabled` e a cobria).
@@ -96,8 +103,7 @@ PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (
   saindo dela e a troca de "ferimento grave" por "lesão grave" nos alertas (veja "Ficha do
   investigador", abaixo). Testado no computador: as contas, as épocas, os pontos, o arquivo indo e
   voltando e, com duas abas, a ficha mudando os valores que o Guardião vê (e o alerta já com "lesão
-  grave"). Próximo: o teste de Weberson no celular; depois, o segundo envio (as armas, com o
-  Desarmado usando Lutar (Briga), e a página 2: antecedentes, equipamento, dinheiro).
+  grave"). O segundo envio, as armas e a página 2, é o `teste 25` (acima).
 - **A logo nova (versão 1.6, publicada em 15/11/2026).** Weberson pediu para trocar a logo desenhada (o d20
   de osso com o olho, os tentáculos e o círculo de sigilos, feita por `tools/icone.html`) por uma
   logo 3D do mesmo tema, que ele pôs em `icons/logo3D.jpg` (1024 × 1024). Os ícones agora saem dela
@@ -588,7 +594,7 @@ e o porquê no fim do plano)
   Na lista, os lugares `removed` não aparecem, mas continuam em `members` para o histórico dizer quem
   rolou.
 
-**Ficha do investigador** (fase 4, primeiro envio, `teste 19`; `src/character-sheet.js`, a tela;
+**Ficha do investigador** (fase 4, `teste 19` e `teste 25`; `src/character-sheet.js`, a tela;
 `src/themes/arkham/sheet.js`, os dados e as contas; `src/themes/arkham/sheet-file.js`, o arquivo; o
 debate e o que ficou combinado no plano, "Fase 4")
 - Um formulário só, com a época no alto (`ERAS`: `1920` e `moderna`). As contas são as mesmas; a época
@@ -599,12 +605,26 @@ debate e o que ficou combinado no plano, "Fase 4")
   Perícias" do livro (num print de Weberson), que vale mais que as fichas (as fichas têm erros de
   impressão). Nada do texto nem da imagem do livro: só números e termos.
 - A ficha guardada: `{ v: 1, era, info, chars, skills: { id: { value?, check?, spec? } }, extra: [{ id,
-  name, base, value?, check?, spec?, custom?, split? }], occupation: { formula, points? } }`. Perícia em
-  branco = o valor inicial (não fica guardado; um valor igual ao inicial lido de um arquivo também
+  name, base, value?, check?, spec?, custom?, split? }], occupation: { formula, points? }, weapons: [{ id,
+  name?, skill?, damage?, range?, attacks?, ammo?, malfunction? }], story: { id: texto }, gear: '', money: {
+  spending?, cash?, assets?, details? } }` (uma ficha de antes do `teste 25` ganha as partes novas vazias).
+  Perícia em branco = o valor inicial (não fica guardado; um valor igual ao inicial lido de um arquivo também
   não). `cleanSheet` confere tudo o que vem do aparelho ou de um arquivo (limites: valores até 999,
   pontos até 9.999, até 40 perícias a mais; ids `x1`, `x2`…). As perícias a mais (`EXTRAS`) são as
   especializações com valor próprio (Lutar, Armas de Fogo), Arte e Ofício, Ciência, Língua, Pilotar,
   Sobrevivência, Conhecimento, as incomuns, Cavalgar (na moderna) e uma de nome livre.
+- As armas (`WEAPON`, `UNARMED`, `weaponSkills`, `weaponValue`): os campos da ficha do livro e a perícia,
+  guardada **pelo nome** (como no arquivo); o valor, a metade e o quinto são sempre os dela. A lista traz
+  primeiro as perícias de combate da ficha e as escritas à mão, e depois as de combate do livro que não
+  estão nela, com o valor inicial. Trocar o nome de uma perícia escrita à mão troca também nas armas; uma
+  perícia tirada deixa a arma com "—" e "(fora da ficha)". O Desarmado é fixo e não fica guardado. No
+  dano, `DX` (ou `BD`) é o Dano Extra: `damageWith` mostra a conta pronta, e não mexe em "DX/2".
+- O dinheiro (`WEALTH`, `wealth`): o nível de gastos, o dinheiro e o patrimônio do começo saem do Nível de
+  Crédito e da época, e aparecem apagados enquanto o campo está em branco (como o valor inicial das
+  perícias). A tabela foi conferida fora do livro, e avisada como incerta: as duas épocas na ajuda do
+  Alchemy RPG; a de 1920, também na do Roll20.
+- Os antecedentes (`STORY`) são os dez campos da ficha do livro, na ordem dela, com dicas em palavras nossas.
+  Os textos de várias linhas passam por `cleanLong`.
 - PV, SAN, Sorte e PM não ficam na ficha: `sheetCounters(sheet)` dá `{ max, start }` de cada um (PV =
   (CON + TAM) / 10; SAN máxima 99 − Mythos, começo = POD; Sorte 99, sem começo: o valor rolado é
   escrito como valor atual; PM = POD / 5), e o valor atual é o contador da mesa. `followSheet(atual,
@@ -631,9 +651,11 @@ debate e o que ficou combinado no plano, "Fase 4")
   distribuídos são a soma do que passa do inicial, sem o Mythos de Cthulhu (o Nível de Crédito conta).
 - O arquivo (`toMarkdown`, `fromMarkdown`, `fileName(nome, tipo)`): Markdown com tabelas (Identificação,
   Características com metade e quinto, "Valores derivados" com "Máximo" e "Atual", Outros, Perícias
-  com metade, quinto, inicial e melhoria, Pontos de perícia). A leitura acha cada tabela pelo
-  cabeçalho, sem acento e sem maiúsculas, aceita "55%" e "x"/"sim" na melhoria, e o arquivo pode ter
-  sido mudado num editor; o que não reconhece, ignora, e um arquivo sem nada de ficha é recusado
+  com metade, quinto, inicial e melhoria, Pontos de perícia, Armas, Dinheiro e recursos), os antecedentes
+  em títulos ("### …") e o equipamento em itens. A leitura acha cada tabela pelo cabeçalho e cada texto
+  pelo título, sem acento e sem maiúsculas, aceita "55%" e "x"/"sim" na melhoria, e o arquivo pode ter
+  sido mudado num editor; o Desarmado e o dinheiro igual ao do começo não contam como escritos. O que não
+  reconhece, ignora, e um arquivo sem nada de ficha é recusado
   ("Esse arquivo não parece uma ficha do app."). Até 300 KB.
 - Salvar (`deliver`, em `character-sheet.js`; o arquivo e o PDF): no iPhone e no iPad
   (`APPLE_TOUCH`), o compartilhar do sistema, que é como se salva um arquivo lá; nos outros, um
@@ -643,8 +665,8 @@ debate e o que ficou combinado no plano, "Fase 4")
   demorou (a primeira vez baixa as letras), vem um `NotAllowedError` e o app pede outro toque
   (`waited`); recusado de novo, download.
 - O PDF (`toPdf`, em `sheet-pdf.js`; o gerador é `src/lib/pdf.js`, feito aqui, sem biblioteca: texto,
-  linhas, caixas, JPEG e letras TrueType dentro do arquivo): uma folha A4, uns 230 KB, com o texto de
-  verdade (dá para procurar e copiar). Por que não o imprimir do navegador: ele tira os fundos, põe
+  linhas, caixas, JPEG e letras TrueType dentro do arquivo): uma folha A4, frente e verso, uns 230 KB, com o
+  texto de verdade (dá para procurar e copiar). Por que não o imprimir do navegador: ele tira os fundos, põe
   cabeçalho e rodapé e, no app instalado no iPhone, não é garantido.
   - As letras são as da tela, em `.woff` do pacote `@fontsource` (jsDelivr, versão fixa; 150 KB), porque
     o `.woff2` das fontes do Google não se abre sem biblioteca. Baixadas no primeiro PDF e guardadas pelo
@@ -654,13 +676,21 @@ debate e o que ficou combinado no plano, "Fase 4")
     camada que não é impressa (`screenLayer`: "optional content" com `PrintState /OFF`). O pdf.js, do
     Firefox, respeita (conferido); outros leitores podem imprimir o papel junto. As tintas foram
     conferidas contra os pontos mais escuros do texto em 10 papéis: no mínimo 4,6:1.
-  - Com muitas perícias a mais, as linhas ficam mais baixas para caberem numa folha só (até as 40, com
-    letra de 7 pontos). Os valores escritos saem em tinta escura e os iniciais, mais claros.
+  - A frente (`front`): com mais perícias ou mais armas, as linhas das perícias ficam mais baixas (até as 40
+    a mais, com letra de 7 pontos); se ficariam baixas demais, as armas passam para o alto do verso. O
+    quadro das armas tem no mínimo 4 linhas (as em branco são para escrever à mão). Os valores escritos
+    saem em tinta escura e os iniciais, mais claros.
+  - O verso (`overleaf`): os textos sobre linhas. Com textos compridos, as linhas ficam mais juntas, para
+    tudo caber numa página; se nem assim couber, a ficha continua em outras, com as linhas folgadas. O fim
+    da última página é de linhas em branco. O papel do verso é o mesmo, espelhado.
   - `theme.js` importa tudo de uma vez, e não só na hora do PDF: com uma versão nova do app já guardada,
     um `import()` tardio misturaria arquivos de duas versões.
 - A tela: ocupa a altura que se vê (`visualViewport`: com o teclado do celular aberto, ela encolhe
-  acima dele, e o campo em uso continua à vista); o alto, com "Fechar" e os avisos, fica sempre à
-  vista; campos com letra de 16 px (o iPhone não aproxima); o Enter passa para o próximo campo; no
+  acima dele, e o campo em uso continua à vista; num texto mais alto que a tela, a linha do cursor,
+  achada com uma cópia do texto até ele); o alto, com "Frente", "Verso", "Fechar" e os avisos, fica sempre
+  à vista, e cada lado volta para onde tinha parado; os textos crescem com o que se escreve só com CSS (uma
+  cópia escondida, `data-text`, em `.cs-grow`); campos com letra de 16 px (o iPhone não aproxima); o Enter
+  passa para o próximo campo (nos textos, quebra a linha); no
   celular (até 480 px) as características ficam só com a sigla; perícias em duas colunas a partir de
   720 px. O cabeçalho do app ganhou o botão "Ficha" (antes do "Mesa"); desde o envio `teste 20`, sem
   o nome no alto, os quatro cabem numa linha.
@@ -675,10 +705,10 @@ debate e o que ficou combinado no plano, "Fase 4")
   `.char-card`, que é quem rola: assim ele anda junto com o texto.
   - As tintas foram conferidas contra o ponto mais escuro do papel, em 8 papéis sorteados: texto 10:1,
     notas 5,9:1, vermelho e verde 5:1 (mínimo 4,5:1). Se escurecer o papel, confira de novo.
-- Testes: `tests/ficha.test.js` (as contas nos limites, as épocas, os pontos, os contadores
-  acompanhando a ficha, `cleanSheet` e o arquivo indo e voltando, também com CRLF e mudado à mão) e
-  `tests/pdf.test.js` (lê o PDF como um leitor faria: os objetos no lugar certo, as letras, o texto
-  dentro das margens, também com tudo comprido e 40 perícias a mais).
+- Testes: `tests/ficha.test.js` (as contas nos limites, as épocas, os pontos, as armas, o dinheiro, os
+  contadores acompanhando a ficha, `cleanSheet` e o arquivo indo e voltando, também com CRLF e mudado à
+  mão) e `tests/pdf.test.js` (lê o PDF como um leitor faria: os objetos no lugar certo, as letras, o texto
+  dentro das margens, também com tudo comprido, 40 perícias a mais e 12 armas, sem perder nenhuma palavra).
 
 **Folhas** (as que sobem por cima da tela: atalhos, entrar na mesa, o painel da mesa no celular, o
 rótulo, os valores e a ficha)
@@ -761,6 +791,8 @@ rótulo, os valores e a ficha)
   arquivo", ponha um `File` no `#charFile` com um `DataTransfer` e dispare `change`. No navegador: uma aba com `?aba` cria
   a mesa (Guardião) e outras com `?aba` entram; o − e o + respondem a `click()` (o `holdRepeat` aceita
   o clique sem `detail`), e o `confirm` do "Tirar alguém" pode ser trocado por `() => true`.
+- O teclado do celular na ficha, no computador: redefina `visualViewport.height` (com um `get` que
+  devolve uns 360) e dispare `resize` nele, com o campo em foco.
 - Com o painel do navegador escondido, a página não tem o foco da janela (`document.hasFocus()` é
   false): `elemento.focus()` por comando não dispara `focus`/`focusin`. Para testar o que acontece
   quando um campo ganha o foco, use um clique de verdade (`computer`, `left_click` com a `ref` do
@@ -789,8 +821,8 @@ rótulo, os valores e a ficha)
   `docs/plano-mesa-compartilhada.md`). A mesa ritual 3D ficou arquivada em 14/11/2026, e as ideias
   sem prioridade (rolagem de grupo, teste de Sanidade guiado, Sorte do grupo…) estão em "Etapa
   atual".
-- **Ficha do personagem**: o primeiro envio da fase 4 está no teste (veja "Ficha do
-  investigador"); o segundo traz as armas e a página 2. Depois, talvez: preencher com as rolagens dos
+- **Ficha do personagem**: a fase 4 está no teste (veja "Ficha do investigador"). Depois, talvez: uma lista
+  pronta de armas (com um print da tabela do livro), preencher com as rolagens dos
   dados 3D, guiar a idade e a ocupação, o Guardião ver as fichas, ler uma ficha em PDF já preenchida
   (a ficha editável que Weberson achou tem campos com nome; o caminho D do plano) e a fase 5
   (perícias tocáveis com nível de sucesso).

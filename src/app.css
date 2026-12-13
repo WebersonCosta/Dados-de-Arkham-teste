@@ -490,7 +490,8 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
 
 /* A ficha do investigador (character-sheet.js): uma folha alta, que ocupa a tela (no PC, até 780 px
    de largura), com o alto sempre à vista. Os números ficam em caixas, como na ficha de papel, com a
-   metade e o quinto ao lado. Os campos têm letra de 16 px: o iPhone não aproxima a tela ao tocar. */
+   metade e o quinto ao lado. Os campos têm letra de 16 px: o iPhone não aproxima a tela ao tocar.
+   No alto, "Frente" e "Verso" trocam o lado da ficha. */
 .char-sheet {
   align-items: stretch;
   padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
@@ -500,9 +501,15 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
   position: sticky; top: 0; z-index: 2; margin: 0 -14px; padding: 12px 14px 10px;
   background: var(--c-sheet); border-bottom: 1px solid var(--c-line);
 }
+.char-head .toggle { padding-block: .65rem; }   /* mais altos, para o dedo */
+.char-sides { display: flex; margin-left: auto; }
+.char-sides .toggle + .toggle { margin-left: -1px; }
+.char-sides [aria-pressed="true"] { position: relative; color: var(--c-accent); border-color: var(--c-accent); background: var(--c-accent-soft); }
+.char-sides [aria-pressed="false"] { color: var(--c-text-dim); border-color: var(--c-line-strong); text-decoration: none; }
+@media (max-width: 560px) { .char-of { display: none; } }   /* no celular, o título é só "Ficha" */
 .char-msg { margin: 8px 0 0; font-family: var(--font-ui); font-size: .74rem; line-height: 1.4; color: var(--c-accent); }
 .char-body { flex: 1 0 auto; display: flex; flex-direction: column; gap: 20px; margin: 0 -14px; padding: 14px 14px 18px; }
-.char-body :is(input, select) { scroll-margin: 100px 0 24px; -webkit-user-select: text; user-select: text; }
+.char-body :is(input, select, textarea) { scroll-margin: 100px 0 24px; -webkit-user-select: text; user-select: text; }
 .char-body p { margin: 0; }
 .cs-section, .cs-top { display: flex; flex-direction: column; gap: 8px; }
 .cs-title {
@@ -518,7 +525,7 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
 .cs-fields .is-wide { grid-column: 1 / -1; }
 .field input[readonly] { color: var(--c-text-dim); border-style: dashed; }
 .cs-hint { font-family: var(--font-ui); font-size: .64rem; color: var(--c-text-dim); }
-.field select, .cs-formula, .cs-add {
+.field select, .cs-formula, .cs-add, .cs-weapon-skill {
   box-sizing: border-box; width: 100%; padding: .55rem .5rem; font: 16px/1.2 var(--font-ui);
   color: var(--c-text); background: var(--c-panel); border: 1px solid var(--c-line-strong); border-radius: 2px;
 }
@@ -528,9 +535,17 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
 }
 .cs-num { width: 3.4rem; padding: .42rem .15rem; font: 16px/1.2 var(--font-number); text-align: center; }
 .cs-text { width: 100%; padding: .3rem .45rem; font: 16px/1.2 var(--font-ui); border-color: var(--c-line); }
-.cs-num::placeholder, .cs-text::placeholder { color: var(--c-text-dim); opacity: .75; }
+/* um campo de várias linhas cresce com o texto: uma cópia dele, escondida no mesmo lugar, dá a altura */
+.cs-grow { display: grid; }
+.cs-grow::after { content: attr(data-text) " "; visibility: hidden; white-space: pre-wrap; overflow-wrap: break-word; }
+.cs-grow::after, .cs-area {
+  grid-area: 1 / 1; box-sizing: border-box; min-width: 0; margin: 0; padding: .45rem .55rem; font: 16px/1.4 var(--font-ui);
+  border: 1px solid var(--c-line); border-radius: 2px;
+}
+.cs-area { color: var(--c-text); background: var(--c-panel); resize: none; overflow: hidden; }
+:is(.cs-num, .cs-text, .cs-area)::placeholder { color: var(--c-text-dim); opacity: .75; }
 .cs-num:disabled { opacity: .4; }
-.char-body :is(.cs-num, .cs-text, select):focus { outline: none; border-color: var(--c-accent); }
+.char-body :is(.cs-num, .cs-text, .cs-area, select):focus { outline: none; border-color: var(--c-accent); }
 
 /* As características, três por linha (a nona casa é o Movimento), e PV, SAN, Sorte e PM. */
 .cs-chars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -565,6 +580,27 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
 .cs-stat small { font-family: var(--font-ui); font-size: .66rem; color: var(--c-text-dim); }
 .cs-stat b { font: 700 1.05rem/1 var(--font-number); }
 
+/* As armas: um quadro para cada uma, com o valor da perícia dela no alto, como nas perícias. O
+   Desarmado, que só se lê, ocupa a linha toda. */
+.cs-weapons { display: grid; align-items: start; gap: 6px; }
+.cs-weapon:first-child { grid-column: 1 / -1; }
+@media (min-width: 720px) { .cs-weapons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cs-weapon {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 7px 8px 8px;
+  background: var(--c-panel); border: 1px solid var(--c-line); border-radius: 2px;
+}
+.cs-weapon-top { display: grid; grid-template-columns: minmax(0, 1fr) auto 1.5rem 1.6rem; align-items: center; gap: 8px; min-height: 2rem; }
+.cs-weapon-name { font: 400 1.05rem/1.15 var(--font-title); }
+.cs-weapon-line { font-family: var(--font-ui); font-size: .78rem; line-height: 1.4; color: var(--c-text-dim); }
+.cs-weapon-line b { color: var(--c-text); }
+.cs-weapon-skill { padding-block: .4rem; }
+.cs-weapon-fields { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.cs-weapon-fields .field { grid-column: span 2; gap: 3px; min-width: 0; }
+.cs-weapon-fields .field:nth-child(-n+2) { grid-column: span 3; }   /* o dano e o alcance, mais compridos */
+.cs-weapon-fields input { padding: .3rem .45rem; border-color: var(--c-line); }
+.cs-more { margin-top: 0; }
+.char-body > .sheet-save { margin-top: 0; text-wrap: balance; }   /* o caminho para o verso */
+
 /* Os pontos de perícia e as perícias: a caixinha da evolução, o nome (com a especialidade embaixo),
    o valor, a metade e o quinto. No PC, em duas colunas, de cima para baixo como na ficha de papel. */
 .cs-points {
@@ -593,6 +629,11 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
   background: none; border: 1px solid var(--c-line); border-radius: 2px; cursor: pointer; touch-action: manipulation;
 }
 .cs-add { margin-top: 4px; color: var(--c-accent); border-color: var(--c-accent); }
+/* O verso: os antecedentes em duas colunas nas telas largas, na ordem da ficha de papel (a da esquerda
+   inteira, depois a da direita). */
+.cs-story { display: grid; gap: 10px 16px; }
+@media (min-width: 640px) { .cs-story { grid-template-rows: repeat(5, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+.cs-money .cs-text { border-color: var(--c-line-strong); }
 .cs-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .cs-actions .sheet-save { margin-top: 0; }
 .cs-actions .sheet-save:disabled { opacity: .75; }

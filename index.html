@@ -250,7 +250,11 @@
     <div class="sheet-card char-card" id="charCard">
       <div class="char-head">
         <div class="sheet-head">
-          <p class="sheet-title" id="charHead">Ficha do investigador</p>
+          <p class="sheet-title" id="charHead">Ficha<span class="char-of"> do investigador</span></p>
+          <div class="char-sides" id="charSides" role="group" aria-label="Lado da ficha">
+            <button type="button" class="toggle" data-side="front" aria-pressed="true">Frente</button>
+            <button type="button" class="toggle" data-side="back" aria-pressed="false">Verso</button>
+          </div>
           <button type="button" class="toggle" id="btnCloseChar">Fechar</button>
         </div>
         <p class="char-msg" id="charMsg" role="status" hidden></p>

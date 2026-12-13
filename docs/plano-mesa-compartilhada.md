@@ -20,9 +20,9 @@ abaixo vale mais que a lista de fases original). **A fase 3, o painel do Guardi�
 atualizada** (veja o fim do arquivo).
 
 Em 10/12/2026, Weberson decidiu a fase 4: em vez de carregar uma ficha pronta em Markdown, a ficha é
-criada dentro do app, num formulário com as contas feitas, salva e aberta em arquivo Markdown. **O
-primeiro envio está no endereço de teste ("teste 19")**; veja "Fase 4: a ficha do investigador", no
-fim do arquivo.
+criada dentro do app, num formulário com as contas feitas, salva e aberta em arquivo Markdown. **Os dois
+envios estão no endereço de teste ("teste 19" e "teste 25")**; veja "Fase 4: a ficha do investigador",
+no fim do arquivo.
 
 ## Prioridades depois da primeira sessão (14/11/2026)
 
@@ -381,6 +381,23 @@ feitas, como no PDF, preenchido digitando, e não com as rolagens.
   proposta de um botão **Salvar em PDF**: uma folha A4 com a ficha inteira, com as letras da tela, para
   ler fora do app e imprimir. A proposta era fazê-lo depois das armas e da página 2; ele foi feito
   antes, porque já serve assim, e elas entram nele no segundo envio.
+- Desde o envio "teste 25", o PDF tem a frente e o verso, com as armas e a página 2.
 - O PDF não substitui o Markdown: só o Markdown volta para o app. O app não lê PDF (nem o que ele mesmo
   faz); a ideia D (ler a ficha editável já preenchida) continua para depois.
 - Nada do livro no PDF: o desenho da folha é do app, com os números e os termos do jogo.
+
+**O segundo envio: as armas e o verso** (pedido por Weberson em 13/12/2026, com "Pode começar"; envio
+"teste 25")
+
+- A ficha tem dois lados, como a de papel: **Frente** e **Verso**, no alto. As armas ficam na frente, entre
+  os valores de combate e as perícias; no verso, os antecedentes, o equipamento e o dinheiro.
+- **Armas:** os campos da ficha do livro (arma, dano, alcance, ataques, munição e defeito) e a perícia, de
+  onde vêm o valor, a metade e o quinto. O Desarmado é fixo e usa Lutar (Briga). No dano, DX é o Dano
+  Extra, como na ficha impressa. Não há uma lista pronta de armas: a tabela do livro não foi vista.
+- **Antecedentes:** os dez campos da ficha do livro, com dicas em palavras nossas.
+- **Dinheiro:** o começo sai do Nível de Crédito e da época; em branco, vale a conta. Incerto, avisado a
+  Weberson: a tabela foi conferida fora do livro (as duas épocas na ajuda do Alchemy RPG; a de 1920,
+  também na do Roll20), e não na tabela dele.
+- **Ficaram de fora** o quadro dos companheiros investigadores e as referências rápidas (o resumo das
+  regras é texto do livro; a "referência rápida de regras com texto próprio" continua nas ideias).
+- O arquivo em Markdown e o PDF têm tudo isso. No PDF, sobram linhas em branco, para escrever à mão.

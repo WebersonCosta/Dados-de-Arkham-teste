@@ -132,11 +132,65 @@ export const OCCUPATION = [
   { id: 'other', name: 'Outro valor' }
 ];
 
+// As armas. Os campos são os da ficha do livro; o valor, a metade e o quinto vêm da perícia escolhida. O
+// Desarmado é de todo mundo, não fica guardado e usa Lutar (Briga). DX, no dano, é o Dano Extra.
+export const WEAPON = [
+  { id: 'name', name: 'Arma', max: 30 },
+  { id: 'skill', name: 'Perícia', max: 45 },
+  { id: 'damage', name: 'Dano', max: 24 },
+  { id: 'range', name: 'Alcance', max: 16 },
+  { id: 'attacks', name: 'Ataques', max: 12 },
+  { id: 'ammo', name: 'Munição', max: 12 },
+  { id: 'malfunction', name: 'Defeito', max: 10 }
+];
+export const UNARMED = { name: 'Desarmado', skill: 'Lutar (Briga)', damage: '1d3 + DX', attacks: '1' };
+
+// O verso da ficha. Os antecedentes, na ordem da ficha do livro (a coluna da esquerda, depois a da
+// direita). hint: o que escrever, em palavras nossas. Os quatro últimos são os que o jogo preenche.
+export const STORY = [
+  { id: 'description', name: 'Descrição pessoal', hint: 'a aparência, as roupas, o que chama a atenção' },
+  { id: 'beliefs', name: 'Ideologias/Crenças', hint: 'no que acredita: fé, ciência, política, superstição' },
+  { id: 'people', name: 'Pessoas significativas', hint: 'quem mais importa, e por quê' },
+  { id: 'places', name: 'Locais importantes', hint: 'um lugar que marcou a vida' },
+  { id: 'treasures', name: 'Pertences queridos', hint: 'uma coisa que não larga por nada' },
+  { id: 'traits', name: 'Características', hint: 'o jeito de ser: generosidade, teimosia, curiosidade' },
+  { id: 'injuries', name: 'Ferimentos e cicatrizes', hint: 'as marcas que a investigação deixar' },
+  { id: 'phobias', name: 'Fobias e manias', hint: 'o que a mente guardar dos piores momentos' },
+  { id: 'tomes', name: 'Tomos arcanos, feitiços e artefatos', hint: 'o que encontrar e aprender pelo caminho' },
+  { id: 'encounters', name: 'Encontros com entidades estranhas', hint: 'o que viu, e preferia não ter visto' }
+];
+
+// O dinheiro. Em branco, vale a conta feita pelo Nível de Crédito e pela época (wealth, abaixo).
+export const MONEY = [
+  { id: 'spending', name: 'Nível de gastos' },
+  { id: 'cash', name: 'Dinheiro' },
+  { id: 'assets', name: 'Patrimônio', wide: true }
+];
+// Por época, em dólares. tiers: até que Nível de Crédito vale, o nível de gastos, e por quanto o Nível de
+// Crédito é multiplicado para dar o dinheiro e o patrimônio. none: Nível de Crédito 0; top: 99 ou mais.
+const WEALTH = {
+  1920: {
+    none: ['US$ 0,50', 'US$ 0,50', 'nenhum'],
+    tiers: [[9, 2, 1, 10], [49, 10, 2, 50], [89, 50, 5, 500], [98, 250, 20, 2000]],
+    top: ['US$ 5.000', 'US$ 50.000', 'US$ 5 milhões ou mais']
+  },
+  moderna: {
+    none: ['US$ 10', 'US$ 10', 'nenhum'],
+    tiers: [[9, 40, 20, 200], [49, 200, 40, 1000], [89, 1000, 100, 10000], [98, 5000, 400, 40000]],
+    top: ['US$ 100.000', 'US$ 1 milhão', 'US$ 100 milhões ou mais']
+  }
+};
+
 export const MAX_VALUE = 999;     // características e perícias
 export const MAX_EXTRAS = 40;     // perícias a mais
 export const MAX_POINTS = 9999;   // pontos de ocupação escritos à mão
 export const MAX_SPEC = 30;       // a especialidade, como "Ciência Forense"
 export const MAX_SKILL = 40;      // o nome de uma perícia escrita à mão
+export const MAX_WEAPONS = 12;    // armas, fora o Desarmado
+export const MAX_STORY = 1000;    // cada um dos antecedentes
+export const MAX_GEAR = 1500;     // equipamento e pertences
+export const MAX_MONEY = 30;      // nível de gastos, dinheiro e patrimônio
+export const MAX_DETAILS = 600;   // os bens que formam o patrimônio
 const MAX_TEXT = 60;
 
 // Metade e quinto, para baixo (os valores difícil e extremo; a ficha do livro faz igual).
@@ -204,8 +258,7 @@ export function derived(sheet) {
   };
 }
 
-// O quadro de combate da ficha (as armas vêm no próximo degrau): [nome, valor] (valor null: falta uma
-// característica).
+// O quadro de combate da ficha: [nome, valor] (valor null: falta uma característica).
 export function combat(sheet) {
   const d = derived(sheet), dodge = SKILLS.find(s => s.id === 'dodge');
   return [['Dano Extra', d.damage], ['Corpo', d.build], ['Esquivar', valueOf(sheet.skills?.dodge, baseOf(dodge, sheet.chars))]];
@@ -271,13 +324,61 @@ export function points(sheet) {
   return { formula, occupation, personal, total: (occupation ?? 0) + (personal ?? 0), spent };
 }
 
+// As perícias que uma arma pode usar: here, as da ficha (as de combate e as escritas à mão); rest, as de
+// combate da lista do livro que não estão nela, que valem o valor inicial. Cada uma é { name, value }.
+const COMBAT = /^(Lutar|Armas de Fogo|Arremessar|Artilharia|Demolições)\b/;
+export function weaponSkills(sheet) {
+  const here = skillRows(sheet).filter(r => COMBAT.test(r.name) || (r.extra?.custom && r.extra.name))
+    .map(r => ({ name: r.name, value: valueOf(r.entry, r.base) }));
+  const rest = extrasFor(sheet.era).filter(e => COMBAT.test(e.name) && !here.some(s => s.name === e.name))
+    .map(e => ({ name: e.name, value: e.base }));
+  return { here, rest };
+}
+
+// O valor de uma arma: o da perícia dela. null: a arma ainda está sem perícia, ou a perícia era uma
+// escrita à mão que saiu da ficha.
+export function weaponValue(sheet, weapon) {
+  const { here, rest } = weaponSkills(sheet);
+  return [...here, ...rest].find(s => s.name === weapon.skill)?.value ?? null;
+}
+
+// As armas com alguma coisa escrita (uma que acabou de ser adicionada ainda está em branco).
+export const writtenWeapons = sheet => sheet.weapons.filter(w => WEAPON.some(f => w[f.id]));
+
+// O dano com o Dano Extra já no lugar do DX: "1d8 + DX" vira "1d8 + 1d4". null se não há o que trocar (sem
+// DX, com o Dano Extra ainda por calcular, ou com uma conta que o app não faz, como "DX/2").
+export function damageWith(text, bonus) {
+  const dx = /\s*\+\s*(?:DX|BD)(?![\w/]|\s+\/)/gi;
+  if (!text || !bonus || text.search(dx) < 0) return null;
+  return text.replace(dx, bonus === 'Nenhum' ? '' : bonus.replace(/^[+−]/, sign => ` ${sign} `)).trim();
+}
+
+// O dinheiro com que o investigador começa: { spending, cash, assets }, textos. null enquanto o Nível de
+// Crédito não foi escrito.
+export function wealth(sheet) {
+  const credit = sheet.skills?.credit?.value, table = WEALTH[sheet.era];
+  if (!Number.isInteger(credit) || !table) return null;
+  const tier = table.tiers.find(([to]) => credit <= to);
+  const [spending, cash, assets] = credit < 1 ? table.none : !tier ? table.top
+    : [tier[1], credit * tier[2], credit * tier[3]].map(n => `US$ ${n.toLocaleString('pt-BR')}`);
+  return { spending, cash, assets };
+}
+
 /* ---------------------------------------------------------------- a ficha guardada */
 // { v, era, info: { player… }, chars: { str… }, skills: { id: { value, check, spec } },
-//   extra: [{ id, name, base, value, check, split, stem, spec, custom }], occupation: { formula, points } }
-export const emptySheet = (era = ERAS[0].id) => ({ v: 1, era, info: {}, chars: {}, skills: {}, extra: [], occupation: { formula: OCCUPATION[0].id } });
+//   extra: [{ id, name, base, value, check, split, stem, spec, custom }], occupation: { formula, points },
+//   weapons: [{ id, name, skill, damage… }], story: { description… }, gear, money: { spending, cash, assets, details } }
+// A perícia de uma arma fica pelo nome, como no arquivo.
+export const emptySheet = (era = ERAS[0].id) => ({
+  v: 1, era, info: {}, chars: {}, skills: {}, extra: [], occupation: { formula: OCCUPATION[0].id }, weapons: [], story: {}, gear: '', money: {}
+});
 
 const isValue = v => Number.isInteger(v) && v >= 0 && v <= MAX_VALUE;
-export const cleanText = (v, max = MAX_TEXT) => (typeof v === 'string' ? Array.from(v.replace(/\s+/g, ' ').trim()).slice(0, max).join('').trim() : '');
+const cut = (text, max) => Array.from(text.trim()).slice(0, max).join('').trim();
+export const cleanText = (v, max = MAX_TEXT) => (typeof v === 'string' ? cut(v.replace(/\s+/g, ' '), max) : '');
+// um texto de várias linhas: sem espaços sobrando e com no máximo uma linha em branco seguida
+export const cleanLong = (v, max) => (typeof v === 'string'
+  ? cut(v.replace(/\r\n?/g, '\n').replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n'), max) : '');
 
 // Uma perícia a mais, nova, a partir de um modelo da lista (EXTRAS); null se já são muitas.
 export function addExtra(sheet, template) {
@@ -289,8 +390,16 @@ export function addExtra(sheet, template) {
   sheet.extra.push(extra);
   return extra;
 }
-function freeId(used) {
-  for (let n = 1; ; n++) if (!used.has(`x${n}`)) return `x${n}`;
+function freeId(used, letter = 'x') {
+  for (let n = 1; ; n++) if (!used.has(letter + n)) return letter + n;
+}
+
+// Uma arma nova, em branco; null se já são muitas.
+export function addWeapon(sheet) {
+  if (sheet.weapons.length >= MAX_WEAPONS) return null;
+  const weapon = { id: freeId(new Set(sheet.weapons.map(w => w.id)), 'w') };
+  sheet.weapons.push(weapon);
+  return weapon;
 }
 
 // O que veio de fora (guardado no aparelho ou lido de um arquivo), só com o que vale.
@@ -324,7 +433,35 @@ export function cleanSheet(input) {
   sheet.occupation = { formula };
   const p = input.occupation?.points;
   if (formula === 'other' && Number.isInteger(p) && p >= 0 && p <= MAX_POINTS) sheet.occupation.points = p;
+
+  const taken = new Set();
+  for (const w of Array.isArray(input.weapons) ? input.weapons : []) {
+    if (sheet.weapons.length >= MAX_WEAPONS) break;
+    const weapon = { id: '', ...texts(w, WEAPON) };
+    if (!WEAPON.some(f => weapon[f.id])) continue;   // uma arma sem nada escrito não fica guardada
+    if (typeof w.id === 'string' && /^w\d{1,4}$/.test(w.id) && !taken.has(w.id)) taken.add(weapon.id = w.id);
+    sheet.weapons.push(weapon);
+  }
+  for (const weapon of sheet.weapons) if (!weapon.id) taken.add(weapon.id = freeId(taken, 'w'));
+  for (const f of STORY) {
+    const v = cleanLong(input.story?.[f.id], MAX_STORY);
+    if (v) sheet.story[f.id] = v;
+  }
+  sheet.gear = cleanLong(input.gear, MAX_GEAR);
+  sheet.money = texts(input.money, MONEY);
+  const details = cleanLong(input.money?.details, MAX_DETAILS);
+  if (details) sheet.money.details = details;
   return sheet;
+}
+
+// Os campos de texto de fields que o objeto tem escritos, cada um no seu tamanho.
+function texts(input, fields) {
+  const out = {};
+  for (const f of fields) {
+    const v = cleanText(input?.[f.id], f.max || MAX_MONEY);
+    if (v) out[f.id] = v;
+  }
+  return out;
 }
 
 function cleanEntry(e, skill) {

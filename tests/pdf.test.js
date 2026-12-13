@@ -117,9 +117,11 @@ test('a letra: as larguras, a altura das maiúsculas, o que falta nela; um .woff
   await read(await pdf.blob());
 });
 
-// A folha da ficha, com a Courier (a letra mais larga das que ela usa: o que cabe nela cabe nas outras).
-const sheetText = async (record, opts) => (await read(await toPdf(record, { face: async () => null, now: new Date(2026, 11, 13), ...opts }))).pages[0];
-const inside = texts => texts.filter(t => t.x < 35 || t.x + t.text.length * t.size * .6 > A4.width - 35 || t.y < 30 || t.y > A4.height - 24);
+// As páginas da ficha, com a Courier (a letra mais larga das que ela usa: o que cabe nela cabe nas outras).
+const sheetPages = async (record, opts) => (await read(await toPdf(record, { face: async () => null, now: new Date(2026, 11, 13), ...opts }))).pages;
+const inside = pages => pages.flat().filter(t => t.x < 35 || t.x + t.text.length * t.size * .6 > A4.width - 35 || t.y < 30 || t.y > A4.height - 24);
+// os textos da mesma linha de t, da esquerda para a direita
+const beside = (texts, t, wide = 600) => texts.filter(x => Math.abs(x.y - t.y) < 2.5 && x.x >= t.x - 20 && x.x < t.x + wide).sort((a, b) => a.x - b.x).map(x => x.text);
 
 test('a folha da ficha: o nome, a época, os valores da mesa e todas as perícias, dentro das margens', async () => {
   const sheet = S.emptySheet();
@@ -127,25 +129,69 @@ test('a folha da ficha: o nome, a época, os valores da mesa e todas as perícia
   Object.assign(sheet.chars, { str: 50, con: 60, siz: 65, dex: 70, app: 45, int: 75, pow: 55, edu: 80 });
   sheet.skills.library = { value: 70, check: true };
   sheet.skills.science = { value: 41, spec: 'Química' };
-  const texts = await sheetText({ name: 'Amélia Prado', sheet, counters: { hp: { max: 12, cur: 9 }, luck: { max: 99, cur: 47 } } });
+  const pages = await sheetPages({ name: 'Amélia Prado', sheet, counters: { hp: { max: 12, cur: 9 }, luck: { max: 99, cur: 47 } } }), [texts] = pages;
   const has = (...list) => { for (const t of list) assert.ok(texts.some(x => x.text === t), t); };
   has('Amélia Prado', 'Investigador dos anos 1920', 'Antiquária', '34', 'Nenhum', 'inicial 55', 'de 12', '9', '47', 'de 99', 'Ciência (Química)',
-    'Pontos distribuídos: 90 de 470 (ocupação 320, interesse pessoal 150)', 'metade da DES', 'BadLuck · 13/12/2026');
-  const row = name => texts.filter(t => Math.abs(t.y - texts.find(x => x.text === name).y) < 2.5 && Math.abs(t.x - texts.find(x => x.text === name).x) < 240).map(t => t.text);
-  assert.deepEqual(row('Usar Bibliotecas').slice(-5), ['Usar Bibliotecas', '20%', '70', '35', '14']);
-  assert.deepEqual(row('Língua (Nativa)').slice(-5), ['Língua (Nativa)', 'EDU', '80', '40', '16']);
+    'Pontos distribuídos: 90 de 470 (ocupação 320, interesse pessoal 150)', 'metade da DES', 'BadLuck · 13/12/2026 · 1 de 2');
+  const row = name => beside(texts, texts.find(x => x.text === name), 240);
+  assert.deepEqual(row('Usar Bibliotecas'), ['Usar Bibliotecas', '20%', '70', '35', '14']);
+  assert.deepEqual(row('Língua (Nativa)'), ['Língua (Nativa)', 'EDU', '80', '40', '16']);
   for (const r of S.skillRows(sheet)) assert.ok(texts.some(t => t.text === r.name || t.text.endsWith('…') && r.name.startsWith(t.text.slice(0, -1))), r.name);
-  assert.deepEqual(inside(texts), []);
+  assert.equal(pages.length, 2, 'uma folha, frente e verso');
+  assert.deepEqual(inside(pages), []);
+});
+
+test('a folha da ficha: as armas, embaixo das perícias, e o verso, com os antecedentes, o equipamento e o dinheiro', async () => {
+  const sheet = S.emptySheet();
+  Object.assign(sheet.chars, { str: 70, siz: 65, dex: 50 });
+  sheet.skills.handgun = { value: 45 };
+  sheet.skills.credit = { value: 30 };
+  Object.assign(S.addWeapon(sheet), { name: 'Revólver .38', skill: 'Armas de Fogo (Pistolas)', damage: '1d10', range: '15 m', attacks: '1 (3)', ammo: '6', malfunction: '100' });
+  Object.assign(S.addWeapon(sheet), { name: 'Cajado', damage: '1d8 + DX' });
+  S.addWeapon(sheet);   // em branco: não aparece
+  sheet.story = { description: 'Alta e magra.\n\nÓculos redondos.', encounters: 'Nenhum, ainda.' };
+  sheet.gear = 'Lanterna\nLupa';
+  sheet.money = { cash: 'US$ 41', details: 'A loja.' };
+  const pages = await sheetPages({ name: 'Amélia Prado', sheet: S.cleanSheet(sheet), counters: {} }), [front, back] = pages;
+  const at = (texts, name) => { const t = texts.find(x => x.text === name); assert.ok(t, name); return t; };
+  assert.deepEqual(beside(front, at(front, 'Desarmado')), ['Desarmado', 'Lutar (Briga)', '25', '12', '5', '1d3 + DX', '1']);
+  assert.deepEqual(beside(front, at(front, 'Revólver .38')), ['Revólver .38', 'Armas de Fogo (Pistolas)', '45', '22', '9', '1d10', '15 m', '1 (3)', '6', '100']);
+  assert.deepEqual(beside(front, at(front, 'Cajado')), ['Cajado', '1d8 + DX']);
+  at(front, 'DX é o Dano Extra: +1d4');
+
+  assert.equal(pages.length, 2);
+  for (const t of ['Amélia Prado', 'Investigador dos anos 1920', 'Antecedentes', 'Equipamento e pertences', 'Lanterna', 'Lupa', 'A loja.', 'BadLuck · 13/12/2026 · 2 de 2']) at(back, t);
+  for (const f of S.STORY) at(back, f.name);
+  const under = name => { const t = at(back, name); return back.filter(x => Math.abs(x.x - t.x) < 1 && x.y > t.y && x.y < t.y + 70).map(x => x.text); };
+  assert.deepEqual(under('Descrição pessoal').slice(0, 2), ['Alta e magra.', 'Óculos redondos.']);
+  assert.ok(under('Encontros com entidades estranhas').includes('Nenhum, ainda.'));
+  assert.deepEqual(['Nível de gastos', 'Dinheiro', 'Patrimônio'].map(n => beside(back, at(back, n))), [['Nível de gastos', 'US$ 10'], ['Dinheiro', 'US$ 41'], ['Patrimônio', 'US$ 1.500']]);
+  assert.deepEqual(inside(pages), []);
 });
 
 test('a folha da ficha: em branco, e com tudo comprido e o máximo de perícias a mais, ainda cabe', async () => {
-  assert.deepEqual(inside(await sheetText({ name: 'Zé', sheet: S.emptySheet('moderna') })), []);
+  const blank = await sheetPages({ name: 'Zé', sheet: S.emptySheet('moderna') });
+  assert.deepEqual([blank.length, inside(blank)], [2, []]);
   const sheet = S.emptySheet('moderna'), long = 'W'.repeat(19);
   for (const f of S.IDENTITY) sheet.info[f.id] = f.number ? '100' : `${long} ${long} ${long}`;
   for (const c of S.CHARACTERISTICS) sheet.chars[c.id] = 999;
   while (sheet.extra.length < S.MAX_EXTRAS) Object.assign(S.addExtra(sheet, S.EXTRAS.find(e => e.custom)), { name: 'W'.repeat(S.MAX_SKILL), value: 999 });
-  const texts = await sheetText({ name: 'W'.repeat(30), sheet: S.cleanSheet(sheet), counters: { hp: { max: 199, cur: 199 } } });
-  assert.deepEqual(inside(texts), []);
+  while (sheet.weapons.length < S.MAX_WEAPONS) Object.assign(S.addWeapon(sheet), Object.fromEntries(S.WEAPON.map(f => [f.id, 'W'.repeat(f.max)])));
+  const words = (tag, count) => Array.from({ length: count }, (_, i) => `${tag}${i}`);   // palavras que não se repetem, para dar falta de alguma
+  const written = [...S.STORY.map((f, i) => [f.id, words(`${'abcdefghij'[i]}`, 200)]), ['gear', words('x', 280)], ['details', words('z', 120)]];
+  for (const [id, list] of written) {
+    if (id === 'gear') sheet.gear = list.join('\n');
+    else if (id === 'details') sheet.money.details = list.join(' ');
+    else sheet.story[id] = list.join(' ');
+  }
+  for (const f of S.MONEY) sheet.money[f.id] = 'W'.repeat(S.MAX_MONEY);
+  const full = S.cleanSheet(sheet), pages = await sheetPages({ name: 'W'.repeat(30), sheet: full, counters: { hp: { max: 199, cur: 199 } } }), [texts] = pages;
+  assert.deepEqual(inside(pages), []);
+  const found = pages.slice(1).flat().flatMap(t => t.text.split(' ')).filter(w => /^[a-jxz]\d+$/.test(w));
+  const all = [...S.STORY.map(f => full.story[f.id]), full.gear, full.money.details].flatMap(t => t.split(/\s+/));
+  assert.ok(all.length > 2000);
+  assert.deepEqual([...found].sort(), [...all].sort(), 'nenhuma palavra se perde nem se repete');
+  assert.ok(!texts.some(t => t.text === 'Armas') && pages[1].some(t => t.text === 'Armas'), 'as armas, que não cabem na frente, vão para o verso');
   const left = texts.filter(t => t.x > 48 && t.x < 50 && t.y > 360 && t.y < 805).map(t => t.y);   // os nomes da primeira coluna
   assert.equal(left.length, Math.ceil(S.skillRows(sheet).length / 2));
   assert.ok(left.every((y, i) => !i || y - left[i - 1] > 8), 'as linhas não se encostam');

@@ -52,12 +52,16 @@
   box-shadow: 0 6px 9px -7px rgba(60, 34, 8, .55);
 }
 .char-body {
+  --ring-a: calc(100% + 52px) 250px;
+  --ring-b: -70px calc(100% - 210px);
   background:
     linear-gradient(0deg, var(--burn), var(--burn-soft) 12px, transparent 34px), var(--burn-sides),
-    var(--paper-ring, none) calc(100% + 52px) 250px / 168px no-repeat,
-    var(--paper-ring, none) -70px calc(100% - 210px) / 168px no-repeat,
+    var(--paper-ring, none) var(--ring-a) / 168px no-repeat,
+    var(--paper-ring, none) var(--ring-b) / 168px no-repeat,
     var(--aged);
 }
+/* no verso, as marcas de xícara aparecem do outro lado, como numa folha virada */
+.char-body[data-side="back"] { --ring-a: -52px 250px; --ring-b: calc(100% + 70px) calc(100% - 210px); }
 /* a caixinha da evolução: um quadrado à tinta, riscado com um X quando marcado */
 .cs-check {
   -webkit-appearance: none; appearance: none; box-sizing: border-box; cursor: pointer;
