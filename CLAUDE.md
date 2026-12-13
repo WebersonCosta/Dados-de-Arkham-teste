@@ -28,7 +28,7 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 | | Versão | Onde |
 | --- | --- | --- |
 | Oficial | **1.6**, publicada em 15/11/2026 | `main` = tag `v1.6` (0ab8abf), https://webersoncosta.github.io/Dados-de-Arkham/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
-| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador), primeiro envio, o alto da tela sem o nome do app, o nome novo, BadLuck, a ficha num papel antigo e a ficha em PDF, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 23` |
+| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador), primeiro envio, o alto da tela sem o nome do app, o nome novo, BadLuck, a ficha num papel antigo e a ficha em PDF, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 24` |
 
 Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b) e `v1.6` (0ab8abf). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
@@ -40,12 +40,14 @@ Guardião (SAN e PV) e tirar um lugar da mesa. A 1.5 ajustou os alertas (o aviso
 histórico só apaga no "Apagar") e consertou a folha dos valores que fechava ao clicar num campo, no
 PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa).
 
-- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 24.
+- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 25.
 - **A ficha em PDF (envio `teste 23`, 13/12/2026).** Weberson aceitou a proposta de um botão para salvar
   a ficha em PDF, com fundo claro ("Sim, quero o PDF"). A recomendação era fazê-lo depois das armas e
   da página 2; foi feito antes, porque a folha já serve assim, e elas entram nela no segundo envio da
   fase 4 (o espaço delas na folha está por decidir; veja "Ficha do investigador"). Testado no
-  computador; falta o celular de verdade, Android e iPhone.
+  computador; falta o celular de verdade, Android e iPhone. No envio `teste 24`, os botões de salvar
+  da ficha nova, desligados até ela ganhar um nome, passaram a parecer desligados (a regra
+  `.is-quiet` do `app.css` vinha depois da `:disabled` e a cobria).
 - **A ficha num papel antigo (envio `teste 22`, 13/12/2026).** Weberson prefere ler em fundo claro e
   sugeriu, para a tela da ficha, um papel antigo, meio amarelado, que mantivesse o clima de Call of
   Cthulhu. Só a ficha mudou; o resto do app continua escuro (veja "Ficha do investigador"). Não é uma

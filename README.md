@@ -221,7 +221,7 @@ O app tem dois endereços:
 O nome do app e o número da versão aparecem pequenos no canto de baixo da tela, à direita (por
 exemplo, `BadLuck · v1.7`; até a 1.6, só o número, e o nome ficava grande no alto da tela).
 No endereço de teste eles vêm em vermelho, com a palavra "teste" e o número do envio
-(`BadLuck · v1.7 · teste 23`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
+(`BadLuck · v1.7 · teste 24`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
 já chegou.
 
 **O fluxo**

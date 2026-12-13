@@ -236,8 +236,8 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
   color: var(--c-accent); background: var(--c-accent-soft); border: 1px solid var(--c-accent); border-radius: 2px;
   cursor: pointer; touch-action: manipulation;
 }
-.sheet-save:disabled { color: var(--c-text-dim); border-color: var(--c-line); background: none; cursor: default; }
 .sheet-save.is-quiet { color: var(--c-text); background: var(--c-panel); border-color: var(--c-line-strong); }
+.sheet-save:disabled { color: var(--c-text-dim); border-color: var(--c-line); background: none; cursor: default; }
 .sheet-save.is-danger { margin-top: 10px; color: var(--c-penalty); background: none; border-color: var(--c-penalty); }
 
 /* Mesa compartilhada: o botão "Mesa" (aceso dentro de uma mesa, pulsando enquanto conecta) e o
@@ -595,6 +595,7 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
 .cs-add { margin-top: 4px; color: var(--c-accent); border-color: var(--c-accent); }
 .cs-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .cs-actions .sheet-save { margin-top: 0; }
+.cs-actions .sheet-save:disabled { opacity: .75; }
 
 /* Número da versão, discreto no canto de baixo. No endereço de teste ele aparece em outra cor. */
 .version {

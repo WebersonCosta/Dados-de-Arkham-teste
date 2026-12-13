@@ -3,7 +3,7 @@
 Atualizado em 13/12/2026: versão oficial **1.6**, publicada em 15/11/2026, com a logo nova, em 3D,
 nos ícones do app e na prévia dos links (veja "Instalar na tela inicial"). A 1.4 e a 1.5, de
 14/11/2026, trouxeram para a mesa compartilhada os alertas do Guardião e o "Tirar alguém" (veja "Mesa
-compartilhada"). O endereço de teste (envio "teste 23") já tem a **ficha do investigador**, num papel
+compartilhada"). O endereço de teste (envio "teste 24") já tem a **ficha do investigador**, num papel
 antigo e claro, que também se salva em **PDF**, o alto da tela sem o nome do app e o **nome novo do
 app, BadLuck**, ainda não publicados (veja "Ficha do investigador" e "A tela").
 
@@ -40,7 +40,7 @@ e até 6 jogadores podem rolar juntos, cada um no seu aparelho, pela **mesa comp
 | **Teste** | https://webersoncosta.github.io/Dados-de-Arkham-teste/ | 1.7 em preparo (teste 20) | A próxima versão: é onde as novidades aparecem primeiro, para testar |
 
 - O número da versão aparece pequeno no canto de baixo da tela, à direita: **v1.6** no oficial e
-  **BadLuck · v1.7 · teste 23** no teste, em vermelho (no teste, o nome do app vai junto, porque
+  **BadLuck · v1.7 · teste 24** no teste, em vermelho (no teste, o nome do app vai junto, porque
   saiu do alto da tela). O número depois de "teste" sobe a cada envio: é o jeito de saber se a
   versão nova já chegou.
 - Os dois endereços não se misturam. Cada um guarda à parte as preferências, as fórmulas favoritas
@@ -479,6 +479,7 @@ para ler sem cansar a vista. O resto do app continua escuro, à luz das velas.
     do leitor de PDF: alguns imprimem o papel junto.
   - O app **não** abre o PDF de volta: para levar a ficha para outro aparelho, use **Salvar em
     arquivo**.
+  - Na ficha nova, os dois botões de salvar só acendem depois que ela ganha um nome.
 - **Apagar esta ficha** pede confirmação e não dá para desfazer. Os valores da mesa continuam.
 
 ## 11. O que fica guardado, e onde
