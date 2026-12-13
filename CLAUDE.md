@@ -23,12 +23,12 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 - Quando Weberson pedir para avisar de problemas antes de implementar, explicar o problema e
   perguntar antes de mexer.
 
-## Estado atual (15/11/2026)
+## Estado atual (13/12/2026)
 
 | | Versão | Onde |
 | --- | --- | --- |
 | Oficial | **1.6**, publicada em 15/11/2026 | `main` = tag `v1.6` (0ab8abf), https://webersoncosta.github.io/Dados-de-Arkham/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
-| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador), primeiro envio, o alto da tela sem o nome do app e o nome novo, BadLuck, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 21` |
+| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador), primeiro envio, o alto da tela sem o nome do app, o nome novo, BadLuck, e a ficha num papel antigo, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 22` |
 
 Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b) e `v1.6` (0ab8abf). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
@@ -40,7 +40,16 @@ Guardião (SAN e PV) e tirar um lugar da mesa. A 1.5 ajustou os alertas (o aviso
 histórico só apaga no "Apagar") e consertou a folha dos valores que fechava ao clicar num campo, no
 PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa).
 
-- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 22.
+- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 23.
+- **A ficha num papel antigo (envio `teste 22`, 13/12/2026).** Weberson prefere ler em fundo claro e
+  sugeriu, para a tela da ficha, um papel antigo, meio amarelado, que mantivesse o clima de Call of
+  Cthulhu. Só a ficha mudou; o resto do app continua escuro (veja "Ficha do investigador"). Não é uma
+  escolha de cada um: a ficha é de papel para todos. Perguntou também do arquivo em Markdown: ele só
+  tem texto, e o fundo é o do programa que o abre. Proposta a ele, sem resposta ainda: um botão para
+  salvar a ficha em PDF, com fundo claro, melhor depois da página 2, para sair com a ficha inteira.
+- Dúvida dele sobre os pontos de perícia (13/12/2026), respondida: o valor inicial é de graça, e só o
+  que passa dele sai dos pontos; a caixinha é a marca de evolução, não uma escolha da perícia. Ele não
+  quis mudar a explicação da ficha.
 - **O nome do app: BadLuck (envios `teste 20` e `teste 21`, 10/12/2026).** Weberson perguntou se
   fazia sentido manter o nome tão grande no alto da tela, pensando em tirar, e se ainda dava tempo de
   trocar o nome do app.
@@ -312,8 +321,8 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
   (dados a mais, como o d3), `shortcuts`, `counters` (os valores do personagem na mesa
   compartilhada: `{ id, short, name }`), `alerts(change, memory)` (o que esses valores avisam ao
   Guardião; veja "Mesa compartilhada: alertas e tirar um lugar"), `sheet` (a ficha do investigador:
-  os dados de `sheet.js` e o arquivo de `sheet-file.js`; sem ela, não há o botão "Ficha") e
-  `haptics`.
+  os dados de `sheet.js`, o arquivo de `sheet-file.js` e, se quiser, o papel de `paper.js`; sem ela,
+  não há o botão "Ficha") e `haptics`.
 - O caminho para vantagem e desvantagem de D&D (2d20, fica o maior ou o menor) está pronto e
   explicado no README ("Rolagens especiais"), e foi testado.
 
@@ -627,6 +636,17 @@ debate e o que ficou combinado no plano, "Fase 4")
   celular (até 480 px) as características ficam só com a sigla; perícias em duas colunas a partir de
   720 px. O cabeçalho do app ganhou o botão "Ficha" (antes do "Mesa"); desde o envio `teste 20`, sem
   o nome no alto, os quatro cabem numa linha.
+- O papel (envio `teste 22`): `.char-card`, no `theme.css`, troca as cores só dentro da ficha (as
+  variáveis `--c-…` e `color-scheme: light`, para as listas e os campos do navegador saírem claros); o
+  `app.css` continua neutro, e um tema sem papel fica com a cor lisa. `paper.js` pinta num `<canvas>`
+  três imagens, que `character-sheet.js` põe em `--paper-grain`, `--paper-stains` e `--paper-ring`: as
+  fibras e os pontinhos (repetidos a cada 320 px), as manchas (a cada 890 px) e a marca de xícara (duas
+  por ficha). Pintado uma vez, depois de a ficha já estar na tela: uns 60 ms neste PC (as manchas
+  grandes em cada quadrado de 512 px e o grão ponto por ponto no papel inteiro levavam 150). Nada para
+  baixar, e cada vez que o app abre o papel é outro. O papel fica no conteúdo (`.char-body`) e não no
+  `.char-card`, que é quem rola: assim ele anda junto com o texto.
+  - As tintas foram conferidas contra o ponto mais escuro do papel, em 8 papéis sorteados: texto 10:1,
+    notas 5,9:1, vermelho e verde 5:1 (mínimo 4,5:1). Se escurecer o papel, confira de novo.
 - Testes: `tests/ficha.test.js` (as contas nos limites, as épocas, os pontos, os contadores
   acompanhando a ficha, `cleanSheet` e o arquivo indo e voltando, também com CRLF e mudado à mão).
 
@@ -690,7 +710,11 @@ rótulo, os valores e a ficha)
   aba escondida demoram), guardando os resultados numa variável da página para ler depois; uma
   aba ocupada só responde quando o lote dela termina.
 - No painel de navegador do Claude, se o painel estiver escondido, as capturas de tela podem vir
-  atrasadas (tire duas). Os avisos "Blocked call to navigator.vibrate" nos testes são normais.
+  atrasadas (tire duas). As capturas saem encolhidas para caber no painel; para ver detalhes, um Chrome
+  à parte, sem janela (`--headless=new --remote-debugging-port`, com um perfil temporário), comandado
+  por um script de Node (que já tem `WebSocket`), tira fotos de qualquer tamanho, e nele o `sw.js`
+  registra (dá para conferir a cópia guardada, também sem internet). Os avisos "Blocked call to
+  navigator.vibrate" nos testes são normais.
 - Desde 10/12/2026 (envio `teste 20`), o painel de navegador do Claude recusa o registro do `sw.js`
   ("An unknown error occurred when fetching the script."), também no endereço oficial, que não mudou:
   o `sw.js` publicado vem com 200 e igual ao da pasta. Sem ele, o canto mostra "teste" sem o número

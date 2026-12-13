@@ -31,7 +31,7 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
   let sheet = null;      // a ficha à vista (a guardada, ou a nova)
   let synced = null;     // rules.sheetCounters(sheet) da última vez que os valores da mesa acompanharam a ficha
   let dirty = false;     // a ficha à vista mudou desde que abriu: só então um investigador sem ficha ganha uma
-  let saveTimer = 0, messageTimer = 0;
+  let saveTimer = 0, messageTimer = 0, painted = false;
   let top = null, actionsBox = null;
   const updates = [];    // o que se refaz a cada número escrito: metade, quinto, os valores calculados…
 
@@ -186,7 +186,7 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     });
     const pointsBox = h('div', { class: 'cs-points' },
       h('span', { class: 'cs-points-name' }, 'Ocupação', formula), h('span', { class: 'cs-points-value' }, own, occupation),
-      h('span', { class: 'cs-points-name', text: 'Interesse pessoal (INT × 2)' }), h('span', { class: 'cs-points-value' }, personal),
+      h('span', { class: 'cs-points-name', text: 'Interesse pessoal (INT\u00a0×\u00a02)' }), h('span', { class: 'cs-points-value' }, personal),
       h('span', { class: 'cs-points-name', text: 'Distribuídos' }), h('span', { class: 'cs-points-value' }, spent, left));
 
     const rows = h('div', { class: 'cs-skills' }, rules.skillRows(sheet).map(skillRow));
@@ -505,6 +505,16 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     return Object.keys(saved.characters).find(k => ok(k) && saved.characters[k].sheet) || '';
   }
 
+  // O papel do tema, se ele tem um: pintado uma vez, na primeira vez que a ficha abre, e só depois de
+  // ela já estar na tela, para um celular lento não demorar a abri-la.
+  function paint() {
+    if (painted || !rules.paper) return;
+    painted = true;
+    requestAnimationFrame(() => setTimeout(() => {
+      for (const [name, url] of Object.entries(rules.paper())) card.style.setProperty(`--paper-${name}`, url);
+    }));
+  }
+
   function open() {
     unlock();
     const mine = playingKey();
@@ -518,6 +528,7 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     }
     panel.hidden = false;
     fit();
+    paint();
     if (matchMedia('(pointer: fine)').matches) $('btnCloseChar').focus({ preventScroll: true });
   }
 

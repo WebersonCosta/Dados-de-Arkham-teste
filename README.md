@@ -160,7 +160,8 @@ plano completo está em `docs/plano-mesa-compartilhada.md`).
 
 No endereço de teste (desde o envio "teste 19"), ainda não publicada. O botão **Ficha**, no alto, abre a
 ficha do investigador: um formulário como a ficha de papel da 7ª edição, com as contas já feitas.
-Funciona dentro e fora de uma mesa.
+Funciona dentro e fora de uma mesa. Desde o envio "teste 22", ela aparece num papel antigo, claro e
+amarelado, com tinta escura, para ler sem cansar a vista; o resto do app continua à luz das velas.
 
 - **Época:** no alto, **Década de 1920** ou **Era Moderna**. As contas são as mesmas; a época muda
   as perícias impressas (a moderna tem Eletrônica e Usar Computadores e não traz Cavalgar, que pode
@@ -184,7 +185,8 @@ Funciona dentro e fora de uma mesa.
 - **Arquivo:** **Salvar em arquivo** gera um arquivo de texto em Markdown (`.md`), que pode ser lido
   e mudado em qualquer editor; no celular, abre o compartilhar (salvar em Arquivos, mandar no
   WhatsApp…). **Abrir arquivo** lê a ficha de volta, também em outro aparelho. A tabela "Valores
-  derivados" do arquivo tem as colunas "Máximo" e "Atual".
+  derivados" do arquivo tem as colunas "Máximo" e "Atual". O arquivo só tem texto: o fundo claro ou
+  escuro é o do programa em que ele é aberto.
 - A ficha nunca vai para a mesa: só os valores (PV, SAN, Sorte e PM) vão, como antes.
 - O próximo envio traz as armas e a página 2 (antecedentes, equipamento, dinheiro).
 
@@ -215,7 +217,7 @@ O app tem dois endereços:
 O nome do app e o número da versão aparecem pequenos no canto de baixo da tela, à direita (por
 exemplo, `BadLuck · v1.7`; até a 1.6, só o número, e o nome ficava grande no alto da tela).
 No endereço de teste eles vêm em vermelho, com a palavra "teste" e o número do envio
-(`BadLuck · v1.7 · teste 21`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
+(`BadLuck · v1.7 · teste 22`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
 já chegou.
 
 **O fluxo**
@@ -322,7 +324,8 @@ O app tem duas metades que não se misturam:
 | `rules.js` | Regras de Call of Cthulhu: crítico, desastre, dados de bônus e de penalidade, o 1d3, os atalhos prontos, os valores do investigador (PV, SAN, Sorte e PM) e os alertas que eles dão ao Guardião |
 | `sheet.js` | A ficha do investigador: as duas épocas, a identificação, as características, as perícias com os valores iniciais da Lista de Perícias, e as contas (metade e quinto, Movimento, PV, PM, SAN, Dano Extra, Corpo, pontos de perícia e os máximos dos valores da mesa) |
 | `sheet-file.js` | A ficha num arquivo de texto em Markdown: escrever e ler de volta (também depois de mudado num editor) |
-| `theme.css` | Cores e fontes da interface |
+| `paper.js` | O papel antigo da ficha: as fibras, as manchas e a marca de xícara, pintadas na primeira vez que ela abre |
+| `theme.css` | Cores e fontes da interface, e as da ficha, que é de papel |
 | `scene.js` | Mesa, velas, tomo, papéis, névoa, luz e a reação aos críticos |
 | `dice-look.js` | Material e pintura dos dados (pedra, osso, números) e o dado descartado apagado |
 | `audio.js` | Som dos dados, vento, sussurros e presságios |

@@ -495,13 +495,13 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
   align-items: stretch;
   padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
 }
-.char-sheet .char-card { max-width: 780px; max-height: none; gap: 0; padding-top: 0; }
+.char-sheet .char-card { max-width: 780px; max-height: none; gap: 0; padding-block: 0; }
 .char-head {
   position: sticky; top: 0; z-index: 2; margin: 0 -14px; padding: 12px 14px 10px;
   background: var(--c-sheet); border-bottom: 1px solid var(--c-line);
 }
 .char-msg { margin: 8px 0 0; font-family: var(--font-ui); font-size: .74rem; line-height: 1.4; color: var(--c-accent); }
-.char-body { display: flex; flex-direction: column; gap: 20px; padding: 14px 0 4px; }
+.char-body { flex: 1 0 auto; display: flex; flex-direction: column; gap: 20px; margin: 0 -14px; padding: 14px 14px 18px; }
 .char-body :is(input, select) { scroll-margin: 100px 0 24px; -webkit-user-select: text; user-select: text; }
 .char-body p { margin: 0; }
 .cs-section, .cs-top { display: flex; flex-direction: column; gap: 8px; }
