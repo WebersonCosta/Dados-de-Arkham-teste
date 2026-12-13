@@ -28,7 +28,7 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 | | Versão | Onde |
 | --- | --- | --- |
 | Oficial | **1.6**, publicada em 15/11/2026 | `main` = tag `v1.6` (0ab8abf), https://webersoncosta.github.io/Dados-de-Arkham/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
-| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador, frente e verso, num papel antigo, com arquivo e PDF), o alto da tela sem o nome do app e o nome novo, BadLuck, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 25` |
+| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador, frente e verso, num papel antigo, com arquivo e PDF), o alto da tela sem o nome do app, o nome novo, BadLuck, e a rolagem mais leve, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 26` |
 
 Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b) e `v1.6` (0ab8abf). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
@@ -40,15 +40,32 @@ Guardião (SAN e PV) e tirar um lugar da mesa. A 1.5 ajustou os alertas (o aviso
 histórico só apaga no "Apagar") e consertou a folha dos valores que fechava ao clicar num campo, no
 PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa).
 
-- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 26.
+- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 27.
+- **A rolagem mais leve (envio `teste 26`, 13/12/2026).** Weberson testou o `teste 25` no celular: a ficha
+  funcionou bem, mas a rolagem da tela não estava tão leve quanto gostaria ("acho que o sistema está
+  ficando pesado"). Pediu a explicação antes de qualquer mudança e, com ela, disse "Pode pausar".
+  - A causa, medida no computador imitando um celular: a mesa 3D era desenhada em todo quadro também atrás
+    da ficha, que cobre uns 90% da tela, e a rolagem usa a mesma placa de vídeo. O papel antigo não pesava
+    (trocado por uma cor lisa, dava no mesmo), e o app não tinha engordado: a cena é a mesma da 1.0, e ele
+    abre no mesmo tempo. O peso já existia; antes, quase não havia o que rolar por cima da mesa.
+  - O conserto: com a ficha aberta no celular, a mesa dorme; atrás das outras folhas, é desenhada mais
+    devagar (veja "O desenho da mesa"). De 33 a 35 atualizações por segundo, com paradas de até 0,15 s,
+    para 60, quase sem quadros perdidos (de uns 40 em 400 para 0 ou 1); a placa de vídeo, de quase 100%
+    ocupada para menos de 10%.
+  - Falta o celular de verdade: lá nada foi medido. Se ainda pesar, o passo seguinte, já explicado a
+    Weberson (mas sem o OK), é deixar a própria mesa mais leve com os dados parados, o que pode mudar um
+    pouco o visual: desenhá-la menos vezes (num celular de 120 Hz, hoje são até 120 por segundo) ou com menos nitidez (com
+    1,5 em vez de 2, cada desenho cai para uns 60% do custo; a névoa é uns 20%, e a sombra, uns 12%).
+  - No mesmo envio, um defeito achado junto: no iPhone com o app instalado, as últimas linhas do texto no
+    fim da ficha saíam cortadas (veja "Ficha do investigador").
 - **As armas e o verso da ficha (fase 4, segundo envio; `teste 25`, 13/12/2026).** Com o "Pode começar" de
   Weberson: os botões "Frente" e "Verso" no alto da ficha; as armas na frente (o Desarmado pronto, com
   Lutar (Briga)) e, no verso, os antecedentes, o equipamento e o dinheiro, na tela, no arquivo e no PDF,
   que virou uma folha frente e verso (veja "Ficha do investigador"). Testado no computador (também numa
-  mesa, na de teste, e num iPhone simulado); falta o celular de verdade. Ficaram de fora, da ficha de
-  papel, o quadro dos companheiros investigadores e as referências rápidas (texto do livro). Se Weberson
-  mandar prints: a tabela de armas (para uma lista pronta) e a de dinheiro pelo Nível de Crédito (para
-  conferir).
+  mesa, na de teste, e num iPhone simulado) e por Weberson no celular: funcionou bem, fora a rolagem
+  pesada, consertada no `teste 26` (acima). Ficaram de fora, da ficha de papel, o quadro dos companheiros
+  investigadores e as referências rápidas (texto do livro). Se Weberson mandar prints: a tabela de armas
+  (para uma lista pronta) e a de dinheiro pelo Nível de Crédito (para conferir).
 - **A ficha em PDF (envio `teste 23`, 13/12/2026).** Weberson aceitou a proposta de um botão para salvar
   a ficha em PDF, com fundo claro ("Sim, quero o PDF"). A recomendação era fazê-lo depois das armas e
   da página 2; foi feito antes, porque a folha já servia assim, e elas entraram no `teste 25`. Testado no
@@ -685,10 +702,13 @@ debate e o que ficou combinado no plano, "Fase 4")
     da última página é de linhas em branco. O papel do verso é o mesmo, espelhado.
   - `theme.js` importa tudo de uma vez, e não só na hora do PDF: com uma versão nova do app já guardada,
     um `import()` tardio misturaria arquivos de duas versões.
-- A tela: ocupa a altura que se vê (`visualViewport`: com o teclado do celular aberto, ela encolhe
-  acima dele, e o campo em uso continua à vista; num texto mais alto que a tela, a linha do cursor,
-  achada com uma cópia do texto até ele); o alto, com "Frente", "Verso", "Fechar" e os avisos, fica sempre
-  à vista, e cada lado volta para onde tinha parado; os textos crescem com o que se escreve só com CSS (uma
+- A tela: ocupa a altura que se vê (`fit()`, com o `visualViewport`: com o teclado do celular aberto, ela
+  encolhe acima dele, e o campo em uso continua à vista; num texto mais alto que a tela, a linha do cursor,
+  achada com uma cópia do texto até ele). Essa altura conta as margens (`box-sizing: border-box`, desde o
+  `teste 26`): antes elas sobravam para fora da tela e, no iPhone com o app instalado, o fim da ficha saía
+  cortado. Com o teclado aberto, a margem de baixo, que é a do traço do iPhone, encolhe para 8 px. O alto,
+  com "Frente", "Verso", "Fechar" e os avisos, fica sempre à vista, e cada lado volta para onde tinha
+  parado; os textos crescem com o que se escreve só com CSS (uma
   cópia escondida, `data-text`, em `.cs-grow`); campos com letra de 16 px (o iPhone não aproxima); o Enter
   passa para o próximo campo (nos textos, quebra a linha); no
   celular (até 480 px) as características ficam só com a sigla; perícias em duas colunas a partir de
@@ -719,6 +739,27 @@ rótulo, os valores e a ficha)
   conferido num ponto só.
 - A folha dos valores sobe (`at-top`) com um campo em foco só com `(pointer: coarse)` (celular e
   tablet, que têm o teclado na tela); no PC ela fica parada.
+
+**O desenho da mesa** (desde o envio `teste 26`; `rest()` e `frame()`, em `src/main.js`, e `render(rest)`, em
+`src/core/stage.js`)
+- Desenhar a mesa 3D é o que mais pesa no app (de 30 a 50 ms por desenho na placa de vídeo deste PC, um
+  Intel HD 4000, numa tela de celular; uma tela lisa pede 16), e tudo o que rola divide a placa com ela. O
+  que custa é a quantidade de pontos pintados, não as formas. Por isso ela é desenhada conforme o que se vê:
+  - mesa à vista, também com o painel da mesa compartilhada ao lado, no PC: a cada quadro, como sempre;
+  - ficha aberta numa tela de até 860 px de largura, que ela cobre de um lado ao outro: nada. Com os dados
+    parados, a mesa toda dorme, com a física e o cenário, e o laço só confere, dez vezes por segundo, se
+    a ficha já fechou. Um lance em andamento segue até o fim sem ser desenhado, e o resultado sai e vai
+    para a mesa compartilhada como sempre;
+  - outra folha por cima, ou a ficha numa tela larga (a mesa fica à vista dos lados): 12 vezes por segundo,
+    para as velas continuarem vivas; nada enquanto a folha rola e até 0,25 s depois; com dados rolando, a
+    cada quadro.
+- Uma folha nova (`.sheet`, no `index.html`) entra na conta sozinha.
+- Mudar o tamanho da tela apaga o desenho: depois de um `fit()`, o próximo `render` desenha sem esperar,
+  mesmo com a mesa dormindo.
+- O tempo do cenário (`time`) para junto com a mesa: ao voltar, as velas e a névoa seguem de onde estavam.
+- O que pulsa por baixo da ficha ("Toque na mesa para lançar", "Mesa …") também para (`animation-play-state`,
+  no `app.css`): sozinho, ele fazia o navegador refazer a tela 60 vezes por segundo. Com a ficha aberta e
+  ninguém tocando, nada é refeito.
 
 ## Fluxo: desenvolver, testar e publicar
 
@@ -758,8 +799,9 @@ rótulo, os valores e a ficha)
   registros de teste.
 - Em `localhost` a página expõe `window.__dados` (`tapKind`, `setFormula`, `showResult`,
   `table`, `tick`…) para testes. Para simular a física rápido: pare o laço
-  (`window.requestAnimationFrame = () => 0`), troque `__dados.stage.render` por uma função vazia
-  e chame `__dados.tick(1/60)` quantas vezes precisar.
+  (`window.requestAnimationFrame = () => 0`) e chame `__dados.tick(1/60)` quantas vezes precisar. Ele não
+  desenha: para ver a mesa, `__dados.stage.render()`. Quantas vezes ela já foi desenhada:
+  `__dados.stage.renderer.info.render.frame`.
 - `tools/medir-dados.js` (no console de http://localhost:8766): centenas de lances direto na
   física, com tempo até o resultado, empurrões e o motivo de cada um, tremor, custo de cada passo,
   um celular imitado (`celular: 12`) e o qui-quadrado (`justica: true`). Os lances rodam sem pausa:
@@ -769,6 +811,12 @@ rótulo, os valores e a ficha)
   segundo plano, com uma pausa de `MessageChannel` entre eles (as pausas de `setTimeout` de uma
   aba escondida demoram), guardando os resultados numa variável da página para ler depois; uma
   aba ocupada só responde quando o lote dela termina.
+- `node tools/medir-rolagem.mjs` (com o servidor local ligado): a rolagem da ficha numa tela de celular, num
+  Chrome à parte, sem janela, com um dedo simulado: atualizações por segundo, a maior parada, os quadros
+  perdidos, a placa de vídeo e quantas vezes a mesa foi desenhada. Com `4` no fim, imita um processador 4
+  vezes mais lento. A placa deste PC alterna entre dois ritmos: para comparar duas versões, alterne as
+  medições e olhe os quadros perdidos. Na versão de antes (`teste 25`): de 33 a 120 perdidos em uns 350, e a
+  placa de 87% a 98% ocupada; no `teste 26`: 0 ou 1, e de 3% a 9%.
 - No painel de navegador do Claude, se o painel estiver escondido, as capturas de tela podem vir
   atrasadas (tire duas). As capturas saem encolhidas para caber no painel; para ver detalhes, um Chrome
   à parte, sem janela (`--headless=new --remote-debugging-port`, com um perfil temporário), comandado

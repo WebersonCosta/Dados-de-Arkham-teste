@@ -3,9 +3,10 @@
 Atualizado em 13/12/2026: versão oficial **1.6**, publicada em 15/11/2026, com a logo nova, em 3D,
 nos ícones do app e na prévia dos links (veja "Instalar na tela inicial"). A 1.4 e a 1.5, de
 14/11/2026, trouxeram para a mesa compartilhada os alertas do Guardião e o "Tirar alguém" (veja "Mesa
-compartilhada"). O endereço de teste (envio "teste 25") já tem a **ficha do investigador**, frente e
-verso, num papel antigo e claro, que também se salva em **PDF**, o alto da tela sem o nome do app e o
-**nome novo do app, BadLuck**, ainda não publicados (veja "Ficha do investigador" e "A tela").
+compartilhada"). O endereço de teste (envio "teste 26") já tem a **ficha do investigador**, frente e
+verso, num papel antigo e claro, que também se salva em **PDF** e rola mais leve no celular, o alto da
+tela sem o nome do app e o **nome novo do app, BadLuck**, ainda não publicados (veja "Ficha do
+investigador" e "A tela").
 
 O BadLuck é um rolador de dados 3D para RPG, feito para *Call of Cthulhu* (7ª edição). Até a versão
 1.6, ele se chamava **Dados de Arkham**, o nome que o endereço oficial ainda mostra. Os
@@ -37,10 +38,10 @@ e até 6 jogadores podem rolar juntos, cada um no seu aparelho, pela **mesa comp
 | | Endereço | Versão | O que tem |
 | --- | --- | --- | --- |
 | **Oficial** | https://webersoncosta.github.io/Dados-de-Arkham/ | 1.6 | Tudo o que está neste guia |
-| **Teste** | https://webersoncosta.github.io/Dados-de-Arkham-teste/ | 1.7 em preparo (teste 20) | A próxima versão: é onde as novidades aparecem primeiro, para testar |
+| **Teste** | https://webersoncosta.github.io/Dados-de-Arkham-teste/ | 1.7 em preparo (teste 26) | A próxima versão: é onde as novidades aparecem primeiro, para testar |
 
 - O número da versão aparece pequeno no canto de baixo da tela, à direita: **v1.6** no oficial e
-  **BadLuck · v1.7 · teste 25** no teste, em vermelho (no teste, o nome do app vai junto, porque
+  **BadLuck · v1.7 · teste 26** no teste, em vermelho (no teste, o nome do app vai junto, porque
   saiu do alto da tela). O número depois de "teste" sobe a cada envio: é o jeito de saber se a
   versão nova já chegou.
 - Os dois endereços não se misturam. Cada um guarda à parte as preferências, as fórmulas favoritas
@@ -429,6 +430,10 @@ no alto, trocam de lado, e cada lado volta para onde você tinha parado. Na fren
 características, os valores, as armas e as perícias; no verso, os antecedentes, o equipamento e o
 dinheiro.
 
+Desde o envio "teste 26", a mesa de dados **descansa enquanto a ficha está aberta** no celular: a ficha rola
+mais leve e o aparelho trabalha menos. A mesa volta assim que você fecha a ficha. Se os dados ainda
+estiverem rolando quando ela abrir, o resultado sai normalmente.
+
 **Preencher a frente**
 
 - **Época:** no alto, **Década de 1920** ou **Era Moderna**. As contas são as mesmas; a época só muda
@@ -646,6 +651,7 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 | O que aparece | O que fazer |
 | --- | --- |
 | O número do canto continua o antigo depois de uma atualização | Espere alguns minutos, feche o app de vez e abra de novo |
+| A ficha rola pesada, aos trancos | Veja se o canto de baixo já mostra "teste 26" ou um número maior: desde esse envio, a mesa de dados descansa atrás da ficha |
 | Sem som | Toque na tela uma vez e confira se **Som** e **Ambiente** estão ligados; no iPhone, desligue o modo silencioso |
 | "No máximo 8 dados na mesa" | Tire um dado da fórmula ou role em duas vezes |
 | O botão **PV · SAN** está pulsando | O investigador ainda não tem valores: toque nele e escreva os máximos (ou preencha a ficha) |

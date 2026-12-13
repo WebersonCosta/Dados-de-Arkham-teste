@@ -713,7 +713,7 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     if (active && body.contains(active)) active.blur();   // o campo em uso vale
     commit();
     panel.hidden = true;
-    for (const p of ['top', 'bottom', 'height']) panel.style.removeProperty(p);
+    for (const p of ['top', 'bottom', 'height', 'padding-bottom']) panel.style.removeProperty(p);
   }
 
   // A mesa mudou (entrou, saiu ou acabou) com a ficha aberta: o "· na mesa" e o nome travado ficam
@@ -743,6 +743,8 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     panel.style.top = `${Math.round(view.offsetTop)}px`;
     panel.style.bottom = 'auto';
     panel.style.height = `${Math.round(view.height)}px`;
+    // com o teclado aberto, a margem de baixo (a do traço do iPhone) ficaria sobrando em cima dele
+    panel.style.paddingBottom = view.height < document.documentElement.clientHeight - 100 ? '8px' : '';
   }
   function keepInView() {
     const a = document.activeElement;

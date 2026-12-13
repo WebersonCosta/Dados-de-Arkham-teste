@@ -163,6 +163,8 @@ ficha do investigador: um formulário como a ficha de papel da 7ª edição, com
 Funciona dentro e fora de uma mesa. Desde o envio "teste 22", ela aparece num papel antigo, claro e
 amarelado, com tinta escura, para ler sem cansar a vista; o resto do app continua à luz das velas.
 Desde o envio "teste 25", ela tem os dois lados, trocados pelos botões **Frente** e **Verso**, no alto.
+Desde o envio "teste 26", a mesa de dados descansa enquanto a ficha está aberta no celular, e a ficha rola
+mais leve; se os dados ainda estiverem rolando, o resultado sai normalmente.
 
 - **Época:** no alto, **Década de 1920** ou **Era Moderna**. As contas são as mesmas; a época muda
   as perícias impressas (a moderna tem Eletrônica e Usar Computadores e não traz Cavalgar, que pode
@@ -228,7 +230,7 @@ O app tem dois endereços:
 O nome do app e o número da versão aparecem pequenos no canto de baixo da tela, à direita (por
 exemplo, `BadLuck · v1.7`; até a 1.6, só o número, e o nome ficava grande no alto da tela).
 No endereço de teste eles vêm em vermelho, com a palavra "teste" e o número do envio
-(`BadLuck · v1.7 · teste 25`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
+(`BadLuck · v1.7 · teste 26`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
 já chegou.
 
 **O fluxo**
@@ -322,7 +324,7 @@ O app tem duas metades que não se misturam:
 | `dice-sets.js` | Os tipos de dado (d4 a d20) e o d100 (dois d10: dezenas + unidades) |
 | `formula.js` | As fórmulas de vários dados: montar, escrever ("2d6 + 6"), ler e somar; o limite de 8 dados |
 | `physics.js` | Gravidade, quiques, paredes, o tamanho e o peso dos dados, os dados tortos que rolam de novo e a leitura da face que ficou para cima |
-| `stage.js` | Câmera e área da mesa, ajustadas ao tamanho da tela (no PC, o painel da mesa compartilhada fica ao lado) |
+| `stage.js` | Câmera e área da mesa, ajustadas ao tamanho da tela (no PC, o painel da mesa compartilhada fica ao lado), e o desenho da mesa, que pode descansar entre uma vez e outra |
 | `room-link.js` | A ligação com a mesa compartilhada: criar a mesa, entrar, manter a conexão viva e voltar sozinho quando ela cai |
 | `counters.js` | Os contadores de um personagem (máximo e valor atual): as contas, sem tela e sem tema |
 | `counter-watch.js` | Para os alertas do Guardião: junta numa mudança só os toques seguidos num valor e guarda o maior valor de cada um na sessão |
@@ -371,7 +373,9 @@ O restante:
   tools/icones.ps1`). O do Android (`icon-maskable-512.png`) leva a logo menor, para o anel de runas
   caber no recorte redondo, e `preview.jpg` é a imagem leve da prévia dos links (o convite da mesa
   no Discord e no WhatsApp).
-- `src/main.js`: liga as peças (toque, escolha dos dados, fórmula, atalhos, resultado).
+- `src/main.js`: liga as peças (toque, escolha dos dados, fórmula, atalhos, resultado) e decide quando a
+  mesa 3D é desenhada: a cada quadro quando está à vista, mais devagar com uma folha por cima, e nada
+  atrás da ficha, no celular.
 - `src/room-panel.js`: o botão "Mesa" e o painel da mesa compartilhada (criar, entrar, quem está
   na mesa, convite, sair; gaveta no celular, ao lado no PC), quem vê cada rolagem (aberta, privada
   ou secreta) e o envio das rolagens para a mesa.
@@ -392,6 +396,8 @@ O restante:
 - `tools/servidor-local.py` e `tools/servidor-caminhos.py`: só para testar no computador.
 - `tools/medir-dados.js`: mede a física no computador (tempo até o resultado, empurrões, tremor e
   se as faces saem por igual), com centenas de lances de uma vez.
+- `tools/medir-rolagem.mjs`: mede a rolagem da ficha numa tela de celular, com um dedo simulado, num
+  Chrome à parte (com o servidor local ligado: `node tools/medir-rolagem.mjs`).
 - `tools/ver-pdf.ps1`: desenha as páginas de um PDF em imagens, para conferir a ficha em PDF (no
   Windows: `powershell -ExecutionPolicy Bypass -File tools/ver-pdf.ps1 -Pdf ficha.pdf -Saida
   pagina.png`).

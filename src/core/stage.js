@@ -21,6 +21,7 @@ export function createStage(canvas, view = {}) {
   const camera = new THREE.PerspectiveCamera(view.fov ?? 36, 1, .1, 120);
   const ray = new THREE.Raycaster();
   const arena = { hw: 3, zMin: -4, zMax: 4 };
+  let last = -Infinity;   // quando a mesa foi desenhada; -Infinity: desenhe já
 
   // Ponto onde o raio que sai da tela em (nx, ny), de -1 a 1, atinge a altura y.
   function hit(nx, ny, y) {
@@ -34,6 +35,7 @@ export function createStage(canvas, view = {}) {
   function fit({ topPx, bottomPx }) {
     const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
+    last = -Infinity;   // mudar de tamanho apaga o desenho
     camera.aspect = w / h;
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const d = Math.max(5.6 / tan, 3.8 / (tan * camera.aspect));
@@ -65,6 +67,12 @@ export function createStage(canvas, view = {}) {
       const x = r.left + (c.x + 1) / 2 * r.width, y = r.top + (1 - c.y) / 2 * r.height, s = Math.abs(e.x - c.x) / 2 * r.width;
       return [x - s, y - s, x + s, y + s];
     },
-    render() { renderer.render(scene, camera); }
+    // rest: quantos milissegundos esperar desde o último desenho (0: nenhum; Infinity: não desenha).
+    render(rest = 0) {
+      const now = performance.now();
+      if (now - last < rest) return;
+      last = now;
+      renderer.render(scene, camera);
+    }
   };
 }

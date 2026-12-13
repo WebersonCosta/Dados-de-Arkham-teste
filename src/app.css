@@ -83,6 +83,8 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
   animation: breathe 3.6s ease-in-out infinite;
 }
 @keyframes breathe { 0%, 100% { opacity: .45 } 50% { opacity: .95 } }
+/* com a ficha aberta, nada pulsa por baixo dela: a tela do celular descansa junto com a mesa (main.js) */
+body:has(.char-sheet:not([hidden])) :is(.hint, .table-button, .notice.is-held, .room-chip) { animation-play-state: paused; }
 .tray {
   display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;
   max-width: 520px; width: 100%; margin: 0 auto; pointer-events: auto;
@@ -493,7 +495,7 @@ button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; 
    metade e o quinto ao lado. Os campos têm letra de 16 px: o iPhone não aproxima a tela ao tocar.
    No alto, "Frente" e "Verso" trocam o lado da ficha. */
 .char-sheet {
-  align-items: stretch;
+  box-sizing: border-box; align-items: stretch;   /* a altura dada pelo fit() já conta as margens */
   padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
 }
 .char-sheet .char-card { max-width: 780px; max-height: none; gap: 0; padding-block: 0; }
