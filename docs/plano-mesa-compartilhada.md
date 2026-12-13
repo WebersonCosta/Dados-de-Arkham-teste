@@ -374,3 +374,13 @@ feitas, como no PDF, preenchido digitando, e não com as rolagens.
   vêm das regras da 7ª edição conhecidas fora do livro (as tabelas do livro não foram vistas).
 - Testes sem navegador: `tests/ficha.test.js` (as contas, as duas épocas, os pontos, os contadores
   acompanhando a ficha e o arquivo indo e voltando, também mudado à mão).
+
+**A ficha em PDF** (pedida por Weberson em 13/12/2026, envio "teste 23")
+
+- Weberson prefere ler em fundo claro. Depois da ficha num papel antigo na tela ("teste 22"), aceitou a
+  proposta de um botão **Salvar em PDF**: uma folha A4 com a ficha inteira, com as letras da tela, para
+  ler fora do app e imprimir. A proposta era fazê-lo depois das armas e da página 2; ele foi feito
+  antes, porque já serve assim, e elas entram nele no segundo envio.
+- O PDF não substitui o Markdown: só o Markdown volta para o app. O app não lê PDF (nem o que ele mesmo
+  faz); a ideia D (ler a ficha editável já preenchida) continua para depois.
+- Nada do livro no PDF: o desenho da folha é do app, com os números e os termos do jogo.

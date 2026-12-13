@@ -3,9 +3,9 @@
 Atualizado em 13/12/2026: versão oficial **1.6**, publicada em 15/11/2026, com a logo nova, em 3D,
 nos ícones do app e na prévia dos links (veja "Instalar na tela inicial"). A 1.4 e a 1.5, de
 14/11/2026, trouxeram para a mesa compartilhada os alertas do Guardião e o "Tirar alguém" (veja "Mesa
-compartilhada"). O endereço de teste (envio "teste 22") já tem a **ficha do investigador**, num papel
-antigo e claro, o alto da tela sem o nome do app e o **nome novo do app, BadLuck**, ainda não
-publicados (veja "Ficha do investigador" e "A tela").
+compartilhada"). O endereço de teste (envio "teste 23") já tem a **ficha do investigador**, num papel
+antigo e claro, que também se salva em **PDF**, o alto da tela sem o nome do app e o **nome novo do
+app, BadLuck**, ainda não publicados (veja "Ficha do investigador" e "A tela").
 
 O BadLuck é um rolador de dados 3D para RPG, feito para *Call of Cthulhu* (7ª edição). Até a versão
 1.6, ele se chamava **Dados de Arkham**, o nome que o endereço oficial ainda mostra. Os
@@ -40,7 +40,7 @@ e até 6 jogadores podem rolar juntos, cada um no seu aparelho, pela **mesa comp
 | **Teste** | https://webersoncosta.github.io/Dados-de-Arkham-teste/ | 1.7 em preparo (teste 20) | A próxima versão: é onde as novidades aparecem primeiro, para testar |
 
 - O número da versão aparece pequeno no canto de baixo da tela, à direita: **v1.6** no oficial e
-  **BadLuck · v1.7 · teste 22** no teste, em vermelho (no teste, o nome do app vai junto, porque
+  **BadLuck · v1.7 · teste 23** no teste, em vermelho (no teste, o nome do app vai junto, porque
   saiu do alto da tela). O número depois de "teste" sobe a cada envio: é o jeito de saber se a
   versão nova já chegou.
 - Os dois endereços não se misturam. Cada um guarda à parte as preferências, as fórmulas favoritas
@@ -460,17 +460,25 @@ para ler sem cansar a vista. O resto do app continua escuro, à luz das velas.
   muda (para trocar, saia da mesa).
 - A ficha nunca vai para a mesa nem para o Guardião: só os valores (PV, SAN, Sorte e PM) vão.
 
-**Várias fichas, arquivo e apagar**
+**Várias fichas, arquivo, PDF e apagar**
 
 - **Ficha de** (no alto) mostra as fichas guardadas no aparelho; **＋ Ficha nova** começa outra, que
   fica guardada quando ganha um nome.
 - **Salvar em arquivo** gera um arquivo de texto em Markdown (`.md`) com a ficha inteira, inclusive a
-  tabela "Valores derivados", com as colunas "Máximo" e "Atual". No celular, abre o compartilhar
-  (salvar em Arquivos, mandar no WhatsApp…); no computador, o arquivo vai para os downloads. Dá para
-  ler e mudar o arquivo em qualquer editor de texto. O arquivo só tem texto, sem cores: o fundo claro
-  ou escuro é o do programa em que você o abre.
+  tabela "Valores derivados", com as colunas "Máximo" e "Atual". No Android e no computador, o arquivo
+  vai para os downloads; no iPhone e no iPad, abre o compartilhar (Salvar em Arquivos, mandar no
+  WhatsApp…). Dá para ler e mudar o arquivo em qualquer editor de texto. O arquivo só tem texto, sem
+  cores: o fundo claro ou escuro é o do programa em que você o abre.
 - **Abrir arquivo** lê uma ficha salva assim, também em outro aparelho. Se já existe uma ficha com o
   mesmo nome, o app pergunta antes de trocar.
+- **Salvar em PDF** (desde o envio "teste 23") faz uma folha A4 com a ficha inteira, no mesmo papel
+  claro e com as mesmas letras, para ler fora do app, mandar para alguém ou imprimir. O PDF é salvo do
+  mesmo jeito que o arquivo.
+  - Os números mais escuros são os que você escreveu; os mais claros, o valor inicial.
+  - Na impressão, o papel antigo fica de fora e a folha sai branca, para não gastar tinta. Isso depende
+    do leitor de PDF: alguns imprimem o papel junto.
+  - O app **não** abre o PDF de volta: para levar a ficha para outro aparelho, use **Salvar em
+    arquivo**.
 - **Apagar esta ficha** pede confirmação e não dá para desfazer. Os valores da mesa continuam.
 
 ## 11. O que fica guardado, e onde
@@ -594,14 +602,16 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 
 **Ficha do investigador** (no endereço de teste)
 
-- Ainda não tem as armas nem a página 2 (antecedentes, equipamento, dinheiro): vêm no próximo envio.
+- Ainda não tem as armas nem a página 2 (antecedentes, equipamento, dinheiro): vêm no próximo envio,
+  na tela e no PDF.
 - É preenchida digitando: o app não rola as características, não aplica as mudanças da idade nem
   confere se os pontos foram para as perícias da ocupação. Ele só faz as contas e soma os pontos.
 - As contas de Dano Extra, Corpo e Movimento e as fórmulas de ocupação seguem as regras da 7ª edição
   que conferimos fora do livro: vale conferir com as tabelas do livro.
 - Fica só no aparelho: para outro aparelho, salve em arquivo e abra lá.
 - O Guardião não vê as fichas, só os valores.
-- Ainda não dá para tocar numa perícia para rolar (é a fase 5) nem ver uma ficha em PDF.
+- O app faz um PDF, mas não lê nenhum: nem o que ele mesmo fez, nem uma ficha em PDF já preenchida.
+- Ainda não dá para tocar numa perícia para rolar (é a fase 5).
 
 ## 14. Problemas comuns
 
@@ -613,7 +623,9 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 | O botão **PV · SAN** está pulsando | O investigador ainda não tem valores: toque nele e escreva os máximos (ou preencha a ficha) |
 | Os máximos aparecem tracejados e não mudam | Eles vêm da ficha: mude a característica na ficha (botão **Ficha**) |
 | Os valores da ficha não aparecem na mesa | A ficha precisa ter o mesmo nome com que você entrou na mesa |
-| "Esse arquivo não parece uma ficha do app." | Abra um arquivo `.md` salvo pelo **Salvar em arquivo** |
+| "Esse arquivo não parece uma ficha do app." | Abra um arquivo `.md` salvo pelo **Salvar em arquivo** (o PDF não serve para isso) |
+| O PDF saiu com letras simples, de máquina de escrever | O primeiro PDF do aparelho precisa de internet, para buscar as letras da ficha: conecte e salve de novo |
+| "Pronto! Toque de novo para salvar." (no iPhone) | O PDF demorou um pouco para ficar pronto: toque de novo em **Salvar em PDF** |
 | Os valores não voltaram na sessão seguinte | Entre com o mesmo nome do investigador, no mesmo aparelho e navegador |
 | "Escreva o nome do investigador." | Preencha o nome antes de entrar |
 | "O código tem 6 letras e números, como K7Q X3M." | Confira o código com o Guardião |
@@ -642,7 +654,7 @@ jogo é por voz no Discord, então só vale construir o que faz algo que a voz n
   publicados na versão 1.4 e ajustados na 1.5. As próximas novidades aparecem primeiro no endereço de
   teste.
 - **Em teste (fase 4), a ficha, primeiro degrau:** em vez de só carregar uma ficha pronta, a ficha é
-  criada dentro do app, com as contas feitas, e salva e aberta em arquivo (veja "Ficha do
+  criada dentro do app, com as contas feitas, salva e aberta em arquivo e salva em PDF (veja "Ficha do
   investigador"). O próximo envio traz as armas e a página 2. Depois, talvez: rolar as
   características com os dados, guiar a idade e a ocupação, o Guardião ver as fichas e ler uma ficha
   em PDF já preenchida.

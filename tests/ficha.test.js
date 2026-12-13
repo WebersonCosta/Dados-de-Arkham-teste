@@ -202,4 +202,5 @@ test('um arquivo que não é ficha', () => {
   assert.throws(() => fromMarkdown(''));
   assert.equal(fileName('Ana / Souza?'), 'Ana Souza - ficha.md');
   assert.equal(fileName('  '), 'investigador - ficha.md');
+  assert.equal(fileName('Ana', 'pdf'), 'Ana - ficha.pdf');
 });

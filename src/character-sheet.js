@@ -3,7 +3,8 @@ import { closeOnBackdrop } from './lib/util.js';
 
 // A ficha do investigador: um formulário com as contas já feitas, aberto pelo botão "Ficha", no alto
 // da tela, dentro e fora de uma mesa. O que a ficha tem e as contas são do tema (no Arkham,
-// src/themes/arkham/sheet.js, e o arquivo em Markdown, sheet-file.js); aqui fica a tela.
+// src/themes/arkham/sheet.js, o arquivo em Markdown, sheet-file.js, e o PDF, sheet-pdf.js); aqui fica
+// a tela.
 //
 // Cada ficha fica guardada no aparelho junto com os valores da mesa do mesmo investigador:
 // saved.characters[chave do nome] = { name, counters, sheet }, o mesmo lugar que room-counters.js usa.
@@ -16,6 +17,9 @@ const MAX_NAME = 30;          // o mesmo limite do nome na mesa (room-panel.js)
 const SAVE_WAIT = 500;        // escrevendo, a ficha é guardada no máximo nesse ritmo
 const MESSAGE_TIME = 5000;
 const MAX_FILE = 300000;      // um arquivo maior que isso não é uma ficha
+// iPhone e iPad (que diz ser um Mac, mas tem tela de toque): lá, um arquivo se salva pelo compartilhar
+const APPLE_TOUCH = navigator.maxTouchPoints > 1 && /^(iP|Mac)/.test(navigator.platform);
+const onScreen = () => new Promise(done => requestAnimationFrame(() => setTimeout(done)));   // o que mudou já aparece na tela
 
 // rules: a ficha do tema (theme.sheet); list: os contadores do tema ({ id, short, name }); saved/save:
 // o que a mesa guarda no aparelho (room-panel.js); playing(): o nome do investigador na mesa (null
@@ -32,6 +36,7 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
   let synced = null;     // rules.sheetCounters(sheet) da última vez que os valores da mesa acompanharam a ficha
   let dirty = false;     // a ficha à vista mudou desde que abriu: só então um investigador sem ficha ganha uma
   let saveTimer = 0, messageTimer = 0, painted = false;
+  let making = false, waited = false;   // um PDF sendo feito; o iPhone já pediu um segundo toque
   let top = null, actionsBox = null;
   const updates = [];    // o que se refaz a cada número escrito: metade, quinto, os valores calculados…
 
@@ -238,8 +243,10 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
       h('div', { class: 'cs-action-row' },
         h('button', { type: 'button', class: 'sheet-save is-quiet', 'data-act': 'export', disabled: !rec, text: 'Salvar em arquivo' }),
         h('button', { type: 'button', class: 'sheet-save is-quiet', 'data-act': 'import', text: 'Abrir arquivo' })),
+      rules.toPdf ? h('button', { type: 'button', class: 'sheet-save is-quiet', 'data-act': 'pdf', disabled: !rec, text: 'Salvar em PDF' }) : null,
       h('button', { type: 'button', class: 'sheet-save is-danger', 'data-act': 'delete', text: rec ? 'Apagar esta ficha' : 'Limpar a ficha nova' }),
-      note('A ficha fica guardada neste aparelho, ligada ao nome do investigador. Para levar para outro aparelho, salve em arquivo e abra lá; o arquivo também pode ser lido e mudado fora do app.'));
+      note('A ficha fica guardada neste aparelho, ligada ao nome do investigador. Para levar para outro aparelho, salve em arquivo e abra lá; o arquivo também pode ser mudado fora do app.'
+        + (rules.toPdf ? ' O PDF é para ler fora do app e imprimir: o app não abre o PDF de volta.' : '')));
   }
 
   /* ------------------------------------------------------------ a ficha e os valores da mesa */
@@ -433,29 +440,58 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     say('Ficha apagada.');
   }
 
-  /* ------------------------------------------------------------ o arquivo */
-  async function exportFile() {
+  /* ------------------------------------------------------------ o arquivo e o PDF */
+  function exportFile() {
     const rec = record();
     if (!rec) return;
     commit();
-    const name = rules.fileName(rec.name);
-    const file = new File([rules.toMarkdown({ name: rec.name, sheet, counters: values() })], name, { type: 'text/markdown' });
-    // no celular, o compartilhar do sistema (salvar em Arquivos, mandar no WhatsApp…), se ele aceitar o arquivo
-    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+    deliver(new File([rules.toMarkdown({ name: rec.name, sheet, counters: values() })], rules.fileName(rec.name), { type: 'text/markdown' }));
+  }
+
+  async function exportPdf(button) {
+    const rec = record();
+    if (!rec || making) return;
+    commit();
+    const label = button.textContent;
+    making = button.disabled = true;
+    button.textContent = 'Preparando o PDF…';
+    try {
+      await onScreen();
+      const blob = await rules.toPdf({ name: rec.name, sheet, counters: values() });
+      await deliver(new File([blob], rules.fileName(rec.name, 'pdf'), { type: 'application/pdf' }));
+    } catch (e) {
+      console.error(e);
+      say('Não deu para fazer o PDF. Tente de novo.');
+    }
+    making = button.disabled = false;
+    button.textContent = label;
+  }
+
+  // Salva um arquivo: no iPhone e no iPad, pelo compartilhar do sistema ("Salvar em Arquivos",
+  // "Imprimir"…); nos outros aparelhos, nos downloads.
+  async function deliver(file) {
+    if (APPLE_TOUCH && navigator.canShare?.({ files: [file] })) {
       try {
-        await navigator.share({ files: [file], title: name });
+        await navigator.share({ files: [file] });
+        waited = false;
         return;
       } catch (e) {
         if (e.name === 'AbortError') return;
+        // o compartilhar só abre logo depois de um toque: se o PDF demorou (as letras são baixadas na
+        // primeira vez), pede outro, e aí ele sai na hora
+        if (e.name === 'NotAllowedError' && !waited) {
+          waited = true;
+          return say('Pronto! Toque de novo para salvar.');
+        }
       }
     }
     const url = URL.createObjectURL(file);
-    const a = h('a', { href: url, download: name });
+    const a = h('a', { href: url, download: file.name });
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-    say(`Arquivo salvo: ${name}`);
+    say(`Salvo nos downloads: ${file.name}`);
   }
 
   async function importFile(file) {
@@ -507,12 +543,11 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
 
   // O papel do tema, se ele tem um: pintado uma vez, na primeira vez que a ficha abre, e só depois de
   // ela já estar na tela, para um celular lento não demorar a abri-la.
-  function paint() {
+  async function paint() {
     if (painted || !rules.paper) return;
     painted = true;
-    requestAnimationFrame(() => setTimeout(() => {
-      for (const [name, url] of Object.entries(rules.paper())) card.style.setProperty(`--paper-${name}`, url);
-    }));
+    await onScreen();
+    for (const [name, url] of Object.entries(rules.paper())) card.style.setProperty(`--paper-${name}`, url);
   }
 
   function open() {
@@ -605,6 +640,7 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     if (b.dataset.era) setEra(b.dataset.era);
     else if (b.dataset.remove) removeExtra(b.dataset.remove);
     else if (b.dataset.act === 'export') exportFile();
+    else if (b.dataset.act === 'pdf') exportPdf(b);
     else if (b.dataset.act === 'import') fileInput.click();
     else if (b.dataset.act === 'delete') removeSheet();
   });

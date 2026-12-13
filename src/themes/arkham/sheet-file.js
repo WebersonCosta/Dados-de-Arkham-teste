@@ -52,8 +52,8 @@ export function toMarkdown({ name, sheet, counters = {} }) {
   return out.join('\n');
 }
 
-// O nome sugerido para o arquivo.
-export const fileName = name => `${cleanText(name.replace(/[\\/:*?"<>|]+/g, ' ')) || 'investigador'} - ficha.md`;
+// O nome sugerido para o arquivo (type: 'md' ou 'pdf').
+export const fileName = (name, type = 'md') => `${cleanText(name.replace(/[\\/:*?"<>|]+/g, ' ')) || 'investigador'} - ficha.${type}`;
 
 const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const int = s => { const m = /^\s*(\d{1,4})\s*%?\s*$/.exec(s ?? ''); return m ? Number(m[1]) : null; };

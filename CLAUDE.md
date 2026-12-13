@@ -28,7 +28,7 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 | | Versão | Onde |
 | --- | --- | --- |
 | Oficial | **1.6**, publicada em 15/11/2026 | `main` = tag `v1.6` (0ab8abf), https://webersoncosta.github.io/Dados-de-Arkham/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
-| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador), primeiro envio, o alto da tela sem o nome do app, o nome novo, BadLuck, e a ficha num papel antigo, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 22` |
+| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador), primeiro envio, o alto da tela sem o nome do app, o nome novo, BadLuck, a ficha num papel antigo e a ficha em PDF, esperando o teste de Weberson | `desenvolvimento`; endereço de teste com o envio `teste 23` |
 
 Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b) e `v1.6` (0ab8abf). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
@@ -40,13 +40,17 @@ Guardião (SAN e PV) e tirar um lugar da mesa. A 1.5 ajustou os alertas (o aviso
 histórico só apaga no "Apagar") e consertou a folha dos valores que fechava ao clicar num campo, no
 PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa).
 
-- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 23.
+- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 24.
+- **A ficha em PDF (envio `teste 23`, 13/12/2026).** Weberson aceitou a proposta de um botão para salvar
+  a ficha em PDF, com fundo claro ("Sim, quero o PDF"). A recomendação era fazê-lo depois das armas e
+  da página 2; foi feito antes, porque a folha já serve assim, e elas entram nela no segundo envio da
+  fase 4 (o espaço delas na folha está por decidir; veja "Ficha do investigador"). Testado no
+  computador; falta o celular de verdade, Android e iPhone.
 - **A ficha num papel antigo (envio `teste 22`, 13/12/2026).** Weberson prefere ler em fundo claro e
   sugeriu, para a tela da ficha, um papel antigo, meio amarelado, que mantivesse o clima de Call of
   Cthulhu. Só a ficha mudou; o resto do app continua escuro (veja "Ficha do investigador"). Não é uma
   escolha de cada um: a ficha é de papel para todos. Perguntou também do arquivo em Markdown: ele só
-  tem texto, e o fundo é o do programa que o abre. Proposta a ele, sem resposta ainda: um botão para
-  salvar a ficha em PDF, com fundo claro, melhor depois da página 2, para sair com a ficha inteira.
+  tem texto, e o fundo é o do programa que o abre (daí o PDF, acima).
 - Dúvida dele sobre os pontos de perícia (13/12/2026), respondida: o valor inicial é de graça, e só o
   que passa dele sai dos pontos; a caixinha é a marca de evolução, não uma escolha da perícia. Ele não
   quis mudar a explicação da ficha.
@@ -321,8 +325,8 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
   (dados a mais, como o d3), `shortcuts`, `counters` (os valores do personagem na mesa
   compartilhada: `{ id, short, name }`), `alerts(change, memory)` (o que esses valores avisam ao
   Guardião; veja "Mesa compartilhada: alertas e tirar um lugar"), `sheet` (a ficha do investigador:
-  os dados de `sheet.js`, o arquivo de `sheet-file.js` e, se quiser, o papel de `paper.js`; sem ela,
-  não há o botão "Ficha") e `haptics`.
+  os dados de `sheet.js`, o arquivo de `sheet-file.js` e, se quiser, o PDF de `sheet-pdf.js`, `toPdf`,
+  e o papel de `paper.js`; sem ela, não há o botão "Ficha") e `haptics`.
 - O caminho para vantagem e desvantagem de D&D (2d20, fica o maior ou o menor) está pronto e
   explicado no README ("Rolagens especiais"), e foi testado.
 
@@ -623,13 +627,35 @@ debate e o que ficou combinado no plano, "Fase 4")
   1 por década a partir dos 40 anos (até −5); pontos de ocupação EDU × 4 ou EDU × 2 + (APA, DES, FOR
   ou POD) × 2, ou "Outro valor". Batem com a ficha editável: PV, SAN inicial e máxima. Os pontos
   distribuídos são a soma do que passa do inicial, sem o Mythos de Cthulhu (o Nível de Crédito conta).
-- O arquivo (`toMarkdown`, `fromMarkdown`, `fileName`): Markdown com tabelas (Identificação,
+- O arquivo (`toMarkdown`, `fromMarkdown`, `fileName(nome, tipo)`): Markdown com tabelas (Identificação,
   Características com metade e quinto, "Valores derivados" com "Máximo" e "Atual", Outros, Perícias
   com metade, quinto, inicial e melhoria, Pontos de perícia). A leitura acha cada tabela pelo
   cabeçalho, sem acento e sem maiúsculas, aceita "55%" e "x"/"sim" na melhoria, e o arquivo pode ter
   sido mudado num editor; o que não reconhece, ignora, e um arquivo sem nada de ficha é recusado
-  ("Esse arquivo não parece uma ficha do app."). Salvar: no celular, o compartilhar do sistema (se
-  aceitar o arquivo); no PC, um download. Até 300 KB.
+  ("Esse arquivo não parece uma ficha do app."). Até 300 KB.
+- Salvar (`deliver`, em `character-sheet.js`; o arquivo e o PDF): no iPhone e no iPad
+  (`APPLE_TOUCH`), o compartilhar do sistema, que é como se salva um arquivo lá; nos outros, um
+  download. Até o `teste 22`, o arquivo tentava o compartilhar em qualquer celular, mas no Android o
+  Chrome só deixa um site compartilhar certos tipos, e `.md` não é um deles (conferido no código do
+  Chromium): lá ele já caía no download. O compartilhar só abre logo depois de um toque; se o PDF
+  demorou (a primeira vez baixa as letras), vem um `NotAllowedError` e o app pede outro toque
+  (`waited`); recusado de novo, download.
+- O PDF (`toPdf`, em `sheet-pdf.js`; o gerador é `src/lib/pdf.js`, feito aqui, sem biblioteca: texto,
+  linhas, caixas, JPEG e letras TrueType dentro do arquivo): uma folha A4, uns 230 KB, com o texto de
+  verdade (dá para procurar e copiar). Por que não o imprimir do navegador: ele tira os fundos, põe
+  cabeçalho e rodapé e, no app instalado no iPhone, não é garantido.
+  - As letras são as da tela, em `.woff` do pacote `@fontsource` (jsDelivr, versão fixa; 150 KB), porque
+    o `.woff2` das fontes do Google não se abre sem biblioteca. Baixadas no primeiro PDF e guardadas pelo
+    `sw.js` como as outras fontes (passam de uma versão para a outra). Sem internet no primeiro PDF, a
+    folha sai com a Courier, que todo leitor tem.
+  - O papel é um JPEG da folha inteira (`page()`, em `paper.js`), um pouco mais claro que o da tela, numa
+    camada que não é impressa (`screenLayer`: "optional content" com `PrintState /OFF`). O pdf.js, do
+    Firefox, respeita (conferido); outros leitores podem imprimir o papel junto. As tintas foram
+    conferidas contra os pontos mais escuros do texto em 10 papéis: no mínimo 4,6:1.
+  - Com muitas perícias a mais, as linhas ficam mais baixas para caberem numa folha só (até as 40, com
+    letra de 7 pontos). Os valores escritos saem em tinta escura e os iniciais, mais claros.
+  - `theme.js` importa tudo de uma vez, e não só na hora do PDF: com uma versão nova do app já guardada,
+    um `import()` tardio misturaria arquivos de duas versões.
 - A tela: ocupa a altura que se vê (`visualViewport`: com o teclado do celular aberto, ela encolhe
   acima dele, e o campo em uso continua à vista); o alto, com "Fechar" e os avisos, fica sempre à
   vista; campos com letra de 16 px (o iPhone não aproxima); o Enter passa para o próximo campo; no
@@ -648,7 +674,9 @@ debate e o que ficou combinado no plano, "Fase 4")
   - As tintas foram conferidas contra o ponto mais escuro do papel, em 8 papéis sorteados: texto 10:1,
     notas 5,9:1, vermelho e verde 5:1 (mínimo 4,5:1). Se escurecer o papel, confira de novo.
 - Testes: `tests/ficha.test.js` (as contas nos limites, as épocas, os pontos, os contadores
-  acompanhando a ficha, `cleanSheet` e o arquivo indo e voltando, também com CRLF e mudado à mão).
+  acompanhando a ficha, `cleanSheet` e o arquivo indo e voltando, também com CRLF e mudado à mão) e
+  `tests/pdf.test.js` (lê o PDF como um leitor faria: os objetos no lugar certo, as letras, o texto
+  dentro das margens, também com tudo comprido e 40 perícias a mais).
 
 **Folhas** (as que sobem por cima da tela: atalhos, entrar na mesa, o painel da mesa no celular, o
 rótulo, os valores e a ficha)
@@ -721,10 +749,13 @@ rótulo, os valores e a ficha)
   do envio. Para conferir um envio: o `RELEASE` do `sw.js` publicado (`curl`) e a página aberta no
   painel. Logo depois de um envio, o GitHub pode responder 503 em alguns arquivos por alguns
   segundos: recarregue.
-- Alertas do Guardião e ficha: `node --test tests/alertas.test.js tests/ficha.test.js` (na pasta do
-  projeto; o Node 24 lê os arquivos do app como módulos sem precisar de package.json, mas não aceita
-  só a pasta `tests/`: liste os arquivos). Para testar o "Salvar em arquivo" no navegador sem baixar
-  nada, troque `HTMLAnchorElement.prototype.click` por uma função que guarda o `href`; para o "Abrir
+- Para ver um PDF: `tools/ver-pdf.ps1` desenha as páginas em PNG, com o leitor do Windows. Para
+  conferir com outro leitor, e como sai na impressão, o pdf.js numa página (`getOptionalContentConfig({
+  intent: 'print' })`). `toPdf` roda no Node: `face` e `paper` trocam de onde vêm as letras e o papel.
+- Alertas do Guardião, ficha e PDF: `node --test tests/alertas.test.js tests/ficha.test.js
+  tests/pdf.test.js` (na pasta do projeto; o Node 24 lê os arquivos do app como módulos sem precisar de
+  package.json, mas não aceita só a pasta `tests/`: liste os arquivos). Para testar o "Salvar em
+  arquivo" e o "Salvar em PDF" no navegador sem baixar nada, troque `HTMLAnchorElement.prototype.click` por uma função que guarda o `href`; para o "Abrir
   arquivo", ponha um `File` no `#charFile` com um `DataTransfer` e dispare `change`. No navegador: uma aba com `?aba` cria
   a mesa (Guardião) e outras com `?aba` entram; o − e o + respondem a `click()` (o `holdRepeat` aceita
   o clique sem `detail`), e o `confirm` do "Tirar alguém" pode ser trocado por `() => true`.

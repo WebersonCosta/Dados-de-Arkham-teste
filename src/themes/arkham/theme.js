@@ -4,7 +4,8 @@ import { createDieMaterial, dimDie } from './dice-look.js';
 import { critical, modes, kinds, shortcuts, counters, alerts } from './rules.js';
 import * as sheet from './sheet.js';
 import { toMarkdown, fromMarkdown, fileName } from './sheet-file.js';
-import { paper } from './paper.js';
+import { toPdf } from './sheet-pdf.js';
+import { paper, page } from './paper.js';
 
 // Ficha do tema "Arkham" (horror cósmico, Call of Cthulhu).
 // O tema decide tudo o que se vê e se ouve, e as regras do jogo. A física, as formas dos dados
@@ -45,9 +46,10 @@ export default {
   alerts,
 
   // A ficha do investigador (sheet.js): as duas épocas, as características, as perícias com os valores
-  // da lista do livro e as contas; o arquivo em Markdown (sheet-file.js); e o papel antigo em que ela
-  // aparece (paper.js). A tela é src/character-sheet.js.
-  sheet: { ...sheet, toMarkdown, fromMarkdown, fileName, paper },
+  // da lista do livro e as contas; o arquivo em Markdown (sheet-file.js), que o app abre de volta; a
+  // folha em PDF, para ler e imprimir (sheet-pdf.js); e o papel antigo em que ela aparece (paper.js). A
+  // tela é src/character-sheet.js.
+  sheet: { ...sheet, toMarkdown, fromMarkdown, fileName, toPdf: record => toPdf(record, { paper: page }), paper },
 
   // vibração em milissegundos (funciona no Android)
   haptics: { throw: 12, settle: 35, critical: [30, 60, 30, 60, 140], fumble: [260, 80, 120] }

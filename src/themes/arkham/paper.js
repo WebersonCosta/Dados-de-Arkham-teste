@@ -5,7 +5,8 @@ import { mkCanvas } from '../../lib/canvas.js';
 // ficha abre (nada para baixar). São três desenhos: o grão (as fibras e os pontinhos, miúdo), as
 // manchas do tempo (largas e quase apagadas) e a marca de uma xícara. O grão e as manchas se repetem
 // sem emenda; o tamanho deles na tela, um diferente do outro para a repetição não aparecer, e as
-// bordas escurecidas ficam no theme.css, junto com as cores da tinta.
+// bordas escurecidas ficam no theme.css, junto com as cores da tinta. O PDF da ficha (sheet-pdf.js) usa
+// os mesmos desenhos, juntos numa folha inteira (page).
 
 // os desenhos são lidos de volta para virar imagem: assim ficam fora da placa de vídeo, e é mais rápido
 const READ = { willReadFrequently: true };
@@ -112,4 +113,35 @@ function ring() {
 export function paper() {
   const url = (canvas, ...type) => `url("${canvas.toDataURL(...type)}")`;
   return { grain: url(grain(), 'image/jpeg', .88), stains: url(stains()), ring: url(ring()) };
+}
+
+// A folha inteira, para o PDF da ficha: os mesmos desenhos na proporção do A4 e as bordas escurecidas
+// do theme.css, num JPEG ({ data, width, height }). Um pouco mais claro que o da tela, porque a folha se
+// lê inteira e de longe. O texto do PDF fica por cima, sempre nítido; o papel não precisa de muitos pontos.
+export async function page() {
+  const W = 827, H = 1170, k = W / 595.28, c = mkCanvas(W, H), x = c.getContext('2d', READ);   // k: pontos da imagem por ponto do PDF
+  const fill = (canvas, size) => {
+    const p = x.createPattern(canvas, 'repeat');
+    p.setTransform(new DOMMatrix().scale(size * k / canvas.width));
+    x.fillStyle = p;
+    x.fillRect(0, 0, W, H);
+  };
+  fill(grain(), 240);
+  x.globalAlpha = .6;
+  fill(stains(), 667);
+  x.globalAlpha = .5;
+  const cup = ring(), size = 150 * k;
+  x.drawImage(cup, W - size * .62, 96 * k, size, size);
+  x.drawImage(cup, -size * .45, H - 190 * k, size, size);
+  x.globalAlpha = 1;
+  for (const [x0, y0, x1, y1] of [[0, 0, W, 0], [W, 0, 0, 0], [0, 0, 0, H], [0, H, 0, 0]]) {
+    const g = x.createLinearGradient(x0, y0, x1, y1), far = v => v * k / Math.abs(x1 - x0 + y1 - y0);
+    g.addColorStop(0, 'rgba(104,62,18,.34)');
+    g.addColorStop(far(9), 'rgba(104,62,18,.1)');
+    g.addColorStop(far(27), 'rgba(104,62,18,0)');
+    x.fillStyle = g;
+    x.fillRect(0, 0, W, H);
+  }
+  const blob = await new Promise(done => c.toBlob(done, 'image/jpeg', .8));
+  return { data: new Uint8Array(await blob.arrayBuffer()), width: W, height: H };
 }

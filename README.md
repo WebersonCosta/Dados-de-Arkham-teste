@@ -183,12 +183,16 @@ amarelado, com tinta escura, para ler sem cansar a vista; o resto do app continu
 - **Guardada no aparelho**, pelo nome do investigador, ao lado dos valores: use na ficha o mesmo nome
   da mesa. Dá para ter várias fichas (**Ficha de**, no alto) e começar uma nova.
 - **Arquivo:** **Salvar em arquivo** gera um arquivo de texto em Markdown (`.md`), que pode ser lido
-  e mudado em qualquer editor; no celular, abre o compartilhar (salvar em Arquivos, mandar no
-  WhatsApp…). **Abrir arquivo** lê a ficha de volta, também em outro aparelho. A tabela "Valores
-  derivados" do arquivo tem as colunas "Máximo" e "Atual". O arquivo só tem texto: o fundo claro ou
-  escuro é o do programa em que ele é aberto.
+  e mudado em qualquer editor. Ele vai para os downloads; no iPhone e no iPad, abre o compartilhar
+  (Salvar em Arquivos, mandar no WhatsApp…). **Abrir arquivo** lê a ficha de volta, também em outro
+  aparelho. A tabela "Valores derivados" do arquivo tem as colunas "Máximo" e "Atual". O arquivo só tem
+  texto: o fundo claro ou escuro é o do programa em que ele é aberto.
+- **PDF** (desde o envio "teste 23"): **Salvar em PDF** faz uma folha A4 com a ficha inteira, no mesmo
+  papel claro e com as mesmas letras, para ler fora do app e imprimir (na impressão, o papel antigo
+  fica de fora, nos leitores de PDF que sabem disso). O app não abre o PDF de volta. O primeiro PDF de
+  um aparelho precisa de internet, para buscar as letras; sem ela, sai com uma letra simples.
 - A ficha nunca vai para a mesa: só os valores (PV, SAN, Sorte e PM) vão, como antes.
-- O próximo envio traz as armas e a página 2 (antecedentes, equipamento, dinheiro).
+- O próximo envio traz as armas e a página 2 (antecedentes, equipamento, dinheiro), também no PDF.
 
 ## Instalar na tela inicial
 
@@ -217,7 +221,7 @@ O app tem dois endereços:
 O nome do app e o número da versão aparecem pequenos no canto de baixo da tela, à direita (por
 exemplo, `BadLuck · v1.7`; até a 1.6, só o número, e o nome ficava grande no alto da tela).
 No endereço de teste eles vêm em vermelho, com a palavra "teste" e o número do envio
-(`BadLuck · v1.7 · teste 22`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
+(`BadLuck · v1.7 · teste 23`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
 já chegou.
 
 **O fluxo**
@@ -324,7 +328,8 @@ O app tem duas metades que não se misturam:
 | `rules.js` | Regras de Call of Cthulhu: crítico, desastre, dados de bônus e de penalidade, o 1d3, os atalhos prontos, os valores do investigador (PV, SAN, Sorte e PM) e os alertas que eles dão ao Guardião |
 | `sheet.js` | A ficha do investigador: as duas épocas, a identificação, as características, as perícias com os valores iniciais da Lista de Perícias, e as contas (metade e quinto, Movimento, PV, PM, SAN, Dano Extra, Corpo, pontos de perícia e os máximos dos valores da mesa) |
 | `sheet-file.js` | A ficha num arquivo de texto em Markdown: escrever e ler de volta (também depois de mudado num editor) |
-| `paper.js` | O papel antigo da ficha: as fibras, as manchas e a marca de xícara, pintadas na primeira vez que ela abre |
+| `sheet-pdf.js` | A folha A4 da ficha em PDF: o que vai em cada lugar, as cores e as letras |
+| `paper.js` | O papel antigo da ficha: as fibras, as manchas e a marca de xícara, pintadas na primeira vez que ela abre, e a folha inteira para o PDF |
 | `theme.css` | Cores e fontes da interface, e as da ficha, que é de papel |
 | `scene.js` | Mesa, velas, tomo, papéis, névoa, luz e a reação aos críticos |
 | `dice-look.js` | Material e pintura dos dados (pedra, osso, números) e o dado descartado apagado |
@@ -371,14 +376,18 @@ O restante:
   registro no histórico, guardados no aparelho dele.
 - `src/character-sheet.js`: o botão "Ficha" e a tela da ficha do investigador (as contas e o arquivo
   são do tema), guardada no aparelho junto com os valores, e o que ela muda nos valores da mesa.
-- `tests/`: testes sem navegador, dos alertas (`alertas.test.js`) e da ficha (`ficha.test.js`):
-  `node --test tests/alertas.test.js tests/ficha.test.js`.
+- `tests/`: testes sem navegador, dos alertas (`alertas.test.js`), da ficha (`ficha.test.js`) e do PDF
+  (`pdf.test.js`): `node --test tests/alertas.test.js tests/ficha.test.js tests/pdf.test.js`.
 - `src/app.css`: posição dos elementos na tela.
 - `src/themes/index.js`: a lista de temas (hoje só "arkham").
-- `src/lib/`: ferramentas pequenas usadas em todo o app.
+- `src/lib/`: ferramentas pequenas usadas em todo o app, entre elas o gerador de PDF (`pdf.js`), que
+  não usa nenhuma biblioteca.
 - `tools/servidor-local.py` e `tools/servidor-caminhos.py`: só para testar no computador.
 - `tools/medir-dados.js`: mede a física no computador (tempo até o resultado, empurrões, tremor e
   se as faces saem por igual), com centenas de lances de uma vez.
+- `tools/ver-pdf.ps1`: desenha as páginas de um PDF em imagens, para conferir a ficha em PDF (no
+  Windows: `powershell -ExecutionPolicy Bypass -File tools/ver-pdf.ps1 -Pdf ficha.pdf -Saida
+  pagina.png`).
 - `.nojekyll`: avisa o GitHub Pages para publicar os arquivos como estão.
 
 ## Para criar um tema no futuro
@@ -447,6 +456,6 @@ Para testar a cópia guardada e as atualizações de versão, rode `python tools
 e abra http://localhost:8767/Dados-de-Arkham-teste/ (ou `/Dados-de-Arkham/`): o app se comporta
 como publicado.
 
-Os alertas do Guardião e a ficha têm testes que rodam sem navegador, com o Node.js: `node --test
-tests/alertas.test.js tests/ficha.test.js` (é preciso listar os arquivos: o Node não aceita só a
-pasta).
+Os alertas do Guardião, a ficha e o PDF têm testes que rodam sem navegador, com o Node.js: `node --test
+tests/alertas.test.js tests/ficha.test.js tests/pdf.test.js` (é preciso listar os arquivos: o Node não
+aceita só a pasta).
